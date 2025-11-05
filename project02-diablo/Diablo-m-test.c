@@ -767,7 +767,7 @@ void Insert_magic()
 	clrscr();
 	printf("\n Game Over");
 	getch();
-	exit(1);
+	exit(0);//비정상적 종료코드
 	}
  textcolor(15);
  gotoxy(1,1);printf("                               ┏━━━━━━━━━━━━━━━━━━━━━┓");
