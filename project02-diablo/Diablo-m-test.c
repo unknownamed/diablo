@@ -11,60 +11,117 @@
 void Q1_1(); void Q1_2(); void Q1_3(); void Q1_4(); void Q1_5(); void Q1_6();
 void Q2_1(); void Q2_2(); void Q2_3(); void Q2_4(); void Q2_5(); void Q2_6();
 void Q3_1(); void Q3_2(); void Q3_3(); void Q3_4(); void Q3_5(); void Q3_6();
-void Q4_1(); void Q4_2(); void Q4_3();
-void h_m(); void set();
-void Opening(); void Load(); void Insert_magic(); void Insert_weapon(); void Insert_defence();
-void Play_1(); void Item_store(); void Defence_Store(); void Save_option(); void Condition();
-void Weapon_Store(); void Battle(); void cheatcenter();
-void M_A(); void Mg();
-int my_random(int n);
+void Q4_1(); void Q4_2(); void Q4_3();//게임 스토리 퀘스트들
+void h_m(); void set();//??
+void Opening(); void Load(); void Insert_magic(); void Insert_weapon(); void Insert_defence();//??
+void Play_1(); void Item_store(); void Defence_Store(); void Save_option(); void Condition();//??
+void Weapon_Store(); void Battle(); void cheatcenter();//??
+void M_A(); void Mg();//??
+int my_random(int n);//??
 
-
+// Windows 전용 함수 대체
 void clrscr() {
-    printf("\033[2J\033[1;1H");
+    printf("\033[2J\033[1;1H");//터미널 깨끗하게 + 커서 1,1
 }
 
-void textcolor(int color) {
-    
+void textcolor(int color) {//색깔넣기 + 그림판 꺼 재활용
+    switch(color){
+        
+        case 9 :  {
+            int RED = 1;////main에 9 제일 작은 숫자 이걸 시작점(ANSI 코드 순서대로) 15(30검정은 배경색이랑 같아서 안보여서 빼고 빨강부터)
+            printf("\033[3%dm", RED);//빨간색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+   
+        case 10 :  {
+            int GREEN = 2;//초록
+            printf("\033[3%dm", GREEN);//색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+        
+        case 11 :  {
+            int YELLOW = 3;//노랑
+            printf("\033[3%dm", YELLOW);//색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+
+        case 12 :  {
+            int BLUE = 4;//파랑
+            printf("\033[3%dm", BLUE);//색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+        
+        case 13 :  {
+            int MAGENTA = 5;//마젠타
+            printf("\033[3%dm", MAGENTA);//색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+        
+        case 14 :  {
+            int CYAN = 6;//시안
+            printf("\033[3%dm", CYAN);//색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+        
+        case 15 :  {
+            int WHITE = 7;//하얀색
+            printf("\033[3%dm", WHITE);//색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+        
+        case 16 :  {   
+            int ORIGIN = 9;//터미널 기본색 설정값
+            printf("\033[3%dm", ORIGIN);//색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+    }
 }
 
 void gotoxy(int x, int y) {
-    printf("\033[%d;%dH", y, x);
+    printf("\033[%d;%dH", y, x);//printf로 터미널에 입력하기, CSI (Control Sequence Introducer)라는 규칙, 이스케이프 문자를 앞에 넣고 [ 뒤에는 일반문자로 취급하지않고 명령어로 취급함 y,x로 위치이동
 }
 
 void delay(int ms) {
-    usleep(ms * 1000);
+    usleep(ms * 1000);//기존 <unistd.h>에 선언된 usleep의 인자 단위는 밀리초 이것에 1000을 곱해주니 입력한것이 1이면 1초를 delay를 호출한 함수를 멈추게해줌
 }
 
-
-int kbhit(void) {
-    struct termios oldt, newt;
+// kbhit 대체 (non-blocking 키 입력 확인)
+int kbhit(void) {//<conio.h>에만 kbhit 존재 리눅스 유닉스는 지원x, 터미널 설정을 바꿔서 getchar는 사용자의 입력을 기다리지만 kbhit으로 사용자의 입력이없다면 프로그램의 실행을 막지않고 넘어갈수있음 
+    struct termios oldt, newt;//<termios.h>내부에 구조체 선언되어있음
     int ch;
     int oldf;
     int hit = 0;
-
-    tcgetattr(STDIN_FILENO, &oldt);
+    //tcgetattr = terminal control get attribute 준말
+    tcgetattr(STDIN_FILENO, &oldt);//터미널의 현재 (STDIN_FILENO)표준입력(대부분의 경우, 키보드의 모든 설정) 읽고 저장하기, 모든것은 파일이다라는 유닉스/리눅스 원칙상 표준입력도 하나의 파일로 관리됨, 이것을 나중에 키보드가 사용자 입력받을때 프로그램 안멈출려고 잠깐 바꿨다가, 다시 키보드 입력상태 원복시키야해서 저장해놓음
     newt = oldt;
-    newt.c_lflag &= ~(ICANON | ECHO);
-    tcsetattr(STDIN_FILENO, TCSANOW, &newt);
-    oldf = fcntl(STDIN_FILENO, F_GETFL, 0);
-    fcntl(STDIN_FILENO, F_SETFL, oldf | O_NONBLOCK);
+    newt.c_lflag &= ~(ICANON | ECHO);//현재 키보드 설정을 변경시킴, termios구조체 내부 변수중 1개인 c_lflg(사용자 상호작용 관련 설정(버퍼링/비버퍼링, 에코 여부,etc) 담당하는 termios구조체 내부변수)에 접근하여 설정 변경, ICANON(enter쳐야 입력), ECHO(사용자 입력문자 터미널에도 보여주기)를 ~(not)을 하고 &비트연산해서 꺼버림(문자 바로입력enter안쳐도, 사용자 입력문자 터미널에는 안보여줌)
+    tcsetattr(STDIN_FILENO, TCSANOW, &newt);//TCSANOW = terminal control set attribute now의 준말 지금 적용, newt에 저장된 변경된 키보드 설정으로 지금당장 적용
+    oldf = fcntl(STDIN_FILENO, F_GETFL, 0);//현재 키보드의 설정 가져오기, STDIN_FILENO(키보드)의 F_GETFL(get file status flags 현재 설정)을 가져와라 새로 설정하는것도 아니고 정보만 가져오는거라서 0(자리만 채우기용도, F_GETFL에서는 세번째 parameter무시)를 넣어놓음
+    fcntl(STDIN_FILENO, F_SETFL, oldf | O_NONBLOCK);//F_SETFL(set file status flag)로 뒤의 세번째 parameter값으로 설정해라. or연산으로 현재키보드 설정을 nonblocking(0 false)(비트 자리)이 기본설정이라서 or연산으로 nonblicking(1 true)(비트 자리) 설정 넣음(하나라도 1이면 1), 이제 입력기다린다고 프로그램 안멈춤
 
-    ch = getchar();
+    ch = getchar();//설정 바꿨으니 바로 입력 받기, 입력문자도 터미널에는 안보이고, 프로그램도 사용자 입력기다린다고 안멈춤, 사용자 입력한다고 엔터도 추가로 안쳐도됨
 
-    if (ch != EOF) {
-        ungetc(ch, stdin);
-        hit = 1;
+    if (ch != EOF) {//getchar는 성공시 문자의 아스키 숫자를 반환하지만 문자값 받아오는거 실패시 -1(<stdio>에서 전처리 define상수로 EOF로 선언)을 반환하는데 EOF이면 입력이 없으니 다시 설정 원복시키고 아니면, 입력 
+        ungetc(ch, stdin);//키보드 입력 버퍼에 다시 넣음, 사용자에게 입력받은 문자를,그래야 읽을수있음
+        hit = 1;//입력 있었음 확인 return 값 1 true
     }
 
-    tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
-    fcntl(STDIN_FILENO, F_SETFL, oldf);
+    tcsetattr(STDIN_FILENO, TCSANOW, &oldt);//터미널의 키보드 설정 원상복구
+    fcntl(STDIN_FILENO, F_SETFL, oldf);//키보드 설정 원상복구, fcntl = File Control(<fcntl.h>에 선언됨), 키보드의 차단,비차단 설정을 여기서 할수있음
 
-    return hit;
+    return hit;//입력 없었음 확인 return 값 0 false
 }
 
 
-int getch(void) {
+int getch(void) {//사용자가 입력하면 엔터안쳐도 입력되고 터미널에도 사용자 입력이 출력안되게함
     struct termios oldattr, newattr;
     int ch;
     tcgetattr(STDIN_FILENO, &oldattr);
@@ -77,17 +134,17 @@ int getch(void) {
 }
 
 
-int my_random(int n) {
+int my_random(int n) {//숫자범위를 입력하면 그 범위 내에서 랜덤한 숫자를 반환 7이면, 0부터 6까지의 숫자 반환
     if (n <= 0) return 0;
     return rand() % n;
 }
 
 
-void randomize() {
+void randomize() {//rand함수의 seed값으로 초기시간부터 흐른 초의 값으로 설정
     srand(time(NULL));
 } 
 
-struct monster_struct {
+struct monster_struct {//몬스터의 상태창
   char name[100];
   int lv;
   int hp;
@@ -99,27 +156,27 @@ struct monster_struct {
   int nhp;
   int nmp;
   }monster;
- struct magic_sturct {
+ struct magic_sturct {//스킬의 상태창
   char name[100];
   int power;
   int ump;
   int lv;
   }magic[8];
-  struct defence_struct {
+  struct defence_struct {//방어구 상태창?
  char name[100];
  int defence;
  int hp;
  int mp;
  int cost;
  }defence[100];
- struct weapon_struct {
+ struct weapon_struct {//무기 상태창
  char name[100];
  int power;
  int hp_bonus;
  int mp_bonus;
  int cost;
  }weapon[100];
- struct my_sturct {
+ struct my_sturct {//사용자 캐릭터 상태창
 
 	char name[100];
 	int item[8];
