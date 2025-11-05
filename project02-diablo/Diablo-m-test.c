@@ -275,27 +275,27 @@ struct monster_struct {
  printf("Select Quest Number(1~%2d):",user.wh);
  gotoxy(27,11);scanf("%d",&l);
  if(l<0 || l>user.wh) {printf("\n You can't go there....");getch();continue;}
- if(l==1)   fp24=fopen("QUEST1_1.dat","rt");
- if(l==2)   fp24=fopen("QUEST1_2.dat","rt");
- if(l==3)   fp24=fopen("QUEST1_3.dat","rt");
- if(l==4)   fp24=fopen("QUEST1_4.dat","rt");
- if(l==5)   fp24=fopen("QUEST1_5.dat","rt");
- if(l==6)   fp24=fopen("QUEST1_6.dat","rt");
- if(l==7)   fp24=fopen("QUEST2_1.dat","rt");
- if(l==8)   fp24=fopen("QUEST2_2.dat","rt");
- if(l==9)   fp24=fopen("QUEST2_3.dat","rt");
- if(l==10)  fp24=fopen("QUEST2_4.dat","rt");
- if(l==11)  fp24=fopen("QUEST2_5.dat","rt");
- if(l==12)  fp24=fopen("QUEST2_6.dat","rt");
- if(l==13)  fp24=fopen("QUEST3_1.dat","rt");
- if(l==14)  fp24=fopen("QUEST3_2.dat","rt");
- if(l==15)  fp24=fopen("QUEST3_3.dat","rt");
- if(l==16)  fp24=fopen("QUEST3_4.dat","rt");
- if(l==17)  fp24=fopen("QUEST3_5.dat","rt");
- if(l==18)  fp24=fopen("QUEST3_6.dat","rt");
- if(l==19)  fp24=fopen("QUEST4_1.dat","rt");
- if(l==20)  fp24=fopen("QUEST4_2.dat","rt");
- if(l==21)  fp24=fopen("QUEST4_3.dat","rt");
+ if(l==1)   fp24=fopen("QUEST1_1.DAT","rt");
+ if(l==2)   fp24=fopen("QUEST1_2.DAT","rt");
+ if(l==3)   fp24=fopen("QUEST1_3.DAT","rt");
+ if(l==4)   fp24=fopen("QUEST1_4.DAT","rt");
+ if(l==5)   fp24=fopen("QUEST1_5.DAT","rt");
+ if(l==6)   fp24=fopen("QUEST1_6.DAT","rt");
+ if(l==7)   fp24=fopen("QUEST2_1.DAT","rt");
+ if(l==8)   fp24=fopen("QUEST2_2.DAT","rt");
+ if(l==9)   fp24=fopen("QUEST2_3.DAT","rt");
+ if(l==10)  fp24=fopen("QUEST2_4.DAT","rt");
+ if(l==11)  fp24=fopen("QUEST2_5.DAT","rt");
+ if(l==12)  fp24=fopen("QUEST2_6.DAT","rt");
+ if(l==13)  fp24=fopen("QUEST3_1.DAT","rt");
+ if(l==14)  fp24=fopen("QUEST3_2.DAT","rt");
+ if(l==15)  fp24=fopen("QUEST3_3.DAT","rt");
+ if(l==16)  fp24=fopen("QUEST3_4.DAT","rt");
+ if(l==17)  fp24=fopen("QUEST3_5.DAT","rt");
+ if(l==18)  fp24=fopen("QUEST3_6.DAT","rt");
+ if(l==19)  fp24=fopen("QUEST4_1.DAT","rt");
+ if(l==20)  fp24=fopen("QUEST4_2.DAT","rt");
+ if(l==21)  fp24=fopen("QUEST4_3.DAT","rt");
  if(l==0) break;
  if(l>0 && l<=user.wh)
  {
