@@ -90,7 +90,7 @@ void gotoxy(int x, int y) {
 }
 
 void delay(int ms) {
-    usleep(ms * 1000);//기존 <unistd.h>에 선언된 usleep의 인자 단위는 밀리초 이것에 1000을 곱해주니 입력한것이 1이면 1초를 delay를 호출한 함수를 멈추게해줌
+    usleep(ms * 1000);//기존 <unistd.h>에 선언된 usleep의 인자 단위는 (1,000,000분의 1초)마이크로초 이것에 1000을 곱해주니 입력한것이 1이면 0.001초를 delay를 호출한 함수를 멈추게해줌
 }
 
 // kbhit 대체 (non-blocking 키 입력 확인)
@@ -198,14 +198,14 @@ struct monster_struct {//몬스터의 상태창
  int cheat=0,l_m,count1,count2;
  int main()
   {
-	int a;
-	randomize();
+	int a;//메뉴 번호 1, 2, 3
+	randomize();//랜덤함수의 시드값설정
 	cheat=0;
 	while(1)
 	{
-	clrscr();
-	textcolor(15);
-	clrscr();
+	clrscr();//화면 지우고 깨끗한 화면에서 시작
+	textcolor(15);//색넣기 - 하얀색
+  //clrscr();//이미 깨끗이 다 지워서 있으나 없으나 동작이 똑같음
 	printf("\n\n\n\n\n\n");
 	printf("\n            ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
 	printf("\n            ┃                                            ┃");
@@ -217,13 +217,13 @@ struct monster_struct {//몬스터의 상태창
 	printf("\n            ┃               3. End                       ┃");
 	printf("\n            ┃ Press Input number:                        ┃");
 	printf("\n            ┃                          Copy Left 2025    ┃");
-	printf("\n            ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
-	gotoxy(35,16);scanf("%d",&a);
-	if(a>0 && a<=3) break;
+	printf("\n            ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");//메뉴 화면
+	gotoxy(35,16);scanf("%d",&a);//사용자의 입력 받기, 메뉴 선택받기
+	if(a>0 && a<=3) break;//메뉴번호 1,2,3이면 실행, 반복문을 빠져나가 사용자의 입력을 그만 받고 실행
 	}
-  if(a==1) Opening();
-  if(a==2) Load();
-  if(a==3) exit(0);
+  if(a==1) Opening();//오프닝 스토리로 넘어감
+  if(a==2) Load();//이전 게임 파일에서 기록 받아옴
+  if(a==3) exit(0);//종료 함수 <stdio.h>, 정상종료시 인자 0
  Insert_magic();
  Insert_weapon();
  Insert_defence();
@@ -593,9 +593,9 @@ while(1)
  getch();
  return;
 }
-void Insert_magic()
+void Insert_magic()//openinig에서 캐릭터 1,2,3 이외 입력일 경우 fp2는 초기화 되지않아 쓰레기값이 주소로 인식되어 segement fault에러가 발생
   {
-	FILE *fp2;
+	FILE *fp2;//파일을 가리키는 파일 포인터
 	int i;
 	if(user.cs==1) fp2=fopen("AMAMAGIC.DAT","rt");
 	if(user.cs==2) fp2=fopen("SOCMAGIC.DAT","rt");
@@ -658,16 +658,21 @@ void Insert_magic()
  }
  void Opening()
  {
-  FILE *fp0=fopen("OPENING.QWE","rt");
+  FILE *fp0=fopen("OPENING.QWE","rt");//오프닝 스토리파일 열기
   int ch,i;
   char data;
-  randomize();
-  clrscr();
-  while(fscanf(fp0,"%c",&data) != EOF)
+  randomize();//랜덤 시드 재설정
+  clrscr();//화면 깨끗이 지우고 다음화면보여주기위한 준비
+  while(fscanf(fp0,"%c",&data) != EOF)//파일의 데이터 읽는 함수, EOF일때 return바로 data에 저장 X, 파일 끝까지(즉 모든 텍스트를 읽을때 동안 반복 한글자씩 읽어옴)
   {
-	printf("%c",data);
-	delay(50);
+	printf("%c",data);//한글자씩 찍기(출력버퍼때문에 0.05초씩 멈추면서 계속쌓임, 개행문자 만나면 출력하는 메커니즘 그래서 한줄씩 출력보임)
+	delay(50);//0.05초 멈추기 
   }
+
+  while((data = getchar()) != '\n' && data != EOF)//EOF에서 data에 파일의 마지막 문자가 버퍼에 담겨있음
+  {
+
+  }//입력버퍼비워서 사용자가 엔터칠때까지 블로킹함수 getch역할 수행하기
   getch();
 
 	clrscr();
@@ -683,19 +688,22 @@ void Insert_magic()
 	printf("\n           ┃   Press Input number:                    ┃");
 	printf("\n           ┃                                          ┃");
 	printf("\n           ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
+  while(ch < 0 || ch > 3)//무조건 1,2,3, 3개중에 하나 아니면 다시 입력받게하기 -> insert_magic함수의 file포인터랑 연관 초기화 x segement falut에러 일으킴
+  {
 	gotoxy(37,15);scanf("%d",&ch);
-	user.gold=0;
+  }
+  user.gold=0;
 	if(ch==1)
 	{
-	strcpy(user.name,"Amazon");
-	user.cs=1;
-	user.lv=1;
-	user.nhp=user.hp=my_random(28)+25;
-	user.nmp=user.mp=my_random(15)+5;
-	user.attack=my_random(8)+10;
-	user.exp=my_random(8*user.lv*user.lv)+100;
-	user.defence=0;
-	user.wh=1;
+	strcpy(user.name,"Amazon");//캐릭터 이름 넣기
+	user.cs=1;//캐릭터 종류
+	user.lv=1;//캐릭터 초기레벨
+	user.nhp=user.hp=my_random(28)+25;//랜덤 체력 25 - 53사이로 캐릭터 생성
+	user.nmp=user.mp=my_random(15)+5;//랜덤 마나 
+	user.attack=my_random(8)+10;//랜덤 공격력
+	user.exp=my_random(8*user.lv*user.lv)+100;//랜덤 경험치 경험치는 왜 랜덤으로 처음에 주지 0부터 시작해야 맞지않나?
+	user.defence=0;//방어력 0
+	user.wh=1;//??
 	}
 	if(ch==2)
 	{
@@ -710,7 +718,7 @@ void Insert_magic()
 	user.wh=1;
 	}
 
-	if(ch==3)
+	if(ch==3)// 1-3입력 이외 입력을 제한하거나 하는 방식이 좋겠음, 아니면 쓰레기값(아무 주소로 인지됨) 접근하여 segement falut error를 발생시킴
 	{
 	strcpy(user.name,"Necromancer");
 	user.cs=3;
@@ -722,10 +730,10 @@ void Insert_magic()
 	user.defence=0;
 	user.wh=1;
 	}
-	user.gold=500;
+	user.gold=500;//골드 기본 500 시작
 	for(i=0;i<8;i++)
-	  user.item[i]=0;
-	 fclose(fp0);
+	  user.item[i]=0;//아이템 없이 시작
+	 fclose(fp0);//파일을 열었으면 닫아야함 자원반환(메모리(파일 버퍼), 파일 디스크립터(os가 파일을 추적하는데 사용하는 테이블,표))
 	 return;
  }
  void set()
