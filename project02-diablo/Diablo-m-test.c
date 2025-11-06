@@ -13,11 +13,11 @@ void Q2_1(); void Q2_2(); void Q2_3(); void Q2_4(); void Q2_5(); void Q2_6();
 void Q3_1(); void Q3_2(); void Q3_3(); void Q3_4(); void Q3_5(); void Q3_6();
 void Q4_1(); void Q4_2(); void Q4_3();//게임 스토리 퀘스트들
 void h_m(); void set();//??
-void Opening(); void Load(); void Insert_magic(); void Insert_weapon(); void Insert_defence();//??
-void Play_1(); void Item_store(); void Defence_Store(); void Save_option(); void Condition();//??
-void Weapon_Store(); void Battle(); void cheatcenter();//??
-void M_A(); void Mg();//??
-int my_random(int n);//??
+void Opening(); void Load(); void Insert_magic(); void Insert_weapon(); void Insert_defence();
+void Play_1(); void Item_store(); void Defence_Store(); void Save_option(); void Condition();
+void Weapon_Store(); void Battle(); void cheatcenter();
+void M_A(); void Mg();
+int my_random(int n);//0 - (n-1) 범위 랜덤함수
 
 // Windows 전용 함수 대체
 void clrscr() {
@@ -153,27 +153,27 @@ struct monster_struct {//몬스터의 상태창
   int exp;
   int gold;
   int defence;
-  int nhp;
-  int nmp;
+  int nhp;//아이템 착용시 체력
+  int nmp;//아이템 착용시 마나
   }monster;
  struct magic_sturct {//스킬의 상태창
   char name[100];
   int power;
-  int ump;
+  int ump;//소비마나
   int lv;
   }magic[8];
   struct defence_struct {//방어구 상태창?
  char name[100];
  int defence;
- int hp;
- int mp;
+ int hp;//아이템 추가체력
+ int mp;//아이템 추가마나
  int cost;
  }defence[100];
  struct weapon_struct {//무기 상태창
  char name[100];
  int power;
- int hp_bonus;
- int mp_bonus;
+ int hp_bonus;//아이템 추가체력
+ int mp_bonus;//아이템 추가마나
  int cost;
  }weapon[100];
  struct my_sturct {//사용자 캐릭터 상태창
@@ -182,15 +182,15 @@ struct monster_struct {//몬스터의 상태창
 	int item[8];
 	int cs;
 	int lv;
-	int hp;
-	int nhp;
-	int mp;
-	int nmp;
+	int hp;//최대 체력
+	int nhp;//현재 체력
+	int mp;//최대 마나
+	int nmp;//현재 마나
 	int attack;
-	int exp;
+	int exp;//다음 레벨업에 필요한 경험치량을 나타냄, 점차 감소되다가 0이되면 레벨업
 	int gold;
-	int defence;
-	int wh;
+	int defence;//방어구 상태
+	int wh;//유저가 클리어한 퀘스트 어디까지 클리어했는지 
 	int code;
  }user;
 
@@ -230,7 +230,7 @@ struct monster_struct {//몬스터의 상태창
  Play_1();
  return 0;
  }
- void Insert_weapon()
+ void Insert_weapon()//파일에있는 무기 정보 들고오기
  {
   int i;
   FILE *fp13=fopen("WEAPON.QWE","r");
@@ -240,7 +240,7 @@ struct monster_struct {//몬스터의 상태창
  fclose(fp13);
  return;
  }
- void Insert_defence()
+ void Insert_defence()//파일에있는 방어구 정보 들고오기
  {
   int i;
   FILE *fp56=fopen("DEFENCE.QWE","rt");
@@ -250,15 +250,15 @@ struct monster_struct {//몬스터의 상태창
  fclose(fp56);
  return;
  }
- void Play_1()
+ void Play_1()//
  {
  int i,q;
   clrscr();
   user.nhp=user.hp;
   user.nmp=user.mp;
   for(i=0;i<8;i++)
-	if(user.item[i]>20) {user.item[i]=20;printf("%d번 포션의 수량이 20개 이상이 되어서 자동으로 소모됩니다",i+1);getch();clrscr();}
-  if(user.defence>20) {user.defence=20;printf("디펜스가 20이상이 되면 자동으로 디펜스가 하락됩니다.");getch();clrscr();}
+	if(user.item[i]>20) {user.item[i]=20;printf("%d번 포션의 수량이 20개 이상이 되어서 자동으로 소모됩니다",i+1);getch();clrscr();}//포션은 20개를 넘을수 없음
+  if(user.defence>20) {user.defence=20;printf("디펜스가 20이상이 되면 자동으로 디펜스가 하락됩니다.");getch();clrscr();}//방어력은 20을 넘을수없음
   printf("     ━━━━━━━━━ Camp ━━━━━━━━\n\n");
   printf("                    1. Condition                  \n");
   printf("                    2. Item Store                 \n");
@@ -276,15 +276,15 @@ struct monster_struct {//몬스터의 상태창
  if( q==1) Condition();
  if( q==3) Weapon_Store();
  if( q==5) Battle();
- if( q==1008) cheatcenter();
+ if( q==1008) cheatcenter();//숨겨진 치트코드 1008입력시 무지막지한 치트사용이 가능함
  Play_1();
  return;
  }
 
- void cheatcenter()
+ void cheatcenter()//?? 합법치트?
  {
- int ca;
- clrscr();
+ int ca;//사용자 입력
+ clrscr();//치트 선택지 나오기전에 깨끗이
  while(1)
  {
  printf("\n1.Money + 10000");
@@ -303,13 +303,13 @@ struct monster_struct {//몬스터의 상태창
  case 4: user.mp+=10;break;
  case 5: user.wh+=1;break;
  }
- printf("\nComplete!");
+ printf("\nComplete!");//치트 적용 완료 문구
  getch();
  break;
  }
  return;
  }
- void Battle()
+ void Battle()//퀘스트 진행 선택하는 함수
  {
  int i,j,k,l,time;
  FILE *fp24;
@@ -329,7 +329,7 @@ struct monster_struct {//몬스터의 상태창
  printf("  ┃5. Quest 5┃11 Quest 5┃17.Quest 5┃          ┃\n");
  printf("  ┃6. Quest 6┃12 Quest 6┃18.Quest 6┃          ┃\n");
  printf("  ┗━━━━━┻━━━━━┻━━━━━┻━━━━━┛\n");
- printf("Select Quest Number(1~%2d):",user.wh);
+ printf("Select Quest Number(1~%2d):",user.wh);//유저가 클리어한 곳까지만 갈수있음
  gotoxy(27,11);scanf("%d",&l);
  if(l<0 || l>user.wh) {printf("\n You can't go there....");getch();continue;}
  if(l==1)   fp24=fopen("QUEST1_1.DAT","rt");
@@ -531,12 +531,12 @@ while(1)
   }
  return;
  }
- void Save_option()
+ void Save_option()//현재 유저정보를 세이브파일에 넣는 함수
  {
 
   FILE *fp3;
-  clrscr();
-  user.code=(user.lv+user.cs+user.nhp+user.nmp+user.gold+user.exp)/user.lv+user.lv;
+  clrscr();//세이브 눌렀으니 한번지우고 세이브 완료 문구 보여주기위해
+  user.code=(user.lv+user.cs+user.nhp+user.nmp+user.gold+user.exp)/user.lv+user.lv;//
   fp3=fopen("SAVEDATA.SAV","w+");
  fprintf(fp3,"%s",user.name);
  fprintf(fp3,"\n%d",user.lv);
@@ -560,8 +560,8 @@ while(1)
  fprintf(fp3,"\n%d",user.item[6]);
  fprintf(fp3,"\n%d",user.item[7]);
  fclose(fp3);
- printf("\n 세이브가 완료되었습니다<Enter>");
- getch();
+ printf("\n 세이브가 완료되었습니다<Enter>");//세이브 완료 문구 
+ getch();//그다음 사용자의 입력이 들어오기 전까지 기다림
  return;
  }
  void Condition()
@@ -601,18 +601,18 @@ void Insert_magic()//openinig에서 캐릭터 1,2,3 이외 입력일 경우 fp2�
 	if(user.cs==2) fp2=fopen("SOCMAGIC.DAT","rt");
 	if(user.cs==3) fp2=fopen("NECMAGIC.DAT","rt");
 	for(i=0;i<8;i++)
-	fscanf(fp2,"%s %d %d %d",magic[i].name,&magic[i].power,&magic[i].ump,&magic[i].lv);
-  fclose(fp2);
+	fscanf(fp2,"%s %d %d %d",magic[i].name,&magic[i].power,&magic[i].ump,&magic[i].lv);//마법(캐릭터 스킬) 정보 전부 들고옴
+  fclose(fp2);//자원반환
   return;
   }
- void Load()
+ void Load()//세이브 파일에서 저장된 캐릭터 정보를 들고와서 현재 게임의 캐릭터에게 정보를 집어넣음
  {
- char d[100];
- char name[30];
- int code,lv,cs,nmp,defence,gold,mp,nhp,hp,exp,attack,wh;
+ //char d[100];//안쓰임
+ char name[30];//캐릭터 종류(이름)
+ int code,lv,cs,nmp,defence,gold,mp,nhp,hp,exp,attack,wh;//파일 조작 검사 + 캐릭터 스탯
  FILE *fp1;
- clrscr();
- fp1=fopen("SAVEDATA.SAV","rt");
+ clrscr();//혹시 파일 조작이있었을경우 경고문구를 잘보이게 하기 위해 깨끗이
+ fp1=fopen("SAVEDATA.SAV","rt");//파일 읽기모드로 열기
  fscanf(fp1,"%s",name);
  fscanf(fp1,"%d",&lv);
  fscanf(fp1,"%d",&cs);
@@ -635,7 +635,7 @@ void Insert_magic()//openinig에서 캐릭터 1,2,3 이외 입력일 경우 fp2�
  fscanf(fp1,"%d",&user.item[6]);
  fscanf(fp1,"%d",&user.item[7]);
 
- strcpy(user.name,name);
+ strcpy(user.name,name);//파일에 있던 정보 현재 캐릭터에 넣기
  user.gold=gold;
  user.lv=lv;
  user.cs=cs;
@@ -645,12 +645,12 @@ void Insert_magic()//openinig에서 캐릭터 1,2,3 이외 입력일 경우 fp2�
  user.nmp=nmp;
  user.exp=exp;
  user.attack=attack;
- user.gold=gold;
+ //user.gold=gold;//위에 이미 한번 넣음
  user.defence=defence;
  user.wh=wh;
  fclose(fp1);
- if(code != (user.lv+user.cs+user.nhp+user.nmp+user.gold+user.exp)/user.lv+user.lv) {
- printf("이런 치사한넘 .. 이런 게임을 에디트 하려 하다니... !!");
+ if(code != (user.lv+user.cs+user.nhp+user.nmp+user.gold+user.exp)/user.lv+user.lv) {//게임 파일이 저장될때 캐릭터 정보랑 바뀌었으면 숫자가 달라진걸 검사
+ printf("이런 치사한넘 .. 이런 게임을 에디트 하려 하다니... !!");//파일 조작하지마라는 경고 문구
  getch();
  exit(0);
  }
@@ -730,7 +730,7 @@ void Insert_magic()//openinig에서 캐릭터 1,2,3 이외 입력일 경우 fp2�
 	user.defence=0;
 	user.wh=1;
 	}
-	user.gold=500;//골드 기본 500 시작
+	user.gold=5000000;//골드 기본 500 시작 + 게임 진행을 위해 조작 하겠음 
 	for(i=0;i<8;i++)
 	  user.item[i]=0;//아이템 없이 시작
 	 fclose(fp0);//파일을 열었으면 닫아야함 자원반환(메모리(파일 버퍼), 파일 디스크립터(os가 파일을 추적하는데 사용하는 테이블,표))
