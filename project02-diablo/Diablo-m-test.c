@@ -136,7 +136,7 @@ void delay(int ms)
 
 // kbhit 대체 (non-blocking 키 입력 확인)
 int kbhit(void)
-{                            //<conio.h>에만 kbhit 존재 리눅스 유닉스는 지원x, 터미널 설정을 바꿔서 getchar는 사용자의 입력을 기다리지만 kbhit으로 사용자의 입력이없다면 프로그램의 실행을 막지않고 넘어갈수있음
+{//<conio.h>에만 kbhit 존재 리눅스 유닉스는 지원x, 터미널 설정을 바꿔서 getchar는 사용자의 입력을 기다리지만 kbhit으로 사용자의 입력이없다면 프로그램의 실행을 막지않고 넘어갈수있음
   struct termios oldt, newt; //<termios.h>내부에 구조체 선언되어있음
   int ch;
   int oldf;
@@ -242,7 +242,7 @@ struct my_sturct
   int code;
 } user;
 
-int cheat = 0, l_m, count1, count2; // count1은 무기 종류 개수, count2는 방어구 종류 개수
+int cheat = 0, l_m, count1, count2; // count1은 무기 종류 개수, count2는 방어구 종류 개수, leave moster? 살아남은 남은? 몬스터수?
 int main()
 {
   int a;       // 메뉴 번호 1, 2, 3
@@ -420,7 +420,7 @@ void Battle() // 퀘스트 진행 선택하는 함수
     if (l < 0 || l > user.wh)//사용자가 클리한한거 고려해서 갈수있는데가 제한됨
     {
       printf("\n You can't go there....");
-      while ((data = getchar()) != '\n' && data != EOF);//버퍼에 사용자의 퀘스트입력 받고 엔터가 남아서 멘트가 안뜨는거 해결하려고 버퍼 비움
+      while (getchar() != '\n' && getchar() != EOF);//버퍼에 사용자의 퀘스트입력 받고 입력버퍼에 엔터가 남아서 멘트가 안뜨는거 해결하려고 버퍼 비움
       getch();
       continue;//다사 입력 받기
     }
@@ -643,8 +643,7 @@ void Weapon_Store() // 무기 상점 함수
       printf("\nH    P: %3d + %3d -> %3d", user.hp - weapon[l - 1].hp_bonus, weapon[l - 1].hp_bonus, user.hp); // 증가치 보여줌
       printf("\nM    P: %3d + %3d -> %3d", user.mp - weapon[l - 1].mp_bonus, weapon[l - 1].mp_bonus, user.mp);
       printf("\nATTACK: %3d + %3d -> %3d", user.attack - weapon[l - 1].power, weapon[l - 1].power, user.attack);
-      while (getchar() != '\n')
-        ;      // 이전 선택 입력으로 인한 개행문자(enter) 버퍼에서 비우기
+      while (getchar() != '\n' && getchar() != EOF);// 이전 선택 입력으로 인한 개행문자(enter) 버퍼에서 비우기
       getch(); // 사용자 입력대기하며 다음화면 넘어가기 기다림
     }
   }
@@ -876,8 +875,9 @@ void Opening()
     delay(50);          // 0.05초 멈추기
   }
 
-  while ((data = getchar()) != '\n' && data != EOF) // EOF에서 data에 파일의 마지막 문자가 버퍼에 담겨있음, 입력버퍼비워서 사용자가 엔터칠때까지 블로킹함수 getch역할 수행하기
-    getch();
+  while (getchar() != '\n' && getchar() != EOF); // 게임시작을 입력받을 때 사용자가 엔터키로 입력하여, 엔터키가 입력 버퍼 안에있어 입력버퍼비워서 사용자가 엔터칠때까지 블로킹함수 getch역할 수행하기
+  
+  getch(); //EOF 검사하는 이유는, Ctrl + D Ctrl + Z으로 입력을 끝냈었을 수도 있어서(이러면 개행문자가 입력버퍼에 안남음) 혹시 모를 안정성을 위한 표준임
 
   clrscr();
   printf("\n\n\n\n\n");
@@ -908,7 +908,7 @@ void Opening()
     user.attack = my_random(8) + 10;                   // 랜덤 공격력
     user.exp = my_random(8 * user.lv * user.lv) + 100; // 랜덤 경험치 경험치는 왜 랜덤으로 처음에 주지 0부터 시작해야 맞지않나?
     user.defence = 0;                                  // 방어력 0
-    user.wh = 1;                                       // 퀘스트 어디까지 도전가능한지 1을깨야 2가 가능함
+    user.wh = 100;//겜진행위해 한번만 바꿀게요                                       // 퀘스트 어디까지 도전가능한지 1을깨야 2가 가능함
   }
   if (ch == 2)
   {
@@ -1176,7 +1176,7 @@ void Q1_5()
   int i;
   l_m = 10;
   monster.lv = 11;
-  monster.lv = 11;
+  // monster.lv = 11;//몬스터 레벨을 두번설정해서 주석처리
   for (i = 0; i < 3; i++)
   {
     strcpy(monster.name, "각목사나이");
@@ -1300,6 +1300,7 @@ void Q2_1()
 }
 void Q2_2()
 {
+  monster.lv = 13;//몬스터 레벨이없음
   l_m = 4;
   strcpy(monster.name, "GoldHamster");
   monster.attack = my_random(20) + 8;
@@ -1335,6 +1336,7 @@ void Q2_2()
 }
 void Q2_3()
 {
+  monster.lv = 14;//몬스터 레벨이없음
   l_m = 4;
   strcpy(monster.name, "Boradolei");
   monster.attack = my_random(36) + 16;
@@ -1371,14 +1373,106 @@ void Q2_3()
   monster.defence = 6;
   monster.exp = my_random(40) + 130;
   set();
+  if (user.wh == 9)//이거는 퀘스트 올라가는게 없어서 추가 깼으면 다음거 도전 기회 줘야함
+    user.wh++;
   return;
 }
 void Q2_4() { return; }
 void Q2_5() { return; }
 void Q2_6() { return; }
-void Q3_1() { return; }
-void Q3_2() { return; }
-void Q3_3() { return; }
+void Q3_1() 
+{ 
+  monster.lv = 18;//몬스터 레벨이없음 이것도 나중에 난이도 조정...
+  l_m = 4;
+  strcpy(monster.name, "단소 master skeleton_1");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  monster.attack = my_random(1) + 1;
+  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 1;
+  monster.exp = my_random(1) + 1;
+  set();
+  strcpy(monster.name, "단소 master skeleton_2");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  monster.attack = my_random(1) + 1;
+  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 1;
+  monster.exp = my_random(1) + 1;
+  set();
+  strcpy(monster.name, "단소 master skeleton_3");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  monster.attack = my_random(1) + 1;
+  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 1;
+  monster.exp = my_random(1) + 1;
+  set();
+  strcpy(monster.name, "동상 최윤덕");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  monster.attack = my_random(1) + 1;
+  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 1;
+  monster.exp = my_random(1) + 1;
+  set();
+
+  if (user.wh == 13)
+    user.wh++;
+
+  return; 
+}
+void Q3_2() 
+{ 
+  l_m = 4;
+  monster.lv = 19;//몬스터 레벨이없음 이것도 나중에 난이도 조정...
+  strcpy(monster.name, "비만 비둘기");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  monster.attack = my_random(1) + 1;
+  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 1;
+  monster.exp = my_random(1) + 1;
+  set();
+  strcpy(monster.name, "시라 비둘기");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  monster.attack = my_random(1) + 1;
+  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 1;
+  monster.exp = my_random(1) + 1;
+  set();
+  strcpy(monster.name, "제트제트 비둘기");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  monster.attack = my_random(1) + 1;
+  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 1;
+  monster.exp = my_random(1) + 1;
+  set();
+  strcpy(monster.name, "프록시");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  monster.attack = my_random(1) + 1;
+  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 1;
+  monster.exp = my_random(1) + 1;
+  set();
+
+  if (user.wh == 14)
+    user.wh++;
+
+  return; 
+}
+void Q3_3() 
+{ 
+  l_m = 1;
+  monster.lv = 20;//몬스터 레벨이없음 이것도 나중에 난이도 조정...
+  strcpy(monster.name, "까마 깡패");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  monster.attack = my_random(1) + 1;
+  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 1;
+  monster.exp = my_random(1) + 1;
+  set();
+
+  if (user.wh == 15)
+    user.wh++;
+
+  return; 
+}
 void Q3_4() { return; }
 void Q3_5() { return; }
 void Q3_6() { return; }
