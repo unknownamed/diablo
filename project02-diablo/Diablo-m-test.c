@@ -27,25 +27,25 @@ void Q3_5();
 void Q3_6();
 void Q4_1();
 void Q4_2();
-void Q4_3(); // 게임 스토리 퀘스트들
-void h_m();
-void set();
-void Opening();
-void Load();
-void Insert_magic();
-void Insert_weapon();
-void Insert_defence();
-void Play_1();
-void Item_store();
-void Defence_Store();
-void Save_option();
-void Condition();
-void Weapon_Store();
-void Battle();
-void cheatcenter();
-void M_A();
-void Mg();
-int my_random(int n); // 0 - (n-1) 범위 랜덤함수
+void Q4_3(); // 게임 스토리 퀘스트들 + 몬스터 세팅 + 유저의 퀘스트 클리어시 도전범위 확대
+void h_m();//몬스터에게 입은 데미지
+void set();//싸움 선택지 + levelup + 게임오버 조건 userhp == 0
+void Opening();//오프닝스토리
+void Load();//세이브파일에 저장된 캐릭터 정보 넣어서 불러오기
+void Insert_magic();//마법종류정보 들고오기
+void Insert_weapon();//무기종류정보 들고오기
+void Insert_defence();//방어구종류정보 들고오기
+void Play_1();//캠프 + 유저 스탯 회복 + 저장 etc 메뉴 역할
+void Item_store();//포션 상점
+void Defence_Store();//방어구 상점
+void Save_option();//현재 캐릭터 상태를 세이브 파일에 저장
+void Condition();//캐릭터 상태창
+void Weapon_Store();//무기 상점
+void Battle();//퀘스트 도전하기
+void cheatcenter();//치트키 1008로 캠프에서 어떤 치트를 쓸껀지 선택가능
+void M_A();//평타로 몬스터에게 넣은데미지
+void Mg();//마법스킬으로 몬스터에게 넣은데미지
+int my_random(int n); // 0 - (n-1) 범위 랜덤함수, 캐릭터 스탯, 몬스터 스탯에 영향
 
 // Windows 전용 함수 대체
 void clrscr()
@@ -136,7 +136,7 @@ void delay(int ms)
 
 // kbhit 대체 (non-blocking 키 입력 확인)
 int kbhit(void)
-{//<conio.h>에만 kbhit 존재 리눅스 유닉스는 지원x, 터미널 설정을 바꿔서 getchar는 사용자의 입력을 기다리지만 kbhit으로 사용자의 입력이없다면 프로그램의 실행을 막지않고 넘어갈수있음
+{                            //<conio.h>에만 kbhit 존재 리눅스 유닉스는 지원x, 터미널 설정을 바꿔서 getchar는 사용자의 입력을 기다리지만 kbhit으로 사용자의 입력이없다면 프로그램의 실행을 막지않고 넘어갈수있음
   struct termios oldt, newt; //<termios.h>내부에 구조체 선언되어있음
   int ch;
   int oldf;
@@ -247,7 +247,7 @@ int main()
 {
   int a;       // 메뉴 번호 1, 2, 3
   randomize(); // 랜덤함수의 시드값설정
-  cheat = 0;
+  //cheat = 0;//왜필요하지? cheat는 나중에 게임당 cheat사용횟수 제한하려고하는건가 현재는 안씀
   while (1)
   {
     clrscr();      // 화면 지우고 깨끗한 화면에서 시작
@@ -304,22 +304,24 @@ void Insert_defence() // 파일에있는 방어구 정보 들고오기
 }
 void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 스탯 아이템사고 저장하고 메인 메뉴같은느낌
 {
-  int i, q;//사용자 입력 받는 변수
+  int i, q; // 사용자 입력 받는 변수
   clrscr();
   user.nhp = user.hp; // 현재 피 hp만땅채우기, 퀘스트 깨면서 깍인 hp
   user.nmp = user.mp;
-  for (i = 0; i < 8; i++) // 각 아이템 + 방어력을
-    if (user.item[i] > 20)//포션 종류 싹돌면서 최대수량 20개로 맞춰버림, 그래도 무한반복문 아니니 더 살수있는거 아니냐 할수도있지만, 매입력후에 다시 자기자신을 부름 종료조건은 exit를 부를때밖에없음
+  for (i = 0; i < 8; i++)  // 각 아이템 + 방어력을
+    if (user.item[i] > 20) // 포션 종류 싹돌면서 최대수량 20개로 맞춰버림, 그래도 무한반복문 아니니 더 살수있는거 아니냐 할수도있지만, 매입력후에 다시 자기자신을 부름 종료조건은 exit를 부를때밖에없음
     {
       user.item[i] = 20;
       printf("%d번 포션의 수량이 20개 이상이 되어서 자동으로 소모됩니다", i + 1);
-      getch();
+      while (getchar() != '\n' && getchar() != EOF);//멘트 보여주려고
+      getch(); // 문구 읽을때까지 시간줌 사용자가 입력해야 넘어감
       clrscr();
     } // 포션은 20개를 넘을수 없음
-  if (user.defence > 20)//방어력최대를 20으로 맞춰버림
+  if (user.defence > 20) // 방어력최대를 20으로 맞춰버림
   {
     user.defence = 20;
     printf("디펜스가 20이상이 되면 자동으로 디펜스가 하락됩니다.");
+    while (getchar() != '\n' && getchar() != EOF);//멘트 보여주려고
     getch();
     clrscr();
   } // 방어력은 20을 넘을수없음
@@ -332,22 +334,22 @@ void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 �
   printf("                    6. Save                       \n");
   printf("                    7. Exit                       \n");
   printf("   Please Insert Number:                          \n");
-  gotoxy(26, 10);//개행문자까지 세면 10번째 줄에 출력하는게 맞음
+  gotoxy(26, 10); // 개행문자까지 세면 10번째 줄에 출력하는게 맞음
   scanf("%d", &q);
   if (q == 2)
-    Item_store();
+    Item_store(); // 포션 구매
   if (q == 4)
-    Defence_Store();
+    Defence_Store(); // 방어구 구매
   if (q == 6)
-    Save_option();
+    Save_option(); // 저장하기
   if (q == 7)
-    exit(0);//프로그램 종료
+    exit(0); // 프로그램 종료
   if (q == 1)
-    Condition();
+    Condition(); // 캐릭터 상태창
   if (q == 3)
-    Weapon_Store();
+    Weapon_Store(); // 무기 구매
   if (q == 5)
-    Battle();
+    Battle(); // 퀘스트 깨러가기
   if (q == 1008)
     cheatcenter(); // 숨겨진 치트코드 1008입력시 무지막지한 치트사용이 가능함
   Play_1();
@@ -389,6 +391,7 @@ void cheatcenter() //?? 합법치트?
       break;
     }
     printf("\nComplete!"); // 치트 적용 완료 문구
+    while (getchar() != '\n' && getchar() != EOF); // 치트 적용 완료 문구를 볼려고 앞의 치트 선택 입력에서의 엔터키 입력버퍼를 비움
     getch();
     break;
   }
@@ -396,7 +399,7 @@ void cheatcenter() //?? 합법치트?
 }
 void Battle() // 퀘스트 진행 선택하는 함수
 {
-  int i, j, k, l, time;//l은 퀘스트 선택
+  int i, j, k, l, time; // l은 퀘스트 선택
   FILE *fp24;
   while (1)
   {
@@ -415,14 +418,14 @@ void Battle() // 퀘스트 진행 선택하는 함수
     printf("  ┃6. Quest 6┃12 Quest 6┃18.Quest 6┃          ┃\n");
     printf("  ┗━━━━━┻━━━━━┻━━━━━┻━━━━━┛\n");
     printf("Select Quest Number(1~%2d):", user.wh); // 유저가 클리어한 곳까지만 갈수있음
-    gotoxy(27, 11);
+    gotoxy(28, 11);                                 //: 위치가 27이라서 입력이랑 겹쳐서 : 사라짐
     scanf("%d", &l);
-    if (l < 0 || l > user.wh)//사용자가 클리한한거 고려해서 갈수있는데가 제한됨
+    if (l < 0 || l > user.wh) // 사용자가 클리한한거 고려해서 갈수있는데가 제한됨
     {
       printf("\n You can't go there....");
-      while (getchar() != '\n' && getchar() != EOF);//버퍼에 사용자의 퀘스트입력 받고 입력버퍼에 엔터가 남아서 멘트가 안뜨는거 해결하려고 버퍼 비움
+      while (getchar() != '\n' && getchar() != EOF); // 버퍼에 사용자의 퀘스트입력 받고 입력버퍼에 엔터가 남아서 멘트가 안뜨는거 해결하려고 버퍼 비움
       getch();
-      continue;//다사 입력 받기
+      continue; // 다시 입력 받기
     }
     if (l == 1)
       fp24 = fopen("QUEST1_1.DAT", "rt");
@@ -467,22 +470,24 @@ void Battle() // 퀘스트 진행 선택하는 함수
     if (l == 21)
       fp24 = fopen("QUEST4_3.DAT", "rt");
     if (l == 0)
-      break;
-    if (l > 0 && l <= user.wh)
+      break;                   // battle함수 종료후 play_1으로 돌아가기
+    if (l > 0 && l <= user.wh) // 퀘스트 접근 가능하다면
     {
       clrscr();
-      printf("\n ");
+      printf("\n "); // 개행하고
       time = 30;
+      while (getchar() != '\n' && getchar() != EOF);//한글자씩 보여주기위해 kbhit에서 엔터키 남아있으면 delay 0으로 안만드려고
       while (fscanf(fp24, "%c", &data) != EOF)
       {
         if (kbhit())
           time = 0;
         printf("%c", data);
-        delay(time);
+        fflush(stdout); // 한글자씩 보이는 효과 보여줄려고, wsl(완전한 리눅스환경은 아니라 동작 차이나는것같은데)에서 이거는 없어도 되긴했지만 일단 있는게 좋을것같긴한데 수정하지말라니깐...어카지
+        delay(time);    // 0.001*30 0.03초 멈췄다가
       }
-      if (time == 0)
+      if (time == 0) // 만약 중간에 입력해서 스토리 뛰어 넘기기 했다면 그키넘기고 마지막 getch로 스토리 읽을시간줌
         getch();
-      getch();
+      getch(); // 그냥 딜레이 있는채로 읽었다면 마지막 getch만 해서 퀘스트 시작전에 읽을 시간줌
     }
     if (l == 1)
       Q1_1();
@@ -529,7 +534,7 @@ void Battle() // 퀘스트 진행 선택하는 함수
   }
   return;
 }
-void Potion()
+void Potion()//포션 먹기
 {
   int l;
   printf("\n    M    E    N    U          YOURS ");
@@ -547,8 +552,8 @@ void Potion()
   printf("\nWhat you eat? :  ");
   scanf("%d", &l);
   if (l == 9)
-    set();
-  if (user.item[l - 1] != 0)
+    set();//다시 배틀로 돌아가기 set,퀘스트 현장으로 돌아가기
+  if (user.item[l - 1] != 0)//포션이 0개아니라면 포션먹기
   {
     switch (l)
     {
@@ -597,11 +602,12 @@ void Potion()
       user.item[7]--;
       break;
     }
-    h_m();
+    h_m();//몬스터턴, 유저가 포션먹어서 한턴씀, 몬스터에게 공격은 안했으니 몬스터 살아있고 몬스터는 무조건 공격함
   }
-  else
+  else//선택 포션의 유저가 가진 포션이 없음
   {
     printf("You don't have that potion!!!");
+    while (getchar() != '\n' && getchar() != EOF);//멘트 보여주려고
     getch();
     set();
   }
@@ -630,9 +636,10 @@ void Weapon_Store() // 무기 상점 함수
     if (weapon[l - 1].cost > user.gold && l > 0 && l < count1 + 1)
     {
       printf("\n Need More Money");
+      while (getchar() != '\n' && getchar() != EOF);//멘트 보여주려고
       getch();
       continue;
-    }    // 유저가 살수없을때, l-1은 무기번호때문에 +1해줬음 앞에서
+    } // 유저가 살수없을때, l-1은 무기번호때문에 +1해줬음 앞에서
     else // 유저가 살수있을때
     {
       user.gold -= weapon[l - 1].cost;   // 돈썼음
@@ -643,13 +650,13 @@ void Weapon_Store() // 무기 상점 함수
       printf("\nH    P: %3d + %3d -> %3d", user.hp - weapon[l - 1].hp_bonus, weapon[l - 1].hp_bonus, user.hp); // 증가치 보여줌
       printf("\nM    P: %3d + %3d -> %3d", user.mp - weapon[l - 1].mp_bonus, weapon[l - 1].mp_bonus, user.mp);
       printf("\nATTACK: %3d + %3d -> %3d", user.attack - weapon[l - 1].power, weapon[l - 1].power, user.attack);
-      while (getchar() != '\n' && getchar() != EOF);// 이전 선택 입력으로 인한 개행문자(enter) 버퍼에서 비우기
+      while (getchar() != '\n' && getchar() != EOF);      // 이전 선택 입력으로 인한 개행문자(enter) 버퍼에서 비우기
       getch(); // 사용자 입력대기하며 다음화면 넘어가기 기다림
     }
   }
   return;
 }
-void Defence_Store()
+void Defence_Store()//방어구 상점
 {
   int i, j, k, l;
   while (1)
@@ -672,6 +679,7 @@ void Defence_Store()
     if (defence[l - 1].cost > user.gold && l > 0 && l < count1 + 1)
     {
       printf("\n Need More Money");
+      while (getchar() != '\n' && getchar() != EOF);//멘트보이게하려고
       getch();
       continue;
     }
@@ -685,14 +693,15 @@ void Defence_Store()
       printf("\nH    P : %3d + %3d -> %3d", user.hp - defence[l - 1].hp, defence[l - 1].hp, user.hp);
       printf("\nM    P : %3d + %3d -> %3d", user.mp - defence[l - 1].mp, defence[l - 1].mp, user.mp);
       printf("\nDEFENCE: %3d + %3d -> %3d", user.defence - defence[l - 1].defence, defence[l - 1].defence, user.defence);
+      while (getchar() != '\n' && getchar() != EOF);//멘트 보여주려고
       getch();
     }
   }
   return;
 }
-void Item_store()
+void Item_store()//포션 상점
 {
-  int cost[8] = {50, 50, 100, 100, 500, 500, 1000, 1000};
+  int cost[8] = {50, 50, 100, 100, 500, 500, 1000, 1000};//포션 값, 이거는 파일에서 들고오는게 아니라서 이렇게함
   int i, j, k, l;
   while (1)
   {
@@ -720,6 +729,7 @@ void Item_store()
     {
       clrscr();
       printf("\n Need More Money");
+      while (getchar() != '\n' && getchar() != EOF);//멘트보이게할려고
       getch();
       continue;
     }
@@ -761,10 +771,11 @@ void Save_option() // 현재 유저정보를 세이브파일에 넣는 함수
   fprintf(fp3, "\n%d", user.item[7]);
   fclose(fp3);
   printf("\n 세이브가 완료되었습니다<Enter>"); // 세이브 완료 문구
-  getch();                                     // 그다음 사용자의 입력이 들어오기 전까지 기다림
+  while (getchar() != '\n' && getchar() != EOF);//멘트 보여주려고
+  getch(); // 그다음 사용자의 입력이 들어오기 전까지 기다림
   return;
 }
-void Condition()
+void Condition()//유저 상태창
 {
   int i;
   clrscr();
@@ -784,7 +795,7 @@ void Condition()
   textcolor(15);
   for (i = 0; i < 8; i++)
   {
-    if (magic[i].lv <= user.lv)
+    if (magic[i].lv <= user.lv)//유저 레벨에 따라 마법 스킬 쓸수있는 범위가 달라짐
     {
       printf("\n NAME: %16s ┃  Damage: %3d ┃ Mp: %4d ┃  Level: %3d", magic[i].name, magic[i].power, magic[i].ump, magic[i].lv);
     }
@@ -792,6 +803,7 @@ void Condition()
   textcolor(15);
   printf("\n━━━━━━━━━━━━┻━━━━━━━┻━━━━━┻━━━━━━━");
   printf("\n\n\n  < E N T E R >");
+  while (getchar() != '\n' && getchar() != EOF); // 사용자가 선택 입력하면서 버퍼에 남은 엔터 비워주기
   getch();
   return;
 }
@@ -857,12 +869,13 @@ void Load() // 세이브 파일에서 저장된 캐릭터 정보를 들고와서
   if (code != (user.lv + user.cs + user.nhp + user.nmp + user.gold + user.exp) / user.lv + user.lv)
   {                                                                  // 게임 파일이 저장될때 캐릭터 정보랑 바뀌었으면 숫자가 달라진걸 검사
     printf("이런 치사한넘 .. 이런 게임을 에디트 하려 하다니... !!"); // 파일 조작하지마라는 경고 문구
+    while (getchar() != '\n' && getchar() != EOF);//멘트 보여주려고
     getch();
     exit(0);
   }
   return;
 }
-void Opening()
+void Opening()//오프닝 스토리 + 유저 캐릭터 선택
 {
   FILE *fp0 = fopen("OPENING.QWE", "rt"); // 오프닝 스토리파일 열기
   int ch, i;
@@ -872,12 +885,13 @@ void Opening()
   while (fscanf(fp0, "%c", &data) != EOF) // 파일의 데이터 읽는 함수, EOF일때 return바로 data에 저장 X, 파일 끝까지(즉 모든 텍스트를 읽을때 동안 반복 한글자씩 읽어옴)
   {
     printf("%c", data); // 한글자씩 찍기(출력버퍼때문에 0.05초씩 멈추면서 계속쌓임, 개행문자 만나면 출력하는 메커니즘 그래서 한줄씩 출력보임)
+    fflush(stdout);     // 한글자씩 보이는 효과 보여줄려고
     delay(50);          // 0.05초 멈추기
   }
 
   while (getchar() != '\n' && getchar() != EOF); // 게임시작을 입력받을 때 사용자가 엔터키로 입력하여, 엔터키가 입력 버퍼 안에있어 입력버퍼비워서 사용자가 엔터칠때까지 블로킹함수 getch역할 수행하기
-  
-  getch(); //EOF 검사하는 이유는, Ctrl + D Ctrl + Z으로 입력을 끝냈었을 수도 있어서(이러면 개행문자가 입력버퍼에 안남음) 혹시 모를 안정성을 위한 표준임
+
+  getch(); // EOF 검사하는 이유는, Ctrl + D Ctrl + Z으로 입력을 끝냈었을 수도 있어서(이러면 개행문자가 입력버퍼에 안남음) 혹시 모를 안정성을 위한 표준임
 
   clrscr();
   printf("\n\n\n\n\n");
@@ -908,7 +922,7 @@ void Opening()
     user.attack = my_random(8) + 10;                   // 랜덤 공격력
     user.exp = my_random(8 * user.lv * user.lv) + 100; // 랜덤 경험치 경험치는 왜 랜덤으로 처음에 주지 0부터 시작해야 맞지않나?
     user.defence = 0;                                  // 방어력 0
-    user.wh = 100;//겜진행위해 한번만 바꿀게요                                       // 퀘스트 어디까지 도전가능한지 1을깨야 2가 가능함
+    user.wh = 100;                                     // 겜진행위해 한번만 바꿀게요                                       // 퀘스트 어디까지 도전가능한지 1을깨야 2가 가능함
   }
   if (ch == 2)
   {
@@ -935,16 +949,16 @@ void Opening()
     user.defence = 0;
     user.wh = 1;
   }
-  user.gold = 5000000; // 골드 기본 500 시작 + 게임 진행을 위해 조작 하겠음
+  user.gold = 500; // 골드 기본 500 시작 ,겜진행 위해 잠깐바꿈
   for (i = 0; i < 8; i++)
     user.item[i] = 0; // 아이템 없이 시작
   fclose(fp0);        // 파일을 열었으면 닫아야함 자원반환(메모리(파일 버퍼), 파일 디스크립터(os가 파일을 추적하는데 사용하는 테이블,표))
   return;
 }
-void set()
+void set()//몬스터가 죽을경우 얻는 골드 경험치를 보여주고 경험치가 레벨업 조건 되면 사용자의 능력치를 올려줌
 {
 
-  int re, input;
+  int re, input;//re는 안씀 왜 있지?
   randomize();
   while (1)
   {
@@ -1039,6 +1053,9 @@ void set()
     case 3:
       Potion();
       break;
+    case 4:
+      Play_1();//도망가는 함수가 없음, 도망치고 피채우고 캠프에서 템도좀사고
+      return;//여기서 끝났다는걸 명확히하기위해 딱히 필요는없을듯
     }
   }
   return;
@@ -1046,7 +1063,7 @@ void set()
 void Q1_1()
 {
   int i;
-  if (user.lv >= 16)
+  if (user.lv >= 16) // 16렙 되면 초보자 퀘스트는 더이상 못깨게 만듬
   {
     printf("\n당신은 레벨이 높아 더이상 출입 불가능합니다.<Enter>");
     getch();
@@ -1300,7 +1317,7 @@ void Q2_1()
 }
 void Q2_2()
 {
-  monster.lv = 13;//몬스터 레벨이없음
+  monster.lv = 13; // 몬스터 레벨이없음
   l_m = 4;
   strcpy(monster.name, "GoldHamster");
   monster.attack = my_random(20) + 8;
@@ -1336,7 +1353,7 @@ void Q2_2()
 }
 void Q2_3()
 {
-  monster.lv = 14;//몬스터 레벨이없음
+  monster.lv = 14; // 몬스터 레벨이없음
   l_m = 4;
   strcpy(monster.name, "Boradolei");
   monster.attack = my_random(36) + 16;
@@ -1373,39 +1390,31 @@ void Q2_3()
   monster.defence = 6;
   monster.exp = my_random(40) + 130;
   set();
-  if (user.wh == 9)//이거는 퀘스트 올라가는게 없어서 추가 깼으면 다음거 도전 기회 줘야함
+  if (user.wh == 9) // 이거는 퀘스트 올라가는게 없어서 추가 깼으면 다음거 도전 기회 줘야함
     user.wh++;
   return;
 }
 void Q2_4() { return; }
 void Q2_5() { return; }
 void Q2_6() { return; }
-void Q3_1() 
-{ 
-  monster.lv = 18;//몬스터 레벨이없음 이것도 나중에 난이도 조정...
+void Q3_1()
+{
+  monster.lv = 18; // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
   l_m = 4;
-  strcpy(monster.name, "단소 master skeleton_1");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
-  monster.attack = my_random(1) + 1;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
-  monster.gold = my_random(1) + 1;
-  monster.defence = 1;
-  monster.exp = my_random(1) + 1;
-  set();
-  strcpy(monster.name, "단소 master skeleton_2");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
-  monster.attack = my_random(1) + 1;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
-  monster.gold = my_random(1) + 1;
-  monster.defence = 1;
-  monster.exp = my_random(1) + 1;
-  set();
-  strcpy(monster.name, "단소 master skeleton_3");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
-  monster.attack = my_random(1) + 1;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
-  monster.gold = my_random(1) + 1;
-  monster.defence = 1;
-  monster.exp = my_random(1) + 1;
-  set();
-  strcpy(monster.name, "동상 최윤덕");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  int i;
+  for (i = 0; i < 3; i++)
+  {
+
+    strcpy(monster.name, "단소 master skeleton"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+    monster.attack = my_random(1) + 1;
+    monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+    monster.gold = my_random(1) + 1;
+    monster.defence = 1;
+    monster.exp = my_random(1) + 1;
+    set();
+  }
+
+  strcpy(monster.name, "동상 최윤덕"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(1) + 1;
   monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
@@ -1416,34 +1425,34 @@ void Q3_1()
   if (user.wh == 13)
     user.wh++;
 
-  return; 
+  return;
 }
-void Q3_2() 
-{ 
+void Q3_2()
+{
   l_m = 4;
-  monster.lv = 19;//몬스터 레벨이없음 이것도 나중에 난이도 조정...
-  strcpy(monster.name, "비만 비둘기");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  monster.lv = 19;                     // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
+  strcpy(monster.name, "비만 비둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(1) + 1;
   monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
   set();
-  strcpy(monster.name, "시라 비둘기");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  strcpy(monster.name, "시라 비둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(1) + 1;
   monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
   set();
-  strcpy(monster.name, "제트제트 비둘기");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  strcpy(monster.name, "제트제트 비둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(1) + 1;
   monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
   set();
-  strcpy(monster.name, "프록시");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  strcpy(monster.name, "프록시"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(1) + 1;
   monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
@@ -1454,13 +1463,13 @@ void Q3_2()
   if (user.wh == 14)
     user.wh++;
 
-  return; 
+  return;
 }
-void Q3_3() 
-{ 
+void Q3_3()
+{
   l_m = 1;
-  monster.lv = 20;//몬스터 레벨이없음 이것도 나중에 난이도 조정...
-  strcpy(monster.name, "까마 깡패");//아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  monster.lv = 20;                   // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
+  strcpy(monster.name, "까마 깡패"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(1) + 1;
   monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
@@ -1471,7 +1480,7 @@ void Q3_3()
   if (user.wh == 15)
     user.wh++;
 
-  return; 
+  return;
 }
 void Q3_4() { return; }
 void Q3_5() { return; }
@@ -1480,20 +1489,20 @@ void Q4_1() { return; }
 void Q4_2() { return; }
 void Q4_3() { return; }
 
-void M_A()
+void M_A()//monster to 평타 attack? 몬스터에게 공격? 몬스터의 방어력을 생각해서
 {
   int cr, ud;
   randomize();
-  ud = my_random(4) - 2 + user.attack - monster.defence;
+  ud = my_random(4) - 2 + user.attack - monster.defence;//유저가 몬스터에게 입히는 데미지
   if (ud < 0)
     ud = 0;
 
   cr = my_random(40);
-  if (cr == 3)
+  if (cr == 3)//랜덤 함수 돌려서 3걸리면 크리티컬 터짐
   {
     gotoxy(10, 13);
     printf("풀 파워~! 크리티컬 어택 %d만큼의 데미지!", ud * 3);
-    monster.nhp = monster.nhp - (ud * 3);
+    monster.nhp = monster.nhp - (ud * 3);//현재 데미지의 3배 데미지 넣음
     getch();
   }
   else
@@ -1501,27 +1510,27 @@ void M_A()
     if (ud == 0)
     {
       gotoxy(10, 13);
-      printf(" ~~ ㅋㅋ..");
+      printf(" ~~ ㅋㅋ..");//몬스터가 데미지 안들어간다고 비웃음
     }
     else
     {
       gotoxy(10, 13);
-      printf("당신은 %s에게 물리적인 힘으로 %d만큼의 충격을 가합니다....", monster.name, ud);
+      printf("당신은 %s에게 물리적인 힘으로 %d만큼의 충격을 가합니다....", monster.name, ud);//그냥 원래 들어가야할 데미지
       monster.nhp -= ud;
     }
   }
   getch();
   if (monster.nhp > 0)
-    h_m();
+    h_m();//몬스터 턴 유저가 한턴써서 공격함, 몬스터가 살아있으니 몬스터한테 맞아야함
   return;
 }
 
-void h_m()
+void h_m()//heart monster? 유저의 방어력 고려하여 몬스터에게 데미지 입는거?
 {
   int md, s;
   randomize();
-  s = my_random(6);
-  md = my_random(4) - 2 + monster.attack - user.defence;
+  s = my_random(6);//멘트 다같으면 재미없으니 공격당하는 멘트 6개의 선택지로 좀 재밌게만든듯
+  md = my_random(4) - 2 + monster.attack - user.defence;//몬스터에게 입는 데미지
   if (md <= 0)
     md = 1;
 
@@ -1552,7 +1561,7 @@ void h_m()
   getch();
   return;
 }
-void Mg()
+void Mg()//몬스터에게 입히는 마법 공격을 선택하고 데미지 입히기 
 {
   int bonus, w, in, i, xx, s = 0;
   gotoxy(1, 13);
@@ -1567,28 +1576,29 @@ void Mg()
     }
   }
   printf("\n━━━━━━━━━━━━┻━━━━━━━┻━━━━━┻━━━━━━━");
-xx:
+xx://goto문으로 다시 입력 받음
   printf("\n0.Cancel ,Magic Order(1~%d):", s);
   scanf(" %d", &in);
 
   if (in < 0 || in > s || magic[in - 1].ump > user.nmp)
-    goto xx;
+    goto xx;//유저가 선택범위 벗어나거나 마나 딸려서 안될때 다시 입력 받으려고
   if (in == 0)
   {
-    printf("\n 그런것은 불가능 합니다.<Enter>");
+    printf("\n 그런것은 불가능 합니다.<Enter>");//??왜 불가능하지? 유저가 마법 취소하는건데 멘트이상하네
+    while(getchar() != '\n' && getchar() != EOF);//멘트보여주려고
     getch();
     set();
   }
   else
   {
-    w = my_random(3);
+    w = my_random(3);//캐릭터 따라서 마법의 보너스 스탯이 달라짐 마법 특화캐는 더 데미지 줄수있게하는듯
     if (user.cs == 1)
       bonus = my_random(magic[in - 1].power + user.lv * 4);
     if (user.cs == 2)
       bonus = my_random(magic[in - 1].power + user.lv * 8);
     if (user.cs == 3)
       bonus = my_random(magic[in - 1].power + user.lv * 6);
-    switch (w)
+    switch (w)//캐릭터 따라서 마법쓸때 멘트도 다름
     {
     case 0:
       textcolor(15);
@@ -1609,6 +1619,6 @@ xx:
     getch();
   }
   if (monster.nhp > 0)
-    h_m();
+    h_m();//그다음 턴, 유저 턴 끝남
   return;
 }
