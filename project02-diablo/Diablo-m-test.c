@@ -4,7 +4,12 @@
 #include <math.h>
 #include <time.h>
 #include <unistd.h>
-#include <termios.h>
+//windows와 linux의 크로스 플랫폼을 위한 헤더파일 (linux에서는 실행해보지 못함 테스트 필요)
+#ifdef _WIN32 
+    #include <conio.h> 
+#else
+    #include <termios.h>
+#endif
 #include <fcntl.h>
 
 
@@ -37,7 +42,11 @@ void delay(int ms) {
 }
 
 
+//windows와 linux의 크로스 플랫폼을 위한 헤더파일 (linux에서는 실행해보지 못함 테스트 필요)
 int kbhit(void) {
+#if _WIN32
+_kbhit();
+#else 
     struct termios oldt, newt;
     int ch;
     int oldf;
@@ -61,10 +70,14 @@ int kbhit(void) {
     fcntl(STDIN_FILENO, F_SETFL, oldf);
 
     return hit;
+#endif
 }
 
-
+//windows와 linux의 크로스 플랫폼을 위한 헤더파일 (linux에서는 실행해보지 못함 테스트 필요)
 int getch(void) {
+#ifdef _WIN32
+_getch();
+#else
     struct termios oldattr, newattr;
     int ch;
     tcgetattr(STDIN_FILENO, &oldattr);
@@ -74,6 +87,7 @@ int getch(void) {
     ch = getchar();
     tcsetattr(STDIN_FILENO, TCSANOW, &oldattr);
     return ch;
+#endif
 }
 
 
@@ -674,12 +688,12 @@ void Insert_magic()
  void set()
  {
 
- int re,input;
+ int input;
  randomize();
  while(1)
  {
  clrscr();
- if(monster.nhp<=0) {
+ if(monster.nhp<=0 && (strcmp(monster.name, "디아블로") != 0)) { //쓰러뜨린 몬스터가 디아블로가 아닐때 입니다.
 	printf("\n 캬오~~凸 우케케케케케 꾸르르르르 끄억");
 
 	printf("\n 당신은 %d 만큼의 골드와 %d 만큼의 경험치를 얻습니다",monster.gold,monster.exp);
@@ -704,6 +718,21 @@ void Insert_magic()
 
 	break;
   }
+  if(monster.nhp <= 0 && (strcmp(monster.name, "디아블로") == 0)){ //쓰러뜨린 몬스터가 디아블로 일때 엔딩 느낌을 주기 위해 만들어 봤습니다.
+    clrscr();
+    printf("\n디아블로 : 이 나를 쓰러뜨리다니...");
+    delay(1200);
+    printf("\n디아블로 : 말이... 안...ㄷ...");
+    delay(1200);
+    clrscr();
+    printf("\nALL Clear!!");
+    delay(1200);	
+    printf("\n당신은 %d 만큼의 골드를 얻습니다",monster.gold);
+    getch();
+    user.gold+=monster.gold;
+    l_m--;
+    break;
+    }
  if(user.nhp<=0) {
 	printf("\n 으억! 이렇게 당하다니 이세계의 미래는.....");
 	getch();
@@ -757,7 +786,7 @@ void Insert_magic()
 	 for(i=0;i<10;i++)
 	  {
 		strcpy(monster.name,"Skel_Mid");
-		monster.mp=monster.nmp=monster.nhp=monster.nhp=monster.hp=my_random(14)+7;
+		monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(14)+7;
 		monster.attack=my_random(5)+2;
 		monster.gold=my_random(5)+3;
 		monster.defence=2;
@@ -767,7 +796,7 @@ void Insert_magic()
 	  for(i=0;i<9;i++)
 	  {
 		strcpy(monster.name,"Skel_Gosu");
-		monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(20)+9;
+		monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(20)+9;
 		monster.attack=my_random(1)+3;
 		monster.gold=my_random(3)+1;
 		monster.defence=3;
@@ -780,7 +809,7 @@ void Insert_magic()
 		getch();
 		monster.lv=3;
 		strcpy(monster.name,"Skel_Boss");
-		monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(5)+60;
+		monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(5)+60;
 		monster.attack=my_random(4)+5;
 		monster.gold=my_random(7)+1;
 		monster.defence=1;
@@ -792,7 +821,7 @@ void Insert_magic()
  void Q1_2() {
   l_m=1;
   monster.lv=3;
-  monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(10)+150;
+  monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(10)+150;
   strcpy(monster.name,"Iron_Fish");
   monster.attack=my_random(5)+5;
   monster.gold=my_random(7)+50;
@@ -800,7 +829,7 @@ void Insert_magic()
   monster.exp=my_random(7)+22;
   set();
   monster.lv=8;
-  monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(40)+210;
+  monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(40)+210;
   strcpy(monster.name,"Gold_Fish");
   monster.attack=my_random(6)+5;
   monster.gold=my_random(7)+45;
@@ -816,7 +845,7 @@ void Insert_magic()
  monster.lv=10;
  strcpy(monster.name,"Saladin");
  monster.attack=my_random(7)+4;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(70)+250;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(70)+250;
  monster.gold=100;
  monster.defence=3;
  monster.exp=my_random(37)+45;
@@ -832,7 +861,7 @@ void Insert_magic()
  {
  strcpy(monster.name,"케인똘마니");
  monster.attack=my_random(6)+10;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(50)+150;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(50)+150;
  monster.gold=50;
  monster.defence=0;
  monster.exp=my_random(6)+14;
@@ -841,7 +870,7 @@ void Insert_magic()
  }
  strcpy(monster.name,"데까드케인");
  monster.attack=my_random(6)+4;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(60)+400;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(60)+400;
  monster.gold=60;
  monster.defence=5;
  monster.exp=my_random(70)+37;
@@ -858,7 +887,7 @@ void Insert_magic()
  {
  strcpy(monster.name,"각목사나이");
  monster.attack=my_random(6)+2;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(60)+100;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(60)+100;
  monster.gold=10;
  monster.defence=1;
  monster.exp=my_random(7)+10;
@@ -869,7 +898,7 @@ void Insert_magic()
  {
  strcpy(monster.name,"사시미군단");
  monster.attack=my_random(6)+15;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(20)+10;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(20)+10;
  monster.gold=30;
  monster.defence=2;
  monster.exp=my_random(7)+10;
@@ -880,7 +909,7 @@ void Insert_magic()
  {
  strcpy(monster.name,"장관급부하");
  monster.attack=my_random(6)+11;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(30)+70;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(30)+70;
  monster.gold=10;
  monster.defence=4;
  monster.exp=my_random(7)+20;
@@ -911,7 +940,7 @@ void Insert_magic()
  l_m=0;
  strcpy(monster.name,"안때리얼");
  monster.attack=my_random(6)+14;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(300)+770;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(300)+770;
  monster.gold=10;
  monster.defence=3;
  monster.exp=my_random(400)+200;
@@ -924,42 +953,42 @@ void Insert_magic()
  l_m=5;
  strcpy(monster.name,"Turtle_1");
  monster.attack=my_random(20)+6;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(100)+150;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(100)+150;
  monster.gold=my_random(50)+50;
  monster.defence=8;
  monster.exp=my_random(30)+6;
  set();
  strcpy(monster.name,"Turtle_2");
  monster.attack=my_random(20)+6;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(100)+150;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(100)+150;
  monster.gold=my_random(50)+50;
  monster.defence=6;
  monster.exp=my_random(30)+6;
  set();
  strcpy(monster.name,"Turtle_3");
  monster.attack=my_random(20)+6;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(100)+150;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(100)+150;
  monster.gold=my_random(50)+50;
  monster.defence=7;
  monster.exp=my_random(30)+6;
  set();
  strcpy(monster.name,"Turtle_4");
  monster.attack=my_random(20)+6;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(100)+150;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(100)+150;
  monster.gold=my_random(50)+50;
  monster.defence=4;
  monster.exp=my_random(30)+6;
  set();
  strcpy(monster.name,"Turtle_5");
  monster.attack=my_random(30)+6;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(100)+150;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(100)+150;
  monster.gold=my_random(30)+10;
  monster.defence=5;
  monster.exp=my_random(50)+20;
  set();
  strcpy(monster.name,"동상 단군");
  monster.attack=my_random(10)+16;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(100)+250;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(100)+250;
  monster.gold=my_random(50)+150;
  monster.defence=9;
  monster.exp=my_random(40)+40;
@@ -971,28 +1000,28 @@ void Insert_magic()
  l_m=4;
  strcpy(monster.name,"GoldHamster");
  monster.attack=my_random(20)+8;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(100)+150;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(100)+150;
  monster.gold=my_random(50)+10;
  monster.defence=7;
  monster.exp=my_random(40)+8;
  set();
  strcpy(monster.name,"Jangarian");
  monster.attack=my_random(20)+10;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(100)+250;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(100)+250;
  monster.gold=my_random(50)+10;
  monster.defence=4;
  monster.exp=my_random(30)+5;
  set();
  strcpy(monster.name,"기니피그");
  monster.attack=my_random(20)+6;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(100)+150;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(100)+150;
  monster.gold=my_random(50)+50;
  monster.defence=6;
  monster.exp=my_random(30)+10;
  set();
  strcpy(monster.name,"~시궁쥐~");
  monster.attack=my_random(46)+16;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(100)+350;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(100)+350;
  monster.gold=my_random(50)+10;
  monster.defence=3;
  monster.exp=my_random(40)+40;
@@ -1004,35 +1033,35 @@ void Insert_magic()
  l_m=4;
  strcpy(monster.name,"Boradolei");
  monster.attack=my_random(36)+16;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(100)+350;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(100)+350;
  monster.gold=my_random(50)+10;
  monster.defence=8;
  monster.exp=my_random(40)+30;
  set();
 	strcpy(monster.name,"Ddubi");
  monster.attack=my_random(36)+16;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(100)+350;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(100)+350;
  monster.gold=my_random(50)+10;
  monster.defence=4;
  monster.exp=my_random(40)+30;
  set();
 	strcpy(monster.name,"NaNa");
  monster.attack=my_random(36)+16;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(100)+350;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(100)+350;
  monster.gold=my_random(50)+10;
  monster.defence=4;
  monster.exp=my_random(40)+30;
  set();
   strcpy(monster.name,"Bo");
  monster.attack=my_random(36)+16;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(100)+350;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(100)+350;
  monster.gold=my_random(50)+10;
  monster.defence=3;
  monster.exp=my_random(40)+30;
  set();
   strcpy(monster.name,"BabyOfSun");
  monster.attack=my_random(10)+8;
- monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(100)+1550;
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(100)+1550;
  monster.gold=my_random(500)+100;
  monster.defence=6;
  monster.exp=my_random(40)+130;
@@ -1047,9 +1076,70 @@ void Insert_magic()
  void Q3_4() {return;}
  void Q3_5() {return;}
  void Q3_6() {return;}
- void Q4_1() {return;}
- void Q4_2() {return;}
- void Q4_3() {return;}
+
+ void Q4_1() { //act1, 2의 보스를 합침 이름 바꿀시 반영 필요
+  clrscr();
+ printf("\n안듀리엘 : 죽음조차 우리를 무찌를 수는 없으니");
+ delay(1200);
+ printf("\n안듀리엘 : 죽음에서 돌아와 더 강력해지고");
+ delay(1200);
+ printf("\n안듀리엘 : 둘이 합쳐져 완전해진 우리를 이겨봐라!!");
+ delay(1200);
+ printf("\n%s: 승부다!!\n <Enter> ",user.name);
+ getch();
+ getch();
+ l_m=0;
+ strcpy(monster.name,"안듀리엘");
+ monster.attack=my_random(1)+1; //밸런스 한번에 조절할 필요가 있음
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(1)+1;
+ monster.gold=my_random(1)+1;
+ monster.defence=8;
+ monster.exp=my_random(1)+1;
+ set();
+ if(user.wh==19) user.wh++;
+ return;}
+ void Q4_2() { //act3의 보스 이름을 사용 바꿀시 반영 필요
+  clrscr();
+ printf("\n각성 메피스토 : 죽음조차 나를 무찌를 수는 없으니");
+ delay(1200);
+ printf("\n각성 메피스토 : 죽음에서 돌아와 더 강력해지고");
+ delay(1200);
+ printf("\n각성 메피스토 : 홀로 완전해진 나를 이겨봐라!!");
+ delay(1200);
+ printf("\n%s: 엥.. 이거 어디서 본거 같은데 어쨋든 승부다!!\n <Enter> ",user.name);
+ getch();
+ getch();
+ l_m=0;
+	strcpy(monster.name,"각성 메피스토");
+ monster.attack=my_random(1)+1; //밸런스 한번에 조절할 필요가 있음
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(1)+1;
+ monster.gold=my_random(1)+1;
+ monster.defence=4;
+ monster.exp=my_random(1)+1;
+ set(); 
+ if(user.wh==20) user.wh++;
+ return;}
+ void Q4_3() {
+   clrscr();
+ printf("\n디아블로 : 도대체 얼마나....");
+ delay(1200);
+ printf("\n디아블로 : 얼마나 나를 방해해야 속이 시원해 지는 것이냐");
+ delay(1200);
+ printf("\n디아블로 : 더이상을 참아 줄 수가 없다. 너를 해치워주마");
+ delay(1200);
+ printf("\n%s: 여기까지 와서 질 순 없지 각오해라!!\n <Enter> ",user.name);
+ getch();
+ getch();
+ l_m=0;
+  strcpy(monster.name,"디아블로");
+ monster.attack=my_random(1)+1; //밸런스 한번에 조절할 필요가 있음
+ monster.mp=monster.nmp=monster.nhp=monster.hp=my_random(1)+1;
+ monster.gold=my_random(1)+1;
+ monster.defence=6;
+ monster.exp=my_random(1)+1;
+ if(user.wh==21) user.wh++;
+ set();
+ return;}
 
 
 
@@ -1108,7 +1198,7 @@ void	 M_A()
   }
   void Mg()
   {
-  int bonus,w,in,i,xx,s=0;
+  int bonus,w,in,i,s=0;
   gotoxy(1,13);printf("     Can Private Magic: \n ");
   printf("\n━━━━━━━━━━━━┳━━━━━━━┳━━━━━┳━━━━━━━");
   for(i=0;i<8;i++)
