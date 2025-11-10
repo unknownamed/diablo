@@ -785,7 +785,7 @@ void Condition()//유저 상태창
   printf("          L e  v  e  l: %d\n", user.lv);
   printf("          H          P: %d/%d\n", user.nhp, user.hp);
   printf("          M          P: %d/%d\n", user.nmp, user.mp);
-  printf("          Attack Point: %d ~ %d\n", user.attack - 2, user.attack + 2);
+  printf("          Attack Point: %d ~ %d\n", user.attack - 2, user.attack + 2);//??왜 -2 +2 범위지?
   printf("          DefencePoint: %d\n", user.defence);
   printf("          Need     Exp: %d \n", user.exp);
   printf("          G   O  L   D: %d \n", user.gold);
@@ -1026,7 +1026,7 @@ void set()//몬스터가 죽을경우 얻는 골드 경험치를 보여주고 �
     gotoxy(1, 5);
     printf("   4.Run Away                  ┃   M  P: %4d/%4d        %4d/%4d       ┃", user.nmp, user.mp, monster.nmp, monster.mp);
     gotoxy(1, 6);
-    printf("                               ┃   Att : %4d~%4d        %4d~%4d       ┃", user.attack - 2, user.attack + 2, monster.attack - 2, monster.attack + 2);
+    printf("                               ┃   Att : %4d~%4d        %4d~%4d       ┃", user.attack - 2, user.attack + 2, monster.attack - 2, monster.attack + 2);//몬스터 -2 +2??
     gotoxy(1, 7);
     printf("                               ┃   Def :  %4d             %4d           ┃", user.defence, monster.defence);
     gotoxy(1, 8);
@@ -1054,6 +1054,9 @@ void set()//몬스터가 죽을경우 얻는 골드 경험치를 보여주고 �
       Potion();
       break;
     case 4:
+      printf("당신은 사악한 힘을 이기지 못하고 도망쳤다... <Enter>");
+      while(getchar() != '\n' && getchar() != EOF);
+      getch();
       Play_1();//도망가는 함수가 없음, 도망치고 피채우고 캠프에서 템도좀사고
       return;//여기서 끝났다는걸 명확히하기위해 딱히 필요는없을듯
     }
@@ -1493,7 +1496,7 @@ void M_A()//monster to 평타 attack? 몬스터에게 공격? 몬스터의 방�
 {
   int cr, ud;
   randomize();
-  ud = my_random(4) - 2 + user.attack - monster.defence;//유저가 몬스터에게 입히는 데미지
+  ud = my_random(5) - 2 + user.attack - monster.defence;//유저가 몬스터에게 입히는 데미지 ?? 아니 -2 +2 랜덤일려면 myrandom(5)해야되는데?
   if (ud < 0)
     ud = 0;
 
@@ -1530,7 +1533,7 @@ void h_m()//heart monster? 유저의 방어력 고려하여 몬스터에게 데�
   int md, s;
   randomize();
   s = my_random(6);//멘트 다같으면 재미없으니 공격당하는 멘트 6개의 선택지로 좀 재밌게만든듯
-  md = my_random(4) - 2 + monster.attack - user.defence;//몬스터에게 입는 데미지
+  md = my_random(5) - 2 + monster.attack - user.defence;//몬스터에게 입는 데미지, myrandom(4)하면 -2 - +1까지라서 5로 바꿈 -2 +2 범위 유지할려고
   if (md <= 0)
     md = 1;
 
