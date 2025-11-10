@@ -1044,9 +1044,97 @@ void Insert_magic()
  void Q3_1() {return;}
  void Q3_2() {return;}
  void Q3_3() {return;}
- void Q3_4() {return;}
- void Q3_5() {return;}
- void Q3_6() {return;}
+ void Q3_4() {
+  l_m=4;
+  strcpy(monter.name, "행동대장_고양이");
+  monster.attack=my_random(1)+1;
+  monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(1)+1;
+  monster.gold=my_random(1)+1;
+  monster.defence=1;
+  monster.exp=my_random(1)+1;
+  set();
+  strcpy(monter.name, "암살자_고양이");
+  monster.attack=my_random(1)+1;
+  monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(1)+1;
+  monster.gold=my_random(1)+1;
+  monster.defence=1;
+  monster.exp=my_random(1)+1;
+  set();
+  strcpy(monter.name, "야옹파이터");
+  monster.attack=my_random(1)+1;
+  monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(1)+1;
+  monster.gold=my_random(1)+1;
+  monster.defence=1;
+  monster.exp=my_random(1)+1;
+  strcpy(monter.name, "보스캣");
+  monster.attack=my_random(1)+1;
+  monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(1)+1;
+  monster.gold=my_random(1)+1;
+  monster.defence=1;
+  monster.exp=my_random(1)+1;
+  if(user.wh==16) user.wh++;
+  return;
+}
+ void Q3_5() {
+  l_m=4;
+  strcpy(monter.name, "보스캣");
+  monster.attack=my_random(1)+1;
+  monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(1)+1;
+  monster.gold=my_random(1)+1;
+  monster.defence=1;
+  monster.exp=my_random(1)+1;
+  set();
+  strcpy(monter.name, "보스캣");
+  monster.attack=my_random(1)+1;
+  monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(1)+1;
+  monster.gold=my_random(1)+1;
+  monster.defence=1;
+  monster.exp=my_random(1)+1;
+  set();
+  strcpy(monter.name, "보스캣");
+  monster.attack=my_random(1)+1;
+  monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(1)+1;
+  monster.gold=my_random(1)+1;
+  monster.defence=1;
+  monster.exp=my_random(1)+1;
+  strcpy(monter.name, "보스캣");
+  monster.attack=my_random(1)+1;
+  monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(1)+1;
+  monster.gold=my_random(1)+1;
+  monster.defence=1;
+  monster.exp=my_random(1)+1;
+  if(user.wh==17) user.wh++;
+  return;
+}
+ void Q3_6() {
+  if(user.wh>18) {printf("\n 보스급 스테이지는 한번 이상 클리어가 불가능 합니다");getch();
+  return;}
+  clrscr();
+  printf("\nAnddaerial: 니가 내 아그들 건드렸냐?");
+  delay(1200);
+  printf("\n%s: 그래 어쩔래? 니가 보태준거 있냐?",user.name);
+  delay(1200);
+  printf("\nAnddaerial: 없다. 죽고 싶냐 말투가 그게 머냐?");
+  delay(1200);
+  printf("\n%s: 후훗.. 간이 배밖으로 나왔나 보군 없애주마!!",user.name);
+  delay(1200);
+  printf("\nAnddaerial: 레벨도 %d 밖에 안되는 주제에 내 레벨은 %d 다!!",user.lv,monster.lv=user.lv+10);
+  delay(1200);
+  printf("\n%s: 헉... 그래도 승부다!! -.-;; \n <Enter> ",user.name);
+  getch();
+  getch();
+
+  l_m=0;
+  strcpy(monster.name,"안때리얼");
+  monster.attack=my_random(1)+1;
+  monster.mp=monster.nmp=monster.mp=monster.nhp=monster.hp=my_random(1)+1;
+  monster.gold=1;
+  monster.defence=1;
+  monster.exp=my_random(1)+1;
+  set();
+  if(user.wh==18) user.wh++;
+  return;
+}
  void Q4_1() {return;}
  void Q4_2() {return;}
  void Q4_3() {return;}
