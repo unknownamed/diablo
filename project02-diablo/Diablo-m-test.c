@@ -267,6 +267,7 @@ int main()
     printf("\n            ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"); // 메뉴 화면
     gotoxy(35, 16);
     scanf("%d", &a); // 사용자의 입력 받기, 메뉴 선택받기
+    while (getchar() != '\n' && getchar() != EOF);//입력버퍼 비우기
     if (a > 0 && a <= 3)
       break; // 메뉴번호 1,2,3이면 실행, 반복문을 빠져나가 사용자의 입력을 그만 받고 실행
   }
@@ -313,7 +314,6 @@ void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 �
     {
       user.item[i] = 20;
       printf("%d번 포션의 수량이 20개 이상이 되어서 자동으로 소모됩니다", i + 1);
-      while (getchar() != '\n' && getchar() != EOF);//멘트 보여주려고
       getch(); // 문구 읽을때까지 시간줌 사용자가 입력해야 넘어감
       clrscr();
     } // 포션은 20개를 넘을수 없음
@@ -321,7 +321,6 @@ void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 �
   {
     user.defence = 20;
     printf("디펜스가 20이상이 되면 자동으로 디펜스가 하락됩니다.");
-    while (getchar() != '\n' && getchar() != EOF);//멘트 보여주려고
     getch();
     clrscr();
   } // 방어력은 20을 넘을수없음
@@ -336,6 +335,7 @@ void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 �
   printf("   Please Insert Number:                          \n");
   gotoxy(26, 10); // 개행문자까지 세면 10번째 줄에 출력하는게 맞음
   scanf("%d", &q);
+  while (getchar() != '\n' && getchar() != EOF);//입력버퍼 비우기
   if (q == 2)
     Item_store(); // 포션 구매
   if (q == 4)
@@ -370,6 +370,7 @@ void cheatcenter() //?? 합법치트?
     printf("\nInput Number:");
     gotoxy(14, 7);
     scanf("%d", &ca);
+    while (getchar() != '\n' && getchar() != EOF);//입력버퍼 비우기
     if (ca < 1 || ca > 5)
       continue;
     switch (ca)
@@ -391,7 +392,6 @@ void cheatcenter() //?? 합법치트?
       break;
     }
     printf("\nComplete!"); // 치트 적용 완료 문구
-    while (getchar() != '\n' && getchar() != EOF); // 치트 적용 완료 문구를 볼려고 앞의 치트 선택 입력에서의 엔터키 입력버퍼를 비움
     getch();
     break;
   }
@@ -420,10 +420,10 @@ void Battle() // 퀘스트 진행 선택하는 함수
     printf("Select Quest Number(1~%2d):", user.wh); // 유저가 클리어한 곳까지만 갈수있음
     gotoxy(28, 11);                                 //: 위치가 27이라서 입력이랑 겹쳐서 : 사라짐
     scanf("%d", &l);
+    while (getchar() != '\n' && getchar() != EOF);//입력버퍼 비우기
     if (l < 0 || l > user.wh) // 사용자가 클리한한거 고려해서 갈수있는데가 제한됨
     {
       printf("\n You can't go there....");
-      while (getchar() != '\n' && getchar() != EOF); // 버퍼에 사용자의 퀘스트입력 받고 입력버퍼에 엔터가 남아서 멘트가 안뜨는거 해결하려고 버퍼 비움
       getch();
       continue; // 다시 입력 받기
     }
@@ -476,7 +476,6 @@ void Battle() // 퀘스트 진행 선택하는 함수
       clrscr();
       printf("\n "); // 개행하고
       time = 30;
-      while (getchar() != '\n' && getchar() != EOF);//한글자씩 보여주기위해 kbhit에서 엔터키 남아있으면 delay 0으로 안만드려고
       while (fscanf(fp24, "%c", &data) != EOF)
       {
         if (kbhit())
@@ -485,7 +484,7 @@ void Battle() // 퀘스트 진행 선택하는 함수
         fflush(stdout); // 한글자씩 보이는 효과 보여줄려고, wsl(완전한 리눅스환경은 아니라 동작 차이나는것같은데)에서 이거는 없어도 되긴했지만 일단 있는게 좋을것같긴한데 수정하지말라니깐...어카지
         delay(time);    // 0.001*30 0.03초 멈췄다가
       }
-      if (time == 0) // 만약 중간에 입력해서 스토리 뛰어 넘기기 했다면 그키넘기고 마지막 getch로 스토리 읽을시간줌
+      if (time == 0) // 만약 중간에 입력해서 스토리 뛰어 넘기기 했다면 kbhit에 키가 남아서 그 키넘기고 마지막 getch로 스토리 읽을시간줌
         getch();
       getch(); // 그냥 딜레이 있는채로 읽었다면 마지막 getch만 해서 퀘스트 시작전에 읽을 시간줌
     }
@@ -551,6 +550,7 @@ void Potion()//포션 먹기
   printf("\n━━━━━━━━━━━━━━━━━━━━━");
   printf("\nWhat you eat? :  ");
   scanf("%d", &l);
+  while (getchar() != '\n' && getchar() != EOF);//입력버퍼 비우기
   if (l == 9)
     set();//다시 배틀로 돌아가기 set,퀘스트 현장으로 돌아가기
   if (user.item[l - 1] != 0)//포션이 0개아니라면 포션먹기
@@ -607,7 +607,6 @@ void Potion()//포션 먹기
   else//선택 포션의 유저가 가진 포션이 없음
   {
     printf("You don't have that potion!!!");
-    while (getchar() != '\n' && getchar() != EOF);//멘트 보여주려고
     getch();
     set();
   }
@@ -629,6 +628,7 @@ void Weapon_Store() // 무기 상점 함수
     printf("\nWhat do you Need? :    GOLD: %5d", user.gold);
     gotoxy(20, 5 + count1);
     scanf("%d", &l); //+5인이유 print menu 1줄, 작대기 1줄, 나가기버튼 1줄, 작대기 1줄, 이제 입력받아야하는 곳 1줄
+    while (getchar() != '\n' && getchar() != EOF);//입력버퍼 비우기
     if (l < 1 || l > count1 + 1)
       continue; // 선택지 아니면 다시 입력 받기
     if (l == count1 + 1)
@@ -636,7 +636,6 @@ void Weapon_Store() // 무기 상점 함수
     if (weapon[l - 1].cost > user.gold && l > 0 && l < count1 + 1)
     {
       printf("\n Need More Money");
-      while (getchar() != '\n' && getchar() != EOF);//멘트 보여주려고
       getch();
       continue;
     } // 유저가 살수없을때, l-1은 무기번호때문에 +1해줬음 앞에서
@@ -650,7 +649,6 @@ void Weapon_Store() // 무기 상점 함수
       printf("\nH    P: %3d + %3d -> %3d", user.hp - weapon[l - 1].hp_bonus, weapon[l - 1].hp_bonus, user.hp); // 증가치 보여줌
       printf("\nM    P: %3d + %3d -> %3d", user.mp - weapon[l - 1].mp_bonus, weapon[l - 1].mp_bonus, user.mp);
       printf("\nATTACK: %3d + %3d -> %3d", user.attack - weapon[l - 1].power, weapon[l - 1].power, user.attack);
-      while (getchar() != '\n' && getchar() != EOF);      // 이전 선택 입력으로 인한 개행문자(enter) 버퍼에서 비우기
       getch(); // 사용자 입력대기하며 다음화면 넘어가기 기다림
     }
   }
@@ -672,6 +670,7 @@ void Defence_Store()//방어구 상점
     printf("\nWhat do you Need? :    GOLD: %5d", user.gold);
     gotoxy(20, 6 + count2);
     scanf("%d", &l);
+    while (getchar() != '\n' && getchar() != EOF);//입력버퍼 비우기
     if (l < 1 || l > count2 + 1)
       continue;
     if (l == count2 + 1)
@@ -679,7 +678,6 @@ void Defence_Store()//방어구 상점
     if (defence[l - 1].cost > user.gold && l > 0 && l < count1 + 1)
     {
       printf("\n Need More Money");
-      while (getchar() != '\n' && getchar() != EOF);//멘트보이게하려고
       getch();
       continue;
     }
@@ -693,7 +691,6 @@ void Defence_Store()//방어구 상점
       printf("\nH    P : %3d + %3d -> %3d", user.hp - defence[l - 1].hp, defence[l - 1].hp, user.hp);
       printf("\nM    P : %3d + %3d -> %3d", user.mp - defence[l - 1].mp, defence[l - 1].mp, user.mp);
       printf("\nDEFENCE: %3d + %3d -> %3d", user.defence - defence[l - 1].defence, defence[l - 1].defence, user.defence);
-      while (getchar() != '\n' && getchar() != EOF);//멘트 보여주려고
       getch();
     }
   }
@@ -721,6 +718,7 @@ void Item_store()//포션 상점
     printf("\nWhat do you Need? :    GOLD: %5d", user.gold);
     gotoxy(20, 14);
     scanf("%d", &l);
+    while (getchar() != '\n' && getchar() != EOF);//입력버퍼 비우기
     if (l <= 0 || l >= 10)
       continue;
     if (l == 9)
@@ -729,7 +727,6 @@ void Item_store()//포션 상점
     {
       clrscr();
       printf("\n Need More Money");
-      while (getchar() != '\n' && getchar() != EOF);//멘트보이게할려고
       getch();
       continue;
     }
@@ -771,7 +768,6 @@ void Save_option() // 현재 유저정보를 세이브파일에 넣는 함수
   fprintf(fp3, "\n%d", user.item[7]);
   fclose(fp3);
   printf("\n 세이브가 완료되었습니다<Enter>"); // 세이브 완료 문구
-  while (getchar() != '\n' && getchar() != EOF);//멘트 보여주려고
   getch(); // 그다음 사용자의 입력이 들어오기 전까지 기다림
   return;
 }
@@ -803,7 +799,6 @@ void Condition()//유저 상태창
   textcolor(15);
   printf("\n━━━━━━━━━━━━┻━━━━━━━┻━━━━━┻━━━━━━━");
   printf("\n\n\n  < E N T E R >");
-  while (getchar() != '\n' && getchar() != EOF); // 사용자가 선택 입력하면서 버퍼에 남은 엔터 비워주기
   getch();
   return;
 }
@@ -869,7 +864,6 @@ void Load() // 세이브 파일에서 저장된 캐릭터 정보를 들고와서
   if (code != (user.lv + user.cs + user.nhp + user.nmp + user.gold + user.exp) / user.lv + user.lv)
   {                                                                  // 게임 파일이 저장될때 캐릭터 정보랑 바뀌었으면 숫자가 달라진걸 검사
     printf("이런 치사한넘 .. 이런 게임을 에디트 하려 하다니... !!"); // 파일 조작하지마라는 경고 문구
-    while (getchar() != '\n' && getchar() != EOF);//멘트 보여주려고
     getch();
     exit(0);
   }
@@ -889,9 +883,9 @@ void Opening()//오프닝 스토리 + 유저 캐릭터 선택
     delay(50);          // 0.05초 멈추기
   }
 
-  while (getchar() != '\n' && getchar() != EOF); // 게임시작을 입력받을 때 사용자가 엔터키로 입력하여, 엔터키가 입력 버퍼 안에있어 입력버퍼비워서 사용자가 엔터칠때까지 블로킹함수 getch역할 수행하기
-
-  getch(); // EOF 검사하는 이유는, Ctrl + D Ctrl + Z으로 입력을 끝냈었을 수도 있어서(이러면 개행문자가 입력버퍼에 안남음) 혹시 모를 안정성을 위한 표준임
+  //버퍼 왜 안비워지는거 같지
+  //while (getchar() != '\n' && getchar() != EOF);//입력버퍼 비우기, 스토리 중간에 들어간 입력들을 비워줘서 사용자가 다읽고 넘길수있도록
+  getch();//사용자가 다읽을때까지 기다리고 입력받으면 넘기기
 
   clrscr();
   printf("\n\n\n\n\n");
@@ -906,11 +900,11 @@ void Opening()//오프닝 스토리 + 유저 캐릭터 선택
   printf("\n           ┃   Press Input number:                    ┃");
   printf("\n           ┃                                          ┃");
   printf("\n           ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
-  while (ch < 0 || ch > 3) // 무조건 1,2,3, 3개중에 하나 아니면 다시 입력받게하기 -> insert_magic함수의 file포인터랑 연관 초기화 x segement falut에러 일으킴
-  {
+  do {
     gotoxy(37, 15);
     scanf("%d", &ch);
-  }
+    while (getchar() != '\n' && getchar() != EOF);//입력버퍼 비우기
+  } while (ch < 0 || ch > 3); // 무조건 1,2,3, 3개중에 하나 아니면 다시 입력받게하기 -> insert_magic함수의 file포인터랑 연관 초기화 x segement falut에러 일으킴
   user.gold = 0;
   if (ch == 1)
   {
@@ -1040,6 +1034,7 @@ void set()//몬스터가 죽을경우 얻는 골드 경험치를 보여주고 �
     gotoxy(1, 11);
     printf("Battle Order(1~4): ");
     scanf("%d", &input);
+    while (getchar() != '\n' && getchar() != EOF);//입력버퍼 비우기
     if (input < 1 || input > 4)
       continue;
     switch (input)
@@ -1055,7 +1050,6 @@ void set()//몬스터가 죽을경우 얻는 골드 경험치를 보여주고 �
       break;
     case 4:
       printf("당신은 사악한 힘을 이기지 못하고 도망쳤다... <Enter>");
-      while(getchar() != '\n' && getchar() != EOF);
       getch();
       Play_1();//도망가는 함수가 없음, 도망치고 피채우고 캠프에서 템도좀사고
       return;//여기서 끝났다는걸 명확히하기위해 딱히 필요는없을듯
@@ -1177,7 +1171,7 @@ void Q1_4()
     monster.defence = 0;
     monster.exp = my_random(6) + 14;
     set();
-    l_m = l_m;
+    //l_m = l_m;//??이거 왜있지?
   }
   strcpy(monster.name, "데까드케인");
   monster.attack = my_random(6) + 4;
@@ -1252,7 +1246,7 @@ void Q1_6()
   delay(1200);
   printf("\n%s: 헉... 그래도 승부다!! -.-;; \n <Enter> ", user.name);
   getch();
-  getch();
+  //getch();//왜 두개지? 엔터한번만 치고 넘어가면되지
 
   l_m = 0;
   strcpy(monster.name, "안때리얼");
@@ -1400,15 +1394,15 @@ void Q2_3()
 void Q2_4() { return; }
 void Q2_5() { return; }
 void Q2_6() { return; }
-void Q3_1()
+void Q3_1()//몬스터 이름 10칸 맞춰야함 표시하는 칸이 10칸만 고려해서....아니면 밀린다
 {
   monster.lv = 18; // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
-  l_m = 4;
+  l_m = 3;
   int i;
   for (i = 0; i < 3; i++)
   {
 
-    strcpy(monster.name, "단소 master skeleton"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+    strcpy(monster.name, "danso skel"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데... 10칸맞추려고 어거지로...
     monster.attack = my_random(1) + 1;
     monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
     monster.gold = my_random(1) + 1;
@@ -1417,7 +1411,7 @@ void Q3_1()
     set();
   }
 
-  strcpy(monster.name, "동상 최윤덕"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  strcpy(monster.name, "최윤덕  상"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(1) + 1;
   monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
@@ -1432,23 +1426,23 @@ void Q3_1()
 }
 void Q3_2()
 {
-  l_m = 4;
+  l_m = 3;
   monster.lv = 19;                     // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
-  strcpy(monster.name, "비만 비둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  strcpy(monster.name, "비만  둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(1) + 1;
   monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
   set();
-  strcpy(monster.name, "시라 비둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  strcpy(monster.name, "시라  둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(1) + 1;
   monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
   set();
-  strcpy(monster.name, "제트제트 비둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  strcpy(monster.name, "제트  둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(1) + 1;
   monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
@@ -1470,9 +1464,9 @@ void Q3_2()
 }
 void Q3_3()
 {
-  l_m = 1;
+  l_m = 0;
   monster.lv = 20;                   // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
-  strcpy(monster.name, "까마 깡패"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  strcpy(monster.name, "까마  깡패"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...//한글이라 맞추려고
   monster.attack = my_random(1) + 1;
   monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
@@ -1582,13 +1576,13 @@ void Mg()//몬스터에게 입히는 마법 공격을 선택하고 데미지 입
 xx://goto문으로 다시 입력 받음
   printf("\n0.Cancel ,Magic Order(1~%d):", s);
   scanf(" %d", &in);
+  while (getchar() != '\n' && getchar() != EOF);//입력버퍼 비우기
 
   if (in < 0 || in > s || magic[in - 1].ump > user.nmp)
     goto xx;//유저가 선택범위 벗어나거나 마나 딸려서 안될때 다시 입력 받으려고
   if (in == 0)
   {
-    printf("\n 그런것은 불가능 합니다.<Enter>");//??왜 불가능하지? 유저가 마법 취소하는건데 멘트이상하네
-    while(getchar() != '\n' && getchar() != EOF);//멘트보여주려고
+    printf("\n 그런것은 불가능 합니다.<Enter>");//??왜 불가능하지? 유저가 마법 취소하는건데 멘트이상하네 불가능한데 다시 선택할수있는건 진짜 뭐지
     getch();
     set();
   }
