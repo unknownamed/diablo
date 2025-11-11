@@ -137,11 +137,11 @@ void gotoxy(int x, int y)
 
 void delay(int ms)
 {
-  #if _WIN32
-    Sleep(ms);
-  #else
-    usleep(ms * 1000); // 기존 <unistd.h>에 선언된 usleep의 인자 단위는 (1,000,000분의 1초)마이크로초 이것에 1000을 곱해주니 입력한것이 1이면 0.001초를 delay를 호출한 함수를 멈추게해줌
-  #endif
+#if _WIN32
+  Sleep(ms);
+#else
+  usleep(ms * 1000); // 기존 <unistd.h>에 선언된 usleep의 인자 단위는 (1,000,000분의 1초)마이크로초 이것에 1000을 곱해주니 입력한것이 1이면 0.001초를 delay를 호출한 함수를 멈추게해줌
+#endif
 }
 
 // kbhit 대체 (non-blocking 키 입력 확인)
@@ -179,19 +179,19 @@ int kbhit(void)
 
 int getch(void)
 { // 사용자가 입력하면 엔터안쳐도 입력되고 터미널에도 사용자 입력이 출력안되게함
-  #if _WIN32
-    return _getch();
-  #else
-    struct termios oldattr, newattr;
-    int ch;
-    tcgetattr(STDIN_FILENO, &oldattr);
-    newattr = oldattr;
-    newattr.c_lflag &= ~(ICANON | ECHO);
-    tcsetattr(STDIN_FILENO, TCSANOW, &newattr);
-    ch = getchar();
-    tcsetattr(STDIN_FILENO, TCSANOW, &oldattr);
-    return ch;
-  #endif
+#if _WIN32
+  return _getch();
+#else
+  struct termios oldattr, newattr;
+  int ch;
+  tcgetattr(STDIN_FILENO, &oldattr);
+  newattr = oldattr;
+  newattr.c_lflag &= ~(ICANON | ECHO);
+  tcsetattr(STDIN_FILENO, TCSANOW, &newattr);
+  ch = getchar();
+  tcsetattr(STDIN_FILENO, TCSANOW, &oldattr);
+  return ch;
+#endif
 }
 
 int my_random(int n)
@@ -264,6 +264,13 @@ struct my_sturct
 int l_m, count1, count2; // count1은 무기 종류 개수, count2는 방어구 종류 개수, leave moster? 살아남은 남은? 몬스터수?
 int main()
 {
+  
+	#ifdef _WIN32
+    // Windows에서만 콘솔 입출력 코드 페이지를 UTF-8로 설정
+    // 특수문자가 인코딩 방식이 달라서 제대로 안나옴
+    SetConsoleOutputCP(CP_UTF8);//윈도우의 인코딩 방식을 utf8로 맞춰줌
+	#endif
+	
   int a;       // 메뉴 번호 1, 2, 3
   randomize(); // 랜덤함수의 시드값설정
   // cheat = 0;//왜필요하지? cheat는 나중에 게임당 cheat사용횟수 제한하려고하는건가 현재는 안씀
@@ -326,54 +333,57 @@ void Insert_defence() // 파일에있는 방어구 정보 들고오기
 void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 스탯 아이템사고 저장하고 메인 메뉴같은느낌
 {
   int i, q; // 사용자 입력 받는 변수
-  clrscr();
-  user.nhp = user.hp; // 현재 피 hp만땅채우기, 퀘스트 깨면서 깍인 hp
-  user.nmp = user.mp;
-  for (i = 0; i < 8; i++)  // 각 아이템 + 방어력을
-    if (user.item[i] > 20) // 포션 종류 싹돌면서 최대수량 20개로 맞춰버림, 그래도 무한반복문 아니니 더 살수있는거 아니냐 할수도있지만, 매입력후에 다시 자기자신을 부름 종료조건은 exit를 부를때밖에없음
-    {
-      user.item[i] = 20;
-      printf("%d번 포션의 수량이 20개 이상이 되어서 자동으로 소모됩니다", i + 1);
-      getch(); // 문구 읽을때까지 시간줌 사용자가 입력해야 넘어감
-      clrscr();
-    } // 포션은 20개를 넘을수 없음
-  if (user.defence > 20) // 방어력최대를 20으로 맞춰버림
+
+  while (1)//리커젼 무한 재귀 -> 무한 반복문 -> 메모리 과사용 줄이기, 스택오버플로우 예방
   {
-    user.defence = 20;
-    printf("디펜스가 20이상이 되면 자동으로 디펜스가 하락됩니다.");
-    getch();
     clrscr();
-  } // 방어력은 20을 넘을수없음
-  printf("     ━━━━━━━━━ Camp ━━━━━━━━\n\n");
-  printf("                    1. Condition                  \n");
-  printf("                    2. Item Store                 \n");
-  printf("                    3. Weapon Store               \n");
-  printf("                    4. Armor Store                \n");
-  printf("                    5. Battle Quest               \n");
-  printf("                    6. Save                       \n");
-  printf("                    7. Exit                       \n");
-  printf("   Please Insert Number:                          \n");
-  gotoxy(26, 10); // 개행문자까지 세면 10번째 줄에 출력하는게 맞음
-  scanf("%d", &q);
-  for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
-    ; // 입력버퍼 비우기
-  if (q == 2)
-    Item_store(); // 포션 구매
-  if (q == 4)
-    Defence_Store(); // 방어구 구매
-  if (q == 6)
-    Save_option(); // 저장하기
-  if (q == 7)
-    exit(0); // 프로그램 종료
-  if (q == 1)
-    Condition(); // 캐릭터 상태창
-  if (q == 3)
-    Weapon_Store(); // 무기 구매
-  if (q == 5)
-    Battle(); // 퀘스트 깨러가기
-  if (q == 1008)
-    cheatcenter(); // 숨겨진 치트코드 1008입력시 무지막지한 치트사용이 가능함
-  Play_1();
+    user.nhp = user.hp; // 현재 피 hp만땅채우기, 퀘스트 깨면서 깍인 hp
+    user.nmp = user.mp;
+    for (i = 0; i < 8; i++)  // 각 아이템 + 방어력을
+      if (user.item[i] > 20) // 포션 종류 싹돌면서 최대수량 20개로 맞춰버림, 그래도 무한반복문 아니니 더 살수있는거 아니냐 할수도있지만, 매입력후에 다시 자기자신을 부름 종료조건은 exit를 부를때밖에없음
+      {
+        user.item[i] = 20;
+        printf("%d번 포션의 수량이 20개 이상이 되어서 자동으로 소모됩니다", i + 1);
+        getch(); // 문구 읽을때까지 시간줌 사용자가 입력해야 넘어감
+        clrscr();
+      } // 포션은 20개를 넘을수 없음
+    if (user.defence > 20) // 방어력최대를 20으로 맞춰버림
+    {
+      user.defence = 20;
+      printf("디펜스가 20이상이 되면 자동으로 디펜스가 하락됩니다.");
+      getch();
+      clrscr();
+    } // 방어력은 20을 넘을수없음
+    printf("     ━━━━━━━━━ Camp ━━━━━━━━\n\n");
+    printf("                    1. Condition                  \n");
+    printf("                    2. Item Store                 \n");
+    printf("                    3. Weapon Store               \n");
+    printf("                    4. Armor Store                \n");
+    printf("                    5. Battle Quest               \n");
+    printf("                    6. Save                       \n");
+    printf("                    7. Exit                       \n");
+    printf("   Please Insert Number:                          \n");
+    gotoxy(26, 10); // 개행문자까지 세면 10번째 줄에 출력하는게 맞음
+    scanf("%d", &q);
+    for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
+      ; // 입력버퍼 비우기
+    if (q == 2)
+      Item_store(); // 포션 구매
+    if (q == 4)
+      Defence_Store(); // 방어구 구매
+    if (q == 6)
+      Save_option(); // 저장하기
+    if (q == 7)
+      exit(0); // 프로그램 종료
+    if (q == 1)
+      Condition(); // 캐릭터 상태창
+    if (q == 3)
+      Weapon_Store(); // 무기 구매
+    if (q == 5)
+      Battle(); // 퀘스트 깨러가기
+    if (q == 1008)
+      cheatcenter(); // 숨겨진 치트코드 1008입력시 무지막지한 치트사용이 가능함
+  }
   return;
 }
 
@@ -1121,7 +1131,7 @@ void Q1_1()
   for (i = 0; i < 10; i++)
   {
     strcpy(monster.name, "Skel_Mid");
-    monster.mp = monster.nmp = monster.nhp = monster.nhp = monster.hp = my_random(14) + 7;
+    monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(14) + 7;
     monster.attack = my_random(5) + 2;
     monster.gold = my_random(5) + 3;
     monster.defence = 2;
@@ -1131,7 +1141,7 @@ void Q1_1()
   for (i = 0; i < 9; i++)
   {
     strcpy(monster.name, "Skel_Gosu");
-    monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(20) + 9;
+    monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(20) + 9;
     monster.attack = my_random(1) + 3;
     monster.gold = my_random(3) + 1;
     monster.defence = 3;
@@ -1144,7 +1154,7 @@ void Q1_1()
   getch();
   monster.lv = 3;
   strcpy(monster.name, "Skel_Boss");
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(5) + 60;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(5) + 60;
   monster.attack = my_random(4) + 5;
   monster.gold = my_random(7) + 1;
   monster.defence = 1;
@@ -1158,7 +1168,7 @@ void Q1_2()
 {
   l_m = 1;
   monster.lv = 3;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(10) + 150;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(10) + 150;
   strcpy(monster.name, "Iron_Fish");
   monster.attack = my_random(5) + 5;
   monster.gold = my_random(7) + 50;
@@ -1166,7 +1176,7 @@ void Q1_2()
   monster.exp = my_random(7) + 22;
   set();
   monster.lv = 8;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(40) + 210;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(40) + 210;
   strcpy(monster.name, "Gold_Fish");
   monster.attack = my_random(6) + 5;
   monster.gold = my_random(7) + 45;
@@ -1185,7 +1195,7 @@ void Q1_3()
   monster.lv = 10;
   strcpy(monster.name, "Saladin");
   monster.attack = my_random(7) + 4;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(70) + 250;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(70) + 250;
   monster.gold = 100;
   monster.defence = 3;
   monster.exp = my_random(37) + 45;
@@ -1204,7 +1214,7 @@ void Q1_4()
   {
     strcpy(monster.name, "케인똘마니");
     monster.attack = my_random(6) + 10;
-    monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(50) + 150;
+    monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(50) + 150;
     monster.gold = 50;
     monster.defence = 0;
     monster.exp = my_random(6) + 14;
@@ -1213,7 +1223,7 @@ void Q1_4()
   }
   strcpy(monster.name, "데까드케인");
   monster.attack = my_random(6) + 4;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(60) + 400;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(60) + 400;
   monster.gold = 60;
   monster.defence = 5;
   monster.exp = my_random(70) + 37;
@@ -1233,7 +1243,7 @@ void Q1_5()
   {
     strcpy(monster.name, "각목사나이");
     monster.attack = my_random(6) + 2;
-    monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(60) + 100;
+    monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(60) + 100;
     monster.gold = 10;
     monster.defence = 1;
     monster.exp = my_random(7) + 10;
@@ -1243,7 +1253,7 @@ void Q1_5()
   {
     strcpy(monster.name, "사시미군단");
     monster.attack = my_random(6) + 15;
-    monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(20) + 10;
+    monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(20) + 10;
     monster.gold = 30;
     monster.defence = 2;
     monster.exp = my_random(7) + 10;
@@ -1253,7 +1263,7 @@ void Q1_5()
   {
     strcpy(monster.name, "장관급부하");
     monster.attack = my_random(6) + 11;
-    monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(30) + 70;
+    monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(30) + 70;
     monster.gold = 10;
     monster.defence = 4;
     monster.exp = my_random(7) + 20;
@@ -1289,7 +1299,7 @@ void Q1_6()
   l_m = 0;
   strcpy(monster.name, "안때리얼");
   monster.attack = my_random(6) + 14;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(300) + 770;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(300) + 770;
   monster.gold = 10;
   monster.defence = 3;
   monster.exp = my_random(400) + 200;
@@ -1305,42 +1315,42 @@ void Q2_1()
   l_m = 5;
   strcpy(monster.name, "Turtle_1");
   monster.attack = my_random(20) + 6;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 150;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 150;
   monster.gold = my_random(50) + 50;
   monster.defence = 8;
   monster.exp = my_random(30) + 6;
   set();
   strcpy(monster.name, "Turtle_2");
   monster.attack = my_random(20) + 6;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 150;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 150;
   monster.gold = my_random(50) + 50;
   monster.defence = 6;
   monster.exp = my_random(30) + 6;
   set();
   strcpy(monster.name, "Turtle_3");
   monster.attack = my_random(20) + 6;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 150;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 150;
   monster.gold = my_random(50) + 50;
   monster.defence = 7;
   monster.exp = my_random(30) + 6;
   set();
   strcpy(monster.name, "Turtle_4");
   monster.attack = my_random(20) + 6;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 150;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 150;
   monster.gold = my_random(50) + 50;
   monster.defence = 4;
   monster.exp = my_random(30) + 6;
   set();
   strcpy(monster.name, "Turtle_5");
   monster.attack = my_random(30) + 6;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 150;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 150;
   monster.gold = my_random(30) + 10;
   monster.defence = 5;
   monster.exp = my_random(50) + 20;
   set();
   strcpy(monster.name, "동상 단군");
   monster.attack = my_random(10) + 16;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 250;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 250;
   monster.gold = my_random(50) + 150;
   monster.defence = 9;
   monster.exp = my_random(40) + 40;
@@ -1356,28 +1366,28 @@ void Q2_2()
   l_m = 4;
   strcpy(monster.name, "GoldHamster");
   monster.attack = my_random(20) + 8;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 150;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 150;
   monster.gold = my_random(50) + 10;
   monster.defence = 7;
   monster.exp = my_random(40) + 8;
   set();
   strcpy(monster.name, "Jangarian");
   monster.attack = my_random(20) + 10;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 250;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 250;
   monster.gold = my_random(50) + 10;
   monster.defence = 4;
   monster.exp = my_random(30) + 5;
   set();
   strcpy(monster.name, "기니피그");
   monster.attack = my_random(20) + 6;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 150;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 150;
   monster.gold = my_random(50) + 50;
   monster.defence = 6;
   monster.exp = my_random(30) + 10;
   set();
   strcpy(monster.name, "~시궁쥐~");
   monster.attack = my_random(46) + 16;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 350;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 350;
   monster.gold = my_random(50) + 10;
   monster.defence = 3;
   monster.exp = my_random(40) + 40;
@@ -1392,35 +1402,35 @@ void Q2_3()
   l_m = 4;
   strcpy(monster.name, "Boradolei");
   monster.attack = my_random(36) + 16;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 350;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 350;
   monster.gold = my_random(50) + 10;
   monster.defence = 8;
   monster.exp = my_random(40) + 30;
   set();
   strcpy(monster.name, "Ddubi");
   monster.attack = my_random(36) + 16;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 350;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 350;
   monster.gold = my_random(50) + 10;
   monster.defence = 4;
   monster.exp = my_random(40) + 30;
   set();
   strcpy(monster.name, "NaNa");
   monster.attack = my_random(36) + 16;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 350;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 350;
   monster.gold = my_random(50) + 10;
   monster.defence = 4;
   monster.exp = my_random(40) + 30;
   set();
   strcpy(monster.name, "Bo");
   monster.attack = my_random(36) + 16;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 350;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 350;
   monster.gold = my_random(50) + 10;
   monster.defence = 3;
   monster.exp = my_random(40) + 30;
   set();
   strcpy(monster.name, "BabyOfSun");
   monster.attack = my_random(10) + 8;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 1550;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(100) + 1550;
   monster.gold = my_random(500) + 100;
   monster.defence = 6;
   monster.exp = my_random(40) + 130;
@@ -1442,7 +1452,7 @@ void Q3_1() // 몬스터 이름 10칸 맞춰야함 표시하는 칸이 10칸만 
 
     strcpy(monster.name, "danso skel"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데... 10칸맞추려고 어거지로...
     monster.attack = my_random(1) + 1;
-    monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+    monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
     monster.gold = my_random(1) + 1;
     monster.defence = 1;
     monster.exp = my_random(1) + 1;
@@ -1451,7 +1461,7 @@ void Q3_1() // 몬스터 이름 10칸 맞춰야함 표시하는 칸이 10칸만 
 
   strcpy(monster.name, "최윤덕  상"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(1) + 1;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
@@ -1468,28 +1478,28 @@ void Q3_2()
   monster.lv = 19;                    // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
   strcpy(monster.name, "비만  둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(1) + 1;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
   set();
   strcpy(monster.name, "시라  둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(1) + 1;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
   set();
   strcpy(monster.name, "제트  둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(1) + 1;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
   set();
   strcpy(monster.name, "프록시"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(1) + 1;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
@@ -1506,7 +1516,7 @@ void Q3_3()
   monster.lv = 20;                    // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
   strcpy(monster.name, "까마  깡패"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...//한글이라 맞추려고
   monster.attack = my_random(1) + 1;
-  monster.mp = monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
@@ -1519,30 +1529,30 @@ void Q3_3()
 }
 void Q3_4()
 {
-  l_m = 3;//남은 몬스터 떡대냥이 제외 3마리
+  l_m = 3; // 남은 몬스터 떡대냥이 제외 3마리
   strcpy(monster.name, "떡대냥이");
   monster.attack = my_random(1) + 1;
-  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
   set();
   strcpy(monster.name, "개냥이");
   monster.attack = my_random(1) + 1;
-  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;  
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
   set();
   strcpy(monster.name, "츄르냥이");
   monster.attack = my_random(1) + 1;
-  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;  
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
   strcpy(monster.name, "대장냥이");
   monster.attack = my_random(1) + 1;
-  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;  
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
@@ -1552,20 +1562,20 @@ void Q3_4()
 }
 void Q3_5()
 {
-  l_m = 5;//오리군단 한마리는 이미 싸우고 있으니 남은 마리수 5마리
+  l_m = 5; // 오리군단 한마리는 이미 싸우고 있으니 남은 마리수 5마리
   int i;
   for (i = 0; i < 5; i++)
   {
     strcpy(monster.name, "오리군단");
     monster.attack = my_random(1) + 1;
-    monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
+    monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
     monster.gold = my_random(1) + 1;
     monster.defence = 1;
     monster.exp = my_random(1) + 1;
   }
   strcpy(monster.name, "백조왕자");
   monster.attack = my_random(1) + 1;
-  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;  
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
@@ -1593,14 +1603,14 @@ void Q3_6()
   printf("\n누비자트론: 레벨도 %d 밖에 안되는 주제에 내 레벨은 %d 다!!", user.lv, monster.lv = user.lv + 10);
   delay(1200);
   printf("\n%s: 헉... 그래도 승부다!! -.-;; \n <Enter> ", user.name);
-  //getch();//어 왜 getchar()2개지?
+  // getch();//어 왜 getchar()2개지?
   getch();
 
   l_m = 0;
   strcpy(monster.name, "누비자트론");
   monster.attack = my_random(1) + 1;
-  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
-  monster.gold = 1;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
   set();
@@ -1618,14 +1628,14 @@ void Q4_1()
   printf("\n안듀리엘 : 둘이 합쳐져 완전해진 우리를 이겨봐라!!");
   delay(1200);
   printf("\n%s: 승부다!!\n <Enter> ", user.name);
-  //getch();//아니 getch가 왜 2개지?
+  // getch();//아니 getch가 왜 2개지?
   getch();
   l_m = 0;
   strcpy(monster.name, "안듀리엘");
-  monster.attack = my_random(1) + 1; // 밸런스 한번에 조절할 필요가 있음
-  monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.attack = my_random(1) + 1;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
-  monster.defence = 8;
+  monster.defence = 1;
   monster.exp = my_random(1) + 1;
   set();
   if (user.wh == 19)
@@ -1642,14 +1652,14 @@ void Q4_2()
   printf("\n각성 메피스토 : 홀로 완전해진 나를 이겨봐라!!");
   delay(1200);
   printf("\n%s: 엥.. 이거 어디서 본거 같은데 어쨋든 승부다!!\n <Enter> ", user.name);
-  //getch();//getch가 왜 2개지?
+  // getch();//getch가 왜 2개지?
   getch();
   l_m = 0;
   strcpy(monster.name, "각성 메피스토");
-  monster.attack = my_random(1) + 1; // 밸런스 한번에 조절할 필요가 있음
-  monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.attack = my_random(1) + 1;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
-  monster.defence = 4;
+  monster.defence = 1;
   monster.exp = my_random(1) + 1;
   set();
   if (user.wh == 20)
@@ -1666,14 +1676,14 @@ void Q4_3()
   printf("\n디아블로 : 더이상을 참아 줄 수가 없다. 너를 해치워주마");
   delay(1200);
   printf("\n%s: 여기까지 와서 질 순 없지 각오해라!!\n <Enter> ", user.name);
-  //getch();//왜 getch가 2개지?
+  // getch();//왜 getch가 2개지?
   getch();
   l_m = 0;
   strcpy(monster.name, "디아블로");
-  monster.attack = my_random(1) + 1; // 밸런스 한번에 조절할 필요가 있음
-  monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.attack = my_random(1) + 1;
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
-  monster.defence = 6;
+  monster.defence = 1;
   monster.exp = my_random(1) + 1;
   if (user.wh == 21)
     user.wh++;
