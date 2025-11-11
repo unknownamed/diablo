@@ -251,7 +251,7 @@ struct my_sturct
   int code;
 } user;
 
-//int cheat = 0;//안쓰는 변수 
+// int cheat = 0;//안쓰는 변수
 int l_m, count1, count2; // count1은 무기 종류 개수, count2는 방어구 종류 개수, leave moster? 살아남은 남은? 몬스터수?
 int main()
 {
@@ -412,12 +412,12 @@ void cheatcenter() //?? 합법치트?
 }
 void Battle() // 퀘스트 진행 선택하는 함수
 {
-  //int i, j, k;//안쓰는 변수 
+  // int i, j, k;//안쓰는 변수
   int l, time; // l은 퀘스트 선택
   FILE *fp24;
   while (1)
   {
-    //int i;//안쓰는 변수
+    // int i;//안쓰는 변수
     char data;
     textcolor(15);
     clrscr();
@@ -435,7 +435,7 @@ void Battle() // 퀘스트 진행 선택하는 함수
     gotoxy(28, 11);                                 //: 위치가 27이라서 입력이랑 겹쳐서 : 사라짐
     scanf("%d", &l);
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
-;                       // 입력버퍼 비우기
+      ;                       // 입력버퍼 비우기
     if (l < 0 || l > user.wh) // 사용자가 클리한한거 고려해서 갈수있는데가 제한됨
     {
       printf("\n You can't go there....");
@@ -610,11 +610,11 @@ void Potion() // 포션 먹기
       user.item[5]--;
       break;
     case 7:
-      user.nhp = user.hp;//풀피만들기
+      user.nhp = user.hp; // 풀피만들기
       user.item[6]--;
       break;
     case 8:
-      user.nmp = user.mp;//풀마나만들기
+      user.nmp = user.mp; // 풀마나만들기
       user.item[7]--;
       break;
     }
@@ -630,8 +630,8 @@ void Potion() // 포션 먹기
 }
 
 void Weapon_Store() // 무기 상점 함수
-{ 
-  //int j, k;//안쓰는 변수
+{
+  // int j, k;//안쓰는 변수
   int i, l;
   while (1)
   {
@@ -673,8 +673,8 @@ void Weapon_Store() // 무기 상점 함수
   return;
 }
 void Defence_Store() // 방어구 상점
-{ 
-  //int j, k;//안쓰는 변수
+{
+  // int j, k;//안쓰는 변수
   int i, l;
   while (1)
   {
@@ -719,7 +719,7 @@ void Defence_Store() // 방어구 상점
 void Item_store() // 포션 상점
 {
   int cost[8] = {50, 50, 100, 100, 500, 500, 1000, 1000}; // 포션 값, 이거는 파일에서 들고오는게 아니라서 이렇게함
-  //int i, j, k;//안쓰는 변수
+  // int i, j, k;//안쓰는 변수
   int l;
   while (1)
   {
@@ -905,9 +905,9 @@ void Opening() // 오프닝 스토리 + 유저 캐릭터 선택
     delay(50);          // 0.05초 멈추기
   }
 
-  while (kbhit())//입력이 있는지 없는지 확인하는 함수 즉 입력버퍼가 차있으면 계속 실행되다가 없으면 실행안되서 뭘쳤든 버퍼를 깨끗하게 비워줌
-  { 
-    getchar();// 입력버퍼 비우기, 스토리 중간에 들어간 입력들을 비워줘서 사용자가 다읽고 넘길수있도록
+  while (kbhit()) // 입력이 있는지 없는지 확인하는 함수 즉 입력버퍼가 차있으면 계속 실행되다가 없으면 실행안되서 뭘쳤든 버퍼를 깨끗하게 비워줌
+  {
+    getchar(); // 입력버퍼 비우기, 스토리 중간에 들어간 입력들을 비워줘서 사용자가 다읽고 넘길수있도록
   }
 
   getch(); // 사용자가 다읽을때까지 기다리고 입력받으면 넘기기
@@ -979,7 +979,7 @@ void Opening() // 오프닝 스토리 + 유저 캐릭터 선택
 void set() // 몬스터가 죽을경우 얻는 골드 경험치를 보여주고 경험치가 레벨업 조건 되면 사용자의 능력치를 올려줌
 {
 
-  //int re; // re는 안씀 왜 있지?
+  // int re; // re는 안씀 왜 있지?
   int input;
   randomize();
   while (1)
@@ -1508,13 +1508,169 @@ void Q3_3()
 
   return;
 }
-void Q3_4() { return; }
-void Q3_5() { return; }
-void Q3_6() { return; }
-void Q4_1() { return; }
-void Q4_2() { return; }
-void Q4_3() { return; }
+void Q3_4()
+{
+  l_m = 4;
+  strcpy(monster.name, "떡대냥이");
+  monster.attack = my_random(1) + 1;
+  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 1;
+  monster.exp = my_random(1) + 1;
+  set();
+  strcpy(monster.name, "개냥이");
+  monster.attack = my_random(1) + 1;
+  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 1;
+  monster.exp = my_random(1) + 1;
+  set();
+  strcpy(monster.name, "츄르냥이");
+  monster.attack = my_random(1) + 1;
+  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 1;
+  monster.exp = my_random(1) + 1;
+  strcpy(monster.name, "대장냥이");
+  monster.attack = my_random(1) + 1;
+  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 1;
+  monster.exp = my_random(1) + 1;
+  if (user.wh == 16)
+    user.wh++;
+  return;
+}
+void Q3_5()
+{
+  l_m = 6;
+  int i;
+  for (i = 0; i < 5; i++)
+  {
+    strcpy(monster.name, "오리군단");
+    monster.attack = my_random(1) + 1;
+    monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
+    monster.gold = my_random(1) + 1;
+    monster.defence = 1;
+    monster.exp = my_random(1) + 1;
+  }
+  strcpy(monster.name, "백조왕자");
+  monster.attack = my_random(1) + 1;
+  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 1;
+  monster.exp = my_random(1) + 1;
+  if (user.wh == 17)
+    user.wh++;
+  return;
+}
+void Q3_6()
+{
+  if (user.wh > 18)
+  {
+    printf("\n 보스급 스테이지는 한번 이상 클리어가 불가능 합니다");
+    getch();
+    return;
+  }
+  clrscr();
+  printf("\n누비자트론: 이젠 밟혀 살지 않을거야!");
+  delay(1200);
+  printf("\n%s: 일단 진정해! 너는 창원시민들한테 중요한 이동수단이야!", user.name);
+  delay(1200);
+  printf("\n누비자트론: 수작 그만부리고 인간의 종말을 받아들여!");
+  delay(1200);
+  printf("\n%s: 말이 안통하는군! 쳇 그냥 없애는 수 밖에..", user.name);
+  delay(1200);
+  printf("\n누비자트론: 레벨도 %d 밖에 안되는 주제에 내 레벨은 %d 다!!", user.lv, monster.lv = user.lv + 10);
+  delay(1200);
+  printf("\n%s: 헉... 그래도 승부다!! -.-;; \n <Enter> ", user.name);
+  getch();
+  getch();
 
+  l_m = 0;
+  strcpy(monster.name, "누비자트론");
+  monster.attack = my_random(1) + 1;
+  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
+  monster.gold = 1;
+  monster.defence = 1;
+  monster.exp = my_random(1) + 1;
+  set();
+  if (user.wh == 18)
+    user.wh++;
+  return;
+}
+void Q4_1()
+{ // act1, 2의 보스를 합침 이름 바꿀시 반영 필요
+  clrscr();
+  printf("\n안듀리엘 : 죽음조차 우리를 무찌를 수는 없으니");
+  delay(1200);
+  printf("\n안듀리엘 : 죽음에서 돌아와 더 강력해지고");
+  delay(1200);
+  printf("\n안듀리엘 : 둘이 합쳐져 완전해진 우리를 이겨봐라!!");
+  delay(1200);
+  printf("\n%s: 승부다!!\n <Enter> ", user.name);
+  getch();
+  getch();
+  l_m = 0;
+  strcpy(monster.name, "안듀리엘");
+  monster.attack = my_random(1) + 1; // 밸런스 한번에 조절할 필요가 있음
+  monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 8;
+  monster.exp = my_random(1) + 1;
+  set();
+  if (user.wh == 19)
+    user.wh++;
+  return;
+}
+void Q4_2()
+{ // act3의 보스 이름을 사용 바꿀시 반영 필요
+  clrscr();
+  printf("\n각성 메피스토 : 죽음조차 나를 무찌를 수는 없으니");
+  delay(1200);
+  printf("\n각성 메피스토 : 죽음에서 돌아와 더 강력해지고");
+  delay(1200);
+  printf("\n각성 메피스토 : 홀로 완전해진 나를 이겨봐라!!");
+  delay(1200);
+  printf("\n%s: 엥.. 이거 어디서 본거 같은데 어쨋든 승부다!!\n <Enter> ", user.name);
+  getch();
+  getch();
+  l_m = 0;
+  strcpy(monster.name, "각성 메피스토");
+  monster.attack = my_random(1) + 1; // 밸런스 한번에 조절할 필요가 있음
+  monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 4;
+  monster.exp = my_random(1) + 1;
+  set();
+  if (user.wh == 20)
+    user.wh++;
+  return;
+}
+void Q4_3()
+{
+  clrscr();
+  printf("\n디아블로 : 도대체 얼마나....");
+  delay(1200);
+  printf("\n디아블로 : 얼마나 나를 방해해야 속이 시원해 지는 것이냐");
+  delay(1200);
+  printf("\n디아블로 : 더이상을 참아 줄 수가 없다. 너를 해치워주마");
+  delay(1200);
+  printf("\n%s: 여기까지 와서 질 순 없지 각오해라!!\n <Enter> ", user.name);
+  getch();
+  getch();
+  l_m = 0;
+  strcpy(monster.name, "디아블로");
+  monster.attack = my_random(1) + 1; // 밸런스 한번에 조절할 필요가 있음
+  monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(1) + 1;
+  monster.gold = my_random(1) + 1;
+  monster.defence = 6;
+  monster.exp = my_random(1) + 1;
+  if (user.wh == 21)
+    user.wh++;
+  set();
+  return;
+}
 void M_A() // monster to 평타 attack? 몬스터에게 공격? 몬스터의 방어력을 생각해서
 {
   int cr, ud;
@@ -1550,7 +1706,6 @@ void M_A() // monster to 평타 attack? 몬스터에게 공격? 몬스터의 방
     h_m(); // 몬스터 턴 유저가 한턴써서 공격함, 몬스터가 살아있으니 몬스터한테 맞아야함
   return;
 }
-
 void h_m() // heart monster? 유저의 방어력 고려하여 몬스터에게 데미지 입는거?
 {
   int md, s;
@@ -1589,7 +1744,7 @@ void h_m() // heart monster? 유저의 방어력 고려하여 몬스터에게 �
 }
 void Mg() // 몬스터에게 입히는 마법 공격을 선택하고 데미지 입히기
 {
-  //int xx;//안쓰는 변수
+  // int xx;//안쓰는 변수
   int bonus, w, in, i, s = 0;
   gotoxy(1, 13);
   printf("     Can Private Magic: \n ");
