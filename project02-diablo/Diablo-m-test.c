@@ -1112,13 +1112,13 @@ void Q2_6() {
     monster.exp = my_random(300) + 500;
     set();
 
-    printf("\n🔥 차가운 기운이 감도는 동굴 속에서 거대한 존재가 나타났다! 🔥\n");
+    printf("\n차가운 기운이 감도는 동굴 속에서 거대한 존재가 나타났다!\n");
     printf("듀리엘: ‘이곳은 나의 냉기의 무덤이다... 네가 감히 나를 깨웠구나!’\n\n");
     getch();
 
     Battle();
 
-    printf("\n💀 듀리엘이 쓰러졌다! 💀\n");
+    printf("\n듀리엘이 쓰러졌다!\n");
     printf("고대의 봉인이 해제되고, Act 2의 어둠이 사라진다...\n");
     getch();
 
@@ -1232,4 +1232,5 @@ void	 M_A()
   if(monster.nhp>0) h_m();
   return;
   }
+
 
