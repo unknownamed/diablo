@@ -1039,18 +1039,18 @@ void Insert_magic()
  set();
  return;}
  void Q2_4() {
-    // Act 2 - Quest 4 사막 몬스터 등장
-    l_m = 5; 
+    // Act 2 - Quest 4 
+    l_m = 2; 
 
-    strcpy(monster.name, "DesertGhoul");
+    strcpy(monster.name, "리신");
     monster.attack = my_random(30) + 18; // 공격력 : 18~47 랜덤
     monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(200) + 500; //HP/MP:500~699
     monster.gold = my_random(100) + 50; // 처치 시 50~149골드
     monster.defence = 7;
     monster.exp = my_random(60) + 80; // 처치 시 경험치 80~139
-    set(); //몬스터 정보 내부데이터에 적용용
+    set(); //몬스터 정보 내부데이터에 적용
 
-    strcpy(monster.name, "SandWraith");
+    strcpy(monster.name, "야스오");
     monster.attack = my_random(35) + 20;
     monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(250) + 600;
     monster.gold = my_random(150) + 60;
@@ -1058,7 +1058,7 @@ void Insert_magic()
     monster.exp = my_random(70) + 90;
     set();
 
-    strcpy(monster.name, "BoneSerpent");
+    strcpy(monster.name, "징크스");
     monster.attack = my_random(40) + 22;
     monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(300) + 700;
     monster.gold = my_random(200) + 100;
@@ -1070,10 +1070,10 @@ void Insert_magic()
 }
 
 void Q2_5() {
-    // Act 2 - Quest 5 : 더 강해진 몬스터
-    l_m = 6;
+    // Act 2 - Quest 5 
+    l_m = 2;
 
-    strcpy(monster.name, "MummyGuardian");
+    strcpy(monster.name, "케이틀린");
     monster.attack = my_random(45) + 22;
     monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(300) + 800;
     monster.gold = my_random(300) + 100;
@@ -1081,7 +1081,7 @@ void Q2_5() {
     monster.exp = my_random(100) + 150;
     set();
 
-    strcpy(monster.name, "DarkPriest");
+    strcpy(monster.name, "다리우스");
     monster.attack = my_random(50) + 25;
     monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(350) + 900;
     monster.gold = my_random(400) + 120;
@@ -1089,7 +1089,7 @@ void Q2_5() {
     monster.exp = my_random(120) + 170;
     set();
 
-    strcpy(monster.name, "ScarabLord");
+    strcpy(monster.name, "아리");
     monster.attack = my_random(55) + 28;
     monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(400) + 1000;
     monster.gold = my_random(500) + 200;
@@ -1102,24 +1102,24 @@ void Q2_5() {
 
 void Q2_6() {
     // Act 2 - Quest 6 (보스 듀리엘)
-    l_m = 7; //보스 포함 몬스터 수
+    l_m = 0; 
 
-    strcpy(monster.name, "Duriel");
+    strcpy(monster.name, "듀리엘");
     monster.attack = my_random(60) + 35;
     monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(500) + 2000;
     monster.gold = my_random(1000) + 500;
     monster.defence = 15;
     monster.exp = my_random(300) + 500;
-    set();
+    
 
-    printf("\n차가운 기운이 감도는 동굴 속에서 거대한 존재가 나타났다!\n");
-    printf("듀리엘: ‘이곳은 나의 냉기의 무덤이다... 네가 감히 나를 깨웠구나!’\n\n");
+    printf("\n차가운 기운이 감도는 분수광장에 거대한 존재가 나타났다!\n");
+    printf("듀리엘: ‘이곳은 나의 냉기의 요새이다... 네가 감히 나를 깨웠구나!’\n\n");
     getch();
 
-    Battle();
+    set();
 
     printf("\n듀리엘이 쓰러졌다!\n");
-    printf("고대의 봉인이 해제되고, 사막에는 다시 평화가 찾아왔다.\n");
+    printf("분수광장의 봉인이 해제되고, 상남에는 다시 평화가 찾아왔다.\n");
     getch();
 
     return;
@@ -1232,6 +1232,7 @@ void	 M_A()
   if(monster.nhp>0) h_m();
   return;
   }
+
 
 
 
