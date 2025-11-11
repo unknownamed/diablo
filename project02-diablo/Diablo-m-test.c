@@ -1038,9 +1038,93 @@ void Insert_magic()
  monster.exp=my_random(40)+130;
  set();
  return;}
- void Q2_4() {return;}
- void Q2_5() {return;}
- void Q2_6() {return;}
+ void Q2_4() {
+    // Act 2 - Quest 4
+    l_m = 5;
+
+    strcpy(monster.name, "DesertGhoul");
+    monster.attack = my_random(30) + 18;
+    monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(200) + 500;
+    monster.gold = my_random(100) + 50;
+    monster.defence = 7;
+    monster.exp = my_random(60) + 80;
+    set();
+
+    strcpy(monster.name, "SandWraith");
+    monster.attack = my_random(35) + 20;
+    monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(250) + 600;
+    monster.gold = my_random(150) + 60;
+    monster.defence = 8;
+    monster.exp = my_random(70) + 90;
+    set();
+
+    strcpy(monster.name, "BoneSerpent");
+    monster.attack = my_random(40) + 22;
+    monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(300) + 700;
+    monster.gold = my_random(200) + 100;
+    monster.defence = 9;
+    monster.exp = my_random(80) + 100;
+    set();
+
+    return;
+}
+
+void Q2_5() {
+    // Act 2 - Quest 5
+    l_m = 6;
+
+    strcpy(monster.name, "MummyGuardian");
+    monster.attack = my_random(45) + 22;
+    monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(300) + 800;
+    monster.gold = my_random(300) + 100;
+    monster.defence = 10;
+    monster.exp = my_random(100) + 150;
+    set();
+
+    strcpy(monster.name, "DarkPriest");
+    monster.attack = my_random(50) + 25;
+    monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(350) + 900;
+    monster.gold = my_random(400) + 120;
+    monster.defence = 11;
+    monster.exp = my_random(120) + 170;
+    set();
+
+    strcpy(monster.name, "ScarabLord");
+    monster.attack = my_random(55) + 28;
+    monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(400) + 1000;
+    monster.gold = my_random(500) + 200;
+    monster.defence = 12;
+    monster.exp = my_random(150) + 200;
+    set();
+
+    return;
+}
+
+void Q2_6() {
+    // Act 2 - Quest 6 (Boss: Duriel)
+    l_m = 7;
+
+    strcpy(monster.name, "Duriel");
+    monster.attack = my_random(60) + 35;
+    monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(500) + 2000;
+    monster.gold = my_random(1000) + 500;
+    monster.defence = 15;
+    monster.exp = my_random(300) + 500;
+    set();
+
+    printf("\n🔥 차가운 기운이 감도는 동굴 속에서 거대한 존재가 나타났다! 🔥\n");
+    printf("듀리엘: ‘이곳은 나의 냉기의 무덤이다... 네가 감히 나를 깨웠구나!’\n\n");
+    getch();
+
+    Battle();
+
+    printf("\n💀 듀리엘이 쓰러졌다! 💀\n");
+    printf("고대의 봉인이 해제되고, Act 2의 어둠이 사라진다...\n");
+    getch();
+
+    return;
+}
+
  void Q3_1() {return;}
  void Q3_2() {return;}
  void Q3_3() {return;}
@@ -1148,3 +1232,4 @@ void	 M_A()
   if(monster.nhp>0) h_m();
   return;
   }
+
