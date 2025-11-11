@@ -7,6 +7,7 @@
 // windows와 linux의 크로스 플랫폼을 위한 헤더파일 (linux에서는 실행해보지 못함 테스트 필요)
 #ifdef _WIN32
 #include <conio.h>
+#include <windows.h>
 #else
 #include <termios.h>
 #endif
@@ -136,7 +137,11 @@ void gotoxy(int x, int y)
 
 void delay(int ms)
 {
-  usleep(ms * 1000); // 기존 <unistd.h>에 선언된 usleep의 인자 단위는 (1,000,000분의 1초)마이크로초 이것에 1000을 곱해주니 입력한것이 1이면 0.001초를 delay를 호출한 함수를 멈추게해줌
+  #if _WIN32
+    Sleep(ms);
+  #else
+    usleep(ms * 1000); // 기존 <unistd.h>에 선언된 usleep의 인자 단위는 (1,000,000분의 1초)마이크로초 이것에 1000을 곱해주니 입력한것이 1이면 0.001초를 delay를 호출한 함수를 멈추게해줌
+  #endif
 }
 
 // kbhit 대체 (non-blocking 키 입력 확인)
@@ -174,15 +179,19 @@ int kbhit(void)
 
 int getch(void)
 { // 사용자가 입력하면 엔터안쳐도 입력되고 터미널에도 사용자 입력이 출력안되게함
-  struct termios oldattr, newattr;
-  int ch;
-  tcgetattr(STDIN_FILENO, &oldattr);
-  newattr = oldattr;
-  newattr.c_lflag &= ~(ICANON | ECHO);
-  tcsetattr(STDIN_FILENO, TCSANOW, &newattr);
-  ch = getchar();
-  tcsetattr(STDIN_FILENO, TCSANOW, &oldattr);
-  return ch;
+  #if _WIN32
+    return _getch();
+  #else
+    struct termios oldattr, newattr;
+    int ch;
+    tcgetattr(STDIN_FILENO, &oldattr);
+    newattr = oldattr;
+    newattr.c_lflag &= ~(ICANON | ECHO);
+    tcsetattr(STDIN_FILENO, TCSANOW, &newattr);
+    ch = getchar();
+    tcsetattr(STDIN_FILENO, TCSANOW, &oldattr);
+    return ch;
+  #endif
 }
 
 int my_random(int n)
