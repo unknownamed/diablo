@@ -3,13 +3,13 @@
 #include <string.h>
 #include <math.h>
 #include <time.h>
-#include <unistd.h>
 // windows와 linux의 크로스 플랫폼을 위한 헤더파일 (linux에서는 실행해보지 못함 테스트 필요)
 #ifdef _WIN32
 #include <conio.h>
 #include <windows.h>
 #else
 #include <termios.h>
+#include <unistd.h>
 #endif
 #include <fcntl.h>
 
@@ -148,7 +148,7 @@ void delay(int ms)
 int kbhit(void)
 { //<conio.h>에만 kbhit 존재 리눅스 유닉스는 지원x, 터미널 설정을 바꿔서 getchar는 사용자의 입력을 기다리지만 kbhit으로 사용자의 입력이없다면 프로그램의 실행을 막지않고 넘어갈수있음
 #if _WIN32
-  _kbhit();
+  return _kbhit();
 #else
   struct termios oldt, newt; //<termios.h>내부에 구조체 선언되어있음
   int ch;
@@ -264,6 +264,9 @@ struct my_sturct
 int l_m, count1, count2; // count1은 무기 종류 개수, count2는 방어구 종류 개수, leave moster? 살아남은 남은? 몬스터수?
 int main()
 {
+  #ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+  #endif
   int a;       // 메뉴 번호 1, 2, 3
   randomize(); // 랜덤함수의 시드값설정
   // cheat = 0;//왜필요하지? cheat는 나중에 게임당 cheat사용횟수 제한하려고하는건가 현재는 안씀
@@ -308,7 +311,7 @@ void Insert_weapon() // 파일에있는 무기 정보 들고오기
   int i;
   FILE *fp13 = fopen("WEAPON.QWE", "r"); // 읽기모드(기본은 텍스트읽기모드)로 파일 열기
   fscanf(fp13, "%d", &count1);           // 무기 개수를 읽어와서 저장
-  for (i = 0; i < 100; i++)              // 이름은 배열이니 &안써도됨
+  for (i = 0; i < count1; i++)              // 이름은 배열이니 &안써도됨
     fscanf(fp13, "%s %d %d %d %d", weapon[i].name, &weapon[i].power, &weapon[i].hp_bonus, &weapon[i].mp_bonus, &weapon[i].cost);
   fclose(fp13);
   return;
@@ -344,7 +347,7 @@ void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 �
     getch();
     clrscr();
   } // 방어력은 20을 넘을수없음
-  printf("     ━━━━━━━━━ Camp ━━━━━━━━\n\n");
+  printf("     ━━━━━━━━━━━━━━━━━━━ Camp ━━━━━━━━━━━━━━━━━━\n\n");
   printf("                    1. Condition                  \n");
   printf("                    2. Item Store                 \n");
   printf("                    3. Weapon Store               \n");
@@ -430,16 +433,16 @@ void Battle() // 퀘스트 진행 선택하는 함수
     char data;
     textcolor(15);
     clrscr();
-    printf("  ┏━━━━━┳━━━━━┳━━━━━┳━━━━━┓\n");
+    printf("  ┏━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┓\n");
     printf("  ┃  A C T 1 ┃  A C T 2 ┃  A C T 3 ┃  A C T 4 ┃\n");
-    printf("  ┣━━━━━╋━━━━━╋━━━━━╋━━━━━┫\n");
+    printf("  ┣━━━━━━━━━━╋━━━━━━━━━━╋━━━━━━━━━━╋━━━━━━━━━━┫\n");
     printf("  ┃1. Quest 1┃7. Quest 1┃13.Quest 1┃19.Quest 1┃\n");
     printf("  ┃2. Quest 2┃8. Quest 2┃14.Quest 2┃20.Quest 2┃\n");
     printf("  ┃3. Quest 3┃9. Quest 3┃15.Quest 3┃21.Quest 3┃\n");
     printf("  ┃4. Quest 4┃10 Quest 4┃16.Quest 4┃0. Exit   ┃\n");
     printf("  ┃5. Quest 5┃11 Quest 5┃17.Quest 5┃          ┃\n");
     printf("  ┃6. Quest 6┃12 Quest 6┃18.Quest 6┃          ┃\n");
-    printf("  ┗━━━━━┻━━━━━┻━━━━━┻━━━━━┛\n");
+    printf("  ┗━━━━━━━━━━┻━━━━━━━━━━┻━━━━━━━━━━┻━━━━━━━━━━┛\n");
     printf("Select Quest Number(1~%2d):", user.wh); // 유저가 클리어한 곳까지만 갈수있음
     gotoxy(28, 11);                                 //: 위치가 27이라서 입력이랑 겹쳐서 : 사라짐
     scanf("%d", &l);
@@ -561,7 +564,7 @@ void Potion() // 포션 먹기
 {
   int l;
   printf("\n    M    E    N    U          YOURS ");
-  printf("\n━━━━━━━━━━━━━━━━━━━━━");
+  printf("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
   printf("\n  1.Light Healing Potion     [ %3d ]", user.item[0]);
   printf("\n  2.Light Mana Potion        [ %3d ]", user.item[1]);
   printf("\n  3.Super Healing Potion     [ %3d ]", user.item[2]);
@@ -571,7 +574,7 @@ void Potion() // 포션 먹기
   printf("\n  7.Full Helating Potion     [ %3d ]", user.item[6]);
   printf("\n  8.Full Mana Potion         [ %3d ]", user.item[7]);
   printf("\n  9.OUT  		         ");
-  printf("\n━━━━━━━━━━━━━━━━━━━━━");
+  printf("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
   printf("\nWhat you eat? :  ");
   scanf("%d", &l);
   for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
@@ -646,11 +649,11 @@ void Weapon_Store() // 무기 상점 함수
   {
     clrscr(); // 메뉴출력전에 화면 깨끗이
     printf("             M    E    N    U     POWER  BONUS-HP  BONUS-MP   G O L D\n");
-    printf("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+    printf("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
     for (i = 0; i < count1; i++) // 무기 종류 개수 만큼만 무기 찍기
       printf("%d.%30s     [%4d]  [%4d]  [%4d]   [%4d]\n", i + 1, weapon[i].name, weapon[i].power, weapon[i].hp_bonus, weapon[i].mp_bonus, weapon[i].cost);
     printf("%d.Out\n", count1 + 1); // 무기찍고 나가는 버튼찍기
-    printf("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+    printf("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
     printf("\nWhat do you Need? :    GOLD: %5d", user.gold);
     gotoxy(20, 5 + count1);
     scanf("%d", &l); //+5인이유 print menu 1줄, 작대기 1줄, 나가기버튼 1줄, 작대기 1줄, 이제 입력받아야하는 곳 1줄
@@ -689,11 +692,11 @@ void Defence_Store() // 방어구 상점
   {
     clrscr();
     printf("             M    E    N    U    DEFENCE BONUS-HP  BONUS-MP   G O L D\n");
-    printf("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+    printf("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
     for (i = 0; i < count2; i++)
       printf("%d.%30s     [%4d]  [%4d]  [%4d]   [%4d]\n", i + 1, defence[i].name, defence[i].defence, defence[i].hp, defence[i].mp, defence[i].cost);
     printf("%d.Out\n", count2 + 1);
-    printf("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+    printf("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
     printf("\n*디펜스는 20 까지로 제한됩니다.");
     printf("\nWhat do you Need? :    GOLD: %5d", user.gold);
     gotoxy(20, 6 + count2);
@@ -734,7 +737,7 @@ void Item_store() // 포션 상점
   {
     clrscr();
     printf("\n    M    E    N    U       GOLD      YOURS ");
-    printf("\n━━━━━━━━━━━━━━━━━━━━━━");
+    printf("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
     printf("\n  1.Light Healing Potion   [ 50 ]    [ %3d ]", user.item[0]);
     printf("\n  2.Light Mana Potion      [ 50 ]    [ %3d ]", user.item[1]);
     printf("\n  3.Super Healing Potion   [ 100]    [ %3d ]", user.item[2]);
@@ -744,7 +747,7 @@ void Item_store() // 포션 상점
     printf("\n  7.Full Helating Potion   [1000]    [ %3d ]", user.item[6]);
     printf("\n  8.Full Mana Potion       [1000]    [ %3d ]", user.item[7]);
     printf("\n  9.OUT  		         ");
-    printf("\n━━━━━━━━━━━━━━━━━━━━━━");
+    printf("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
     printf("\nWhat do you Need? :    GOLD: %5d", user.gold);
     gotoxy(20, 14);
     scanf("%d", &l);
@@ -818,7 +821,7 @@ void Condition() // 유저 상태창
   printf("          G   O  L   D: %d \n", user.gold);
   textcolor(15);
   printf("     Can Private Magic: \n ");
-  printf("\n━━━━━━━━━━━━┳━━━━━━━┳━━━━━┳━━━━━━━");
+  printf("\n━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━");
   textcolor(15);
   for (i = 0; i < 8; i++)
   {
@@ -828,7 +831,7 @@ void Condition() // 유저 상태창
     }
   }
   textcolor(15);
-  printf("\n━━━━━━━━━━━━┻━━━━━━━┻━━━━━┻━━━━━━━");
+  printf("\n━━━━━━━━━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━━┻━━━━━━━━━━┻━━━━━━━━━━━━━");
   printf("\n\n\n  < E N T E R >");
   getch();
   return;
@@ -1046,30 +1049,18 @@ void set() // 몬스터가 죽을경우 얻는 골드 경험치를 보여주고 
       exit(0); // 비정상적 종료코드
     }
     textcolor(15);
-    gotoxy(1, 1);
-    printf("                               ┏━━━━━━━━━━━━━━━━━━━━━┓");
-    gotoxy(1, 2);
-    printf("   1.Melee Attack              ┃   Name: %12s       %10s    ┃", user.name, monster.name);
-    gotoxy(1, 3);
-    printf("   2.Magic                     ┃   Lev :   %3d              %3d           ┃", user.lv, monster.lv);
-    gotoxy(1, 4);
-    printf("   3.Eat potion                ┃   H  P: %4d/%4d        %4d/%4d       ┃", user.nhp, user.hp, monster.nhp, monster.hp);
-    gotoxy(1, 5);
-    printf("   4.Run Away                  ┃   M  P: %4d/%4d        %4d/%4d       ┃", user.nmp, user.mp, monster.nmp, monster.mp);
-    gotoxy(1, 6);
-    printf("                               ┃   Att : %4d~%4d        %4d~%4d       ┃", user.attack - 2, user.attack + 2, monster.attack - 2, monster.attack + 2); // 몬스터 -2 +2??
-    gotoxy(1, 7);
-    printf("                               ┃   Def :  %4d             %4d           ┃", user.defence, monster.defence);
-    gotoxy(1, 8);
-    printf("                               ┃   EXP :  %5d           %5d           ┃", user.exp, monster.exp);
-    gotoxy(1, 9);
-    printf("                               ┃   Gold:                  %5d           ┃", monster.gold);
-    gotoxy(1, 10);
-    printf("                               ┗━━━━━━━━━━━━━━━━━━━━━┛  ");
-    gotoxy(30, 11);
-    printf("Leave Monster: %d", l_m);
-    gotoxy(1, 11);
-    printf("Battle Order(1~4): ");
+    gotoxy(1, 1); printf("                               ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
+    gotoxy(1, 2); printf("   1.Melee Attack              ┃   Name: %12s       %10s      ┃", user.name, monster.name);
+    gotoxy(1, 3); printf("   2.Magic                     ┃   Lev :   %3d              %3d           ┃", user.lv, monster.lv);
+    gotoxy(1, 4); printf("   3.Eat potion                ┃   H  P: %4d/%4d        %4d/%4d       ┃", user.nhp, user.hp, monster.nhp, monster.hp);
+    gotoxy(1, 5); printf("   4.Run Away                  ┃   M  P: %4d/%4d        %4d/%4d       ┃", user.nmp, user.mp, monster.nmp, monster.mp);
+    gotoxy(1, 6); printf("                               ┃   Att : %4d~%4d        %4d~%4d       ┃", user.attack - 2, user.attack + 2, monster.attack - 2, monster.attack + 2); // 몬스터 -2 +2??
+    gotoxy(1, 7); printf("                               ┃   Def :  %4d             %4d           ┃", user.defence, monster.defence);
+    gotoxy(1, 8); printf("                               ┃   EXP :  %5d           %5d           ┃", user.exp, monster.exp);
+    gotoxy(1, 9); printf("                               ┃   Gold:                  %5d           ┃", monster.gold);
+    gotoxy(1, 10); printf("                               ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  ");
+    gotoxy(30, 11); printf("Leave Monster: %d", l_m);
+    gotoxy(1, 11); printf("Battle Order(1~4): ");
     scanf("%d", &input);
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ; // 입력버퍼 비우기
@@ -1540,12 +1531,14 @@ void Q3_4()
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
+  set();
   strcpy(monster.name, "대장냥이");
   monster.attack = my_random(1) + 1;
   monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
+  set();
   if (user.wh == 16)
     user.wh++;
   return;
@@ -1562,6 +1555,7 @@ void Q3_5()
     monster.gold = my_random(1) + 1;
     monster.defence = 1;
     monster.exp = my_random(1) + 1;
+    set();
   }
   strcpy(monster.name, "백조왕자");
   monster.attack = my_random(1) + 1;
@@ -1569,6 +1563,7 @@ void Q3_5()
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
+  set();
   if (user.wh == 17)
     user.wh++;
   return;
