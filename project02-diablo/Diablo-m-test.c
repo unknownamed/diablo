@@ -148,7 +148,7 @@ void delay(int ms)
 int kbhit(void)
 { //<conio.h>에만 kbhit 존재 리눅스 유닉스는 지원x, 터미널 설정을 바꿔서 getchar는 사용자의 입력을 기다리지만 kbhit으로 사용자의 입력이없다면 프로그램의 실행을 막지않고 넘어갈수있음
 #if _WIN32
-  _kbhit();
+  return _kbhit();
 #else
   struct termios oldt, newt; //<termios.h>내부에 구조체 선언되어있음
   int ch;
