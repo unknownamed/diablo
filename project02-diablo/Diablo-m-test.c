@@ -1510,7 +1510,7 @@ void Q3_3()
 }
 void Q3_4()
 {
-  l_m = 4;
+  l_m = 3;//남은 몬스터 떡대냥이 제외 3마리
   strcpy(monster.name, "떡대냥이");
   monster.attack = my_random(1) + 1;
   monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
@@ -1543,7 +1543,7 @@ void Q3_4()
 }
 void Q3_5()
 {
-  l_m = 6;
+  l_m = 5;//오리군단 한마리는 이미 싸우고 있으니 남은 마리수 5마리
   int i;
   for (i = 0; i < 5; i++)
   {
@@ -1584,7 +1584,7 @@ void Q3_6()
   printf("\n누비자트론: 레벨도 %d 밖에 안되는 주제에 내 레벨은 %d 다!!", user.lv, monster.lv = user.lv + 10);
   delay(1200);
   printf("\n%s: 헉... 그래도 승부다!! -.-;; \n <Enter> ", user.name);
-  getch();
+  //getch();//어 왜 getchar()2개지?
   getch();
 
   l_m = 0;
@@ -1609,7 +1609,7 @@ void Q4_1()
   printf("\n안듀리엘 : 둘이 합쳐져 완전해진 우리를 이겨봐라!!");
   delay(1200);
   printf("\n%s: 승부다!!\n <Enter> ", user.name);
-  getch();
+  //getch();//아니 getch가 왜 2개지?
   getch();
   l_m = 0;
   strcpy(monster.name, "안듀리엘");
@@ -1633,7 +1633,7 @@ void Q4_2()
   printf("\n각성 메피스토 : 홀로 완전해진 나를 이겨봐라!!");
   delay(1200);
   printf("\n%s: 엥.. 이거 어디서 본거 같은데 어쨋든 승부다!!\n <Enter> ", user.name);
-  getch();
+  //getch();//getch가 왜 2개지?
   getch();
   l_m = 0;
   strcpy(monster.name, "각성 메피스토");
@@ -1657,7 +1657,7 @@ void Q4_3()
   printf("\n디아블로 : 더이상을 참아 줄 수가 없다. 너를 해치워주마");
   delay(1200);
   printf("\n%s: 여기까지 와서 질 순 없지 각오해라!!\n <Enter> ", user.name);
-  getch();
+  //getch();//왜 getch가 2개지?
   getch();
   l_m = 0;
   strcpy(monster.name, "디아블로");
