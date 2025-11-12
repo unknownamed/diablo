@@ -329,54 +329,57 @@ void Insert_defence() // 파일에있는 방어구 정보 들고오기
 void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 스탯 아이템사고 저장하고 메인 메뉴같은느낌
 {
   int i, q; // 사용자 입력 받는 변수
-  clrscr();
-  user.nhp = user.hp; // 현재 피 hp만땅채우기, 퀘스트 깨면서 깍인 hp
-  user.nmp = user.mp;
-  for (i = 0; i < 8; i++)  // 각 아이템 + 방어력을
-    if (user.item[i] > 20) // 포션 종류 싹돌면서 최대수량 20개로 맞춰버림, 그래도 무한반복문 아니니 더 살수있는거 아니냐 할수도있지만, 매입력후에 다시 자기자신을 부름 종료조건은 exit를 부를때밖에없음
-    {
-      user.item[i] = 20;
-      printf("%d번 포션의 수량이 20개 이상이 되어서 자동으로 소모됩니다", i + 1);
-      getch(); // 문구 읽을때까지 시간줌 사용자가 입력해야 넘어감
-      clrscr();
-    } // 포션은 20개를 넘을수 없음
-  if (user.defence > 20) // 방어력최대를 20으로 맞춰버림
+
+  while (1)//리커젼 무한 재귀 -> 무한 반복문 -> 메모리 과사용 줄이기, 스택오버플로우 예방
   {
-    user.defence = 20;
-    printf("디펜스가 20이상이 되면 자동으로 디펜스가 하락됩니다.");
-    getch();
     clrscr();
-  } // 방어력은 20을 넘을수없음
-  printf("     ━━━━━━━━━━━━━━━━━━━ Camp ━━━━━━━━━━━━━━━━━━\n\n");
-  printf("                    1. Condition                  \n");
-  printf("                    2. Item Store                 \n");
-  printf("                    3. Weapon Store               \n");
-  printf("                    4. Armor Store                \n");
-  printf("                    5. Battle Quest               \n");
-  printf("                    6. Save                       \n");
-  printf("                    7. Exit                       \n");
-  printf("   Please Insert Number:                          \n");
-  gotoxy(26, 10); // 개행문자까지 세면 10번째 줄에 출력하는게 맞음
-  scanf("%d", &q);
-  for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
-    ; // 입력버퍼 비우기
-  if (q == 2)
-    Item_store(); // 포션 구매
-  if (q == 4)
-    Defence_Store(); // 방어구 구매
-  if (q == 6)
-    Save_option(); // 저장하기
-  if (q == 7)
-    exit(0); // 프로그램 종료
-  if (q == 1)
-    Condition(); // 캐릭터 상태창
-  if (q == 3)
-    Weapon_Store(); // 무기 구매
-  if (q == 5)
-    Battle(); // 퀘스트 깨러가기
-  if (q == 1008)
-    cheatcenter(); // 숨겨진 치트코드 1008입력시 무지막지한 치트사용이 가능함
-  Play_1();
+    user.nhp = user.hp; // 현재 피 hp만땅채우기, 퀘스트 깨면서 깍인 hp
+    user.nmp = user.mp;
+    for (i = 0; i < 8; i++)  // 각 아이템 + 방어력을
+      if (user.item[i] > 20) // 포션 종류 싹돌면서 최대수량 20개로 맞춰버림, 그래도 무한반복문 아니니 더 살수있는거 아니냐 할수도있지만, 매입력후에 다시 자기자신을 부름 종료조건은 exit를 부를때밖에없음
+      {
+        user.item[i] = 20;
+        printf("%d번 포션의 수량이 20개 이상이 되어서 자동으로 소모됩니다", i + 1);
+        getch(); // 문구 읽을때까지 시간줌 사용자가 입력해야 넘어감
+        clrscr();
+      } // 포션은 20개를 넘을수 없음
+    if (user.defence > 20) // 방어력최대를 20으로 맞춰버림
+    {
+      user.defence = 20;
+      printf("디펜스가 20이상이 되면 자동으로 디펜스가 하락됩니다.");
+      getch();
+      clrscr();
+    } // 방어력은 20을 넘을수없음
+    printf("     ━━━━━━━━━ Camp ━━━━━━━━\n\n");
+    printf("                    1. Condition                  \n");
+    printf("                    2. Item Store                 \n");
+    printf("                    3. Weapon Store               \n");
+    printf("                    4. Armor Store                \n");
+    printf("                    5. Battle Quest               \n");
+    printf("                    6. Save                       \n");
+    printf("                    7. Exit                       \n");
+    printf("   Please Insert Number:                          \n");
+    gotoxy(26, 10); // 개행문자까지 세면 10번째 줄에 출력하는게 맞음
+    scanf("%d", &q);
+    for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
+      ; // 입력버퍼 비우기
+    if (q == 2)
+      Item_store(); // 포션 구매
+    if (q == 4)
+      Defence_Store(); // 방어구 구매
+    if (q == 6)
+      Save_option(); // 저장하기
+    if (q == 7)
+      exit(0); // 프로그램 종료
+    if (q == 1)
+      Condition(); // 캐릭터 상태창
+    if (q == 3)
+      Weapon_Store(); // 무기 구매
+    if (q == 5)
+      Battle(); // 퀘스트 깨러가기
+    if (q == 1008)
+      cheatcenter(); // 숨겨진 치트코드 1008입력시 무지막지한 치트사용이 가능함
+  }
   return;
 }
 
