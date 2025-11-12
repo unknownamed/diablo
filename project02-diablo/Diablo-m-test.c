@@ -5,7 +5,7 @@
 #include <time.h>
 #include <unistd.h>
 // windows와 linux의 크로스 플랫폼을 위한 헤더파일 (linux에서는 실행해보지 못함 테스트 필요)
-#ifdef _WIN32
+#ifdef _WIN32 // 선언 여부 확인 ifdef
 #include <conio.h>
 #include <windows.h>
 #else
@@ -137,7 +137,7 @@ void gotoxy(int x, int y)
 
 void delay(int ms)
 {
-#if _WIN32
+#ifdef _WIN32 // #if는 값을 검사해서 0아니면 다 참, #ifdef는 선언 여부만 검사
   Sleep(ms);
 #else
   usleep(ms * 1000); // 기존 <unistd.h>에 선언된 usleep의 인자 단위는 (1,000,000분의 1초)마이크로초 이것에 1000을 곱해주니 입력한것이 1이면 0.001초를 delay를 호출한 함수를 멈추게해줌
@@ -147,7 +147,7 @@ void delay(int ms)
 // kbhit 대체 (non-blocking 키 입력 확인)
 int kbhit(void)
 { //<conio.h>에만 kbhit 존재 리눅스 유닉스는 지원x, 터미널 설정을 바꿔서 getchar는 사용자의 입력을 기다리지만 kbhit으로 사용자의 입력이없다면 프로그램의 실행을 막지않고 넘어갈수있음
-#if _WIN32
+#ifdef _WIN32
   return _kbhit();
 #else
   struct termios oldt, newt; //<termios.h>내부에 구조체 선언되어있음
@@ -179,7 +179,7 @@ int kbhit(void)
 
 int getch(void)
 { // 사용자가 입력하면 엔터안쳐도 입력되고 터미널에도 사용자 입력이 출력안되게함
-#if _WIN32
+#ifdef _WIN32
   return _getch();
 #else
   struct termios oldattr, newattr;
@@ -264,13 +264,12 @@ struct my_sturct
 int l_m, count1, count2; // count1은 무기 종류 개수, count2는 방어구 종류 개수, leave moster? 살아남은 남은? 몬스터수?
 int main()
 {
-  
-	#ifdef _WIN32
-    // Windows에서만 콘솔 입출력 코드 페이지를 UTF-8로 설정
-    // 특수문자가 인코딩 방식이 달라서 제대로 안나옴
-    SetConsoleOutputCP(CP_UTF8);//윈도우의 인코딩 방식을 utf8로 맞춰줌
-	#endif
-	
+#ifdef _WIN32
+  // Windows에서만 콘솔 입출력 코드 페이지를 UTF-8로 설정
+  // 특수문자가 인코딩 방식이 달라서 제대로 안나옴
+  SetConsoleOutputCP(CP_UTF8); // 윈도우의 인코딩 방식을 utf8로 맞춰줌, BOOL WINAPI SetConsoleOutputCP(UINT wCodePageID); wcodepageid ==  부호 없는
+#endif
+
   int a;       // 메뉴 번호 1, 2, 3
   randomize(); // 랜덤함수의 시드값설정
   // cheat = 0;//왜필요하지? cheat는 나중에 게임당 cheat사용횟수 제한하려고하는건가 현재는 안씀
@@ -334,7 +333,7 @@ void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 �
 {
   int i, q; // 사용자 입력 받는 변수
 
-  while (1)//리커젼 무한 재귀 -> 무한 반복문 -> 메모리 과사용 줄이기, 스택오버플로우 예방
+  while (1) // 리커젼 무한 재귀 -> 무한 반복문 -> 메모리 과사용 줄이기, 스택오버플로우 예방
   {
     clrscr();
     user.nhp = user.hp; // 현재 피 hp만땅채우기, 퀘스트 깨면서 깍인 hp
@@ -343,8 +342,8 @@ void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 �
       if (user.item[i] > 20) // 포션 종류 싹돌면서 최대수량 20개로 맞춰버림, 그래도 무한반복문 아니니 더 살수있는거 아니냐 할수도있지만, 매입력후에 다시 자기자신을 부름 종료조건은 exit를 부를때밖에없음
       {
         user.item[i] = 20;
-        printf("%d번 포션의 수량이 20개 이상이 되어서 자동으로 소모됩니다", i + 1);
-        getch(); // 문구 읽을때까지 시간줌 사용자가 입력해야 넘어감
+        printf("%d번 포션의 수량이 20개 이상이 되어서 자동으로 소모됩니다", i + 1); // 몬스터한테 보너스 받았을때 포션 그거 날리게하는거는 남겨두는게 좋은듯
+        getch();                                                                    // 문구 읽을때까지 시간줌 사용자가 입력해야 넘어감
         clrscr();
       } // 포션은 20개를 넘을수 없음
     if (user.defence > 20) // 방어력최대를 20으로 맞춰버림
@@ -769,6 +768,13 @@ void Item_store() // 포션 상점
       clrscr();
       printf("\n Need More Money");
       getch();
+      continue;
+    }
+    else if (user.item[l - 1] >= 20) // 20개 넘게는 사면안됨, 몬스터 보너스 포션이 삭제가 무조건되나? 버튼 개빨리누르면 안될지도모르니 일단 >= 이걸로
+    {
+      clrscr();
+      printf("각 포션의 수량이 20개 이상부터는 더 이상 구매할 수 없습니다. <Enter>"); // 몬스터한테 보너스 받았을때 포션 그거 날리게하는거는 남겨두는게 좋은듯
+      getch();                                                                        // 문구 읽을때까지 시간줌 사용자가 입력해야 넘어감
       continue;
     }
     else
@@ -1539,20 +1545,20 @@ void Q3_4()
   set();
   strcpy(monster.name, "개냥이");
   monster.attack = my_random(1) + 1;
-  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;  
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
   set();
   strcpy(monster.name, "츄르냥이");
   monster.attack = my_random(1) + 1;
-  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;  
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
   strcpy(monster.name, "대장냥이");
   monster.attack = my_random(1) + 1;
-  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;  
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
@@ -1575,7 +1581,7 @@ void Q3_5()
   }
   strcpy(monster.name, "백조왕자");
   monster.attack = my_random(1) + 1;
-  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;  
+  monster.nmp = monster.mp = monster.nhp = monster.hp = my_random(1) + 1;
   monster.gold = my_random(1) + 1;
   monster.defence = 1;
   monster.exp = my_random(1) + 1;
