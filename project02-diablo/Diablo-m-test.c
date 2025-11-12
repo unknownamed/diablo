@@ -1577,22 +1577,20 @@ void Q3_6()
     return;
   }
   clrscr();
-  printf("\n누비자트론: 이젠 밟혀 살지 않을거야!");
+  printf("\n메피스토: 크하하! 고맙다, 네놈이 놈들을 쓰러뜨리며 모아준 '증오'가...");
   delay(1200);
-  printf("\n%s: 일단 진정해! 너는 창원시민들한테 중요한 이동수단이야!", user.name);
+  printf("\n메피스토: 마침내 나를 깨웠구나!!!");
   delay(1200);
-  printf("\n누비자트론: 수작 그만부리고 인간의 종말을 받아들여!");
+  printf("\n나레이션: 호수가 갈라지며 끔찍한 형상이 솟아오른다.");
   delay(1200);
-  printf("\n%s: 말이 안통하는군! 쳇 그냥 없애는 수 밖에..", user.name);
+  printf("\n메피스토: 덤벼보아라 애송아!");
   delay(1200);
-  printf("\n누비자트론: 레벨도 %d 밖에 안되는 주제에 내 레벨은 %d 다!!", user.lv, monster.lv = user.lv + 10);
-  delay(1200);
-  printf("\n%s: 헉... 그래도 승부다!! -.-;; \n <Enter> ", user.name);
+  printf("\n%s: 헉!.. 저건 너무 끔찍하잖아.. 그래도 승부다! \n <Enter> ", user.name);
   //getch();//어 왜 getchar()2개지?
   getch();
 
   l_m = 0;
-  strcpy(monster.name, "누비자트론");
+  strcpy(monster.name, "메피스토");
   monster.attack = my_random(1) + 1;
   monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(1) + 1;
   monster.gold = 1;
