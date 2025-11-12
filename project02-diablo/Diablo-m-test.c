@@ -3,13 +3,13 @@
 #include <string.h>
 #include <math.h>
 #include <time.h>
-#include <unistd.h>
 // windows와 linux의 크로스 플랫폼을 위한 헤더파일 (linux에서는 실행해보지 못함 테스트 필요)
-#ifdef _WIN32 // 선언 여부 확인 ifdef
+#ifdef _WIN32
 #include <conio.h>
 #include <windows.h>
 #else
 #include <termios.h>
+#include <unistd.h>
 #endif
 #include <fcntl.h>
 
