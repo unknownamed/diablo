@@ -1420,9 +1420,87 @@ void Q2_3()
     user.wh++;
   return;
 }
-void Q2_4() { return; }
-void Q2_5() { return; }
-void Q2_6() { return; }
+void Q2_4() { 
+  monster.lv = 15; // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
+  l_m = 2; 
+  strcpy(monster.name, "리신");
+  monster.attack = my_random(30) + 18; // 공격력 : 18~47 랜덤
+  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(200) + 500; //HP/MP:500~699
+  monster.gold = my_random(100) + 50; // 처치 시 50~149골드
+  monster.defence = 7;
+  monster.exp = my_random(60) + 80; // 처치 시 경험치 80~139
+  set(); //몬스터 정보 내부데이터에 적용
+
+  strcpy(monster.name, "야스오");
+  monster.attack = my_random(35) + 20;
+  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(250) + 600;
+  monster.gold = my_random(150) + 60;
+  monster.defence = 8;
+  monster.exp = my_random(70) + 90;
+  set();
+
+  strcpy(monster.name, "징크스");
+  monster.attack = my_random(40) + 22;
+  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(300) + 700;
+  monster.gold = my_random(200) + 100;
+  monster.defence = 9;
+  monster.exp = my_random(80) + 100;
+  set();
+  
+  return; 
+}
+void Q2_5() { 
+  monster.lv = 16; // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
+  l_m = 2;
+  strcpy(monster.name, "미화원1");
+  monster.attack = my_random(45) + 22;
+  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(300) + 800;
+  monster.gold = my_random(300) + 100;
+  monster.defence = 10;
+  monster.exp = my_random(100) + 150;
+  set();
+
+  strcpy(monster.name, "미화원2");
+  monster.attack = my_random(50) + 25;
+  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(350) + 900;
+  monster.gold = my_random(400) + 120;
+  monster.defence = 11;
+  monster.exp = my_random(120) + 170;
+  set();
+
+  strcpy(monster.name, "미화원3");
+  monster.attack = my_random(55) + 28;
+  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(400) + 1000;
+  monster.gold = my_random(500) + 200;
+  monster.defence = 12;
+  monster.exp = my_random(150) + 200;
+  set();
+  
+  return; 
+}
+void Q2_6() { 
+  monster.lv = 17; // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
+  l_m = 0; 
+  strcpy(monster.name, "듀리엘");
+  monster.attack = my_random(60) + 35;
+  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(500) + 2000;
+  monster.gold = my_random(1000) + 500;
+  monster.defence = 15;
+  monster.exp = my_random(300) + 500;
+    
+
+  printf("\n차가운 기운이 감도는 분수광장에 거대한 존재가 나타났다!\n");
+  printf("듀리엘: ‘이곳은 나의 요새이다... 네가 감히 나를 깨웠구나!’\n\n");
+  getch();
+
+  set();
+
+  printf("\n듀리엘이 쓰러졌다!\n");
+  printf("분수광장의 봉인이 해제되고, 상남에는 다시 평화가 찾아왔다.\n");
+  getch();
+  
+  return; 
+}
 void Q3_1() // 몬스터 이름 10칸 맞춰야함 표시하는 칸이 10칸만 고려해서....아니면 밀린다
 {
   monster.lv = 18; // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
@@ -1581,7 +1659,7 @@ void Q3_6()
   delay(1200);
   printf("\n메피스토: 마침내 나를 깨웠구나!!!");
   delay(1200);
-  printf("\n나레이션: 호수가 갈라지며 끔찍한 형상이 솟아오른다.");
+  printf("\n나레이션: 하수구 바닥에서 끔찍한 형상이 솟아오른다.");
   delay(1200);
   printf("\n메피스토: 덤벼보아라 애송아!");
   delay(1200);
