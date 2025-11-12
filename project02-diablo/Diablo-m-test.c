@@ -310,6 +310,7 @@ void Insert_weapon() // 파일에있는 무기 정보 들고오기
 {
   int i;
   FILE *fp13 = fopen("WEAPON.QWE", "r"); // 읽기모드(기본은 텍스트읽기모드)로 파일 열기
+  if(fp13==NULL){printf("\nFile open error");exit(1);}
   fscanf(fp13, "%d", &count1);           // 무기 개수를 읽어와서 저장
   for (i = 0; i < count1; i++)              // 이름은 배열이니 &안써도됨
     fscanf(fp13, "%s %d %d %d %d", weapon[i].name, &weapon[i].power, &weapon[i].hp_bonus, &weapon[i].mp_bonus, &weapon[i].cost);
@@ -320,6 +321,7 @@ void Insert_defence() // 파일에있는 방어구 정보 들고오기
 {
   int i;
   FILE *fp56 = fopen("DEFENCE.QWE", "rt");
+  if(fp56==NULL){printf("\nFile open error");exit(1);}
   fscanf(fp56, "%d", &count2);
   for (i = 0; i < count2; i++)
     fscanf(fp56, "%s %d %d %d %d", defence[i].name, &defence[i].defence, &defence[i].hp, &defence[i].mp, &defence[i].cost);
@@ -501,6 +503,7 @@ void Battle() // 퀘스트 진행 선택하는 함수
       fp24 = fopen("QUEST4_3.DAT", "rt");
     if (l == 0)
       break;                   // battle함수 종료후 play_1으로 돌아가기
+    if(fp24==NULL){printf("\nFile open error");exit(1);}
     if (l > 0 && l <= user.wh) // 퀘스트 접근 가능하다면
     {
       clrscr();
@@ -782,6 +785,7 @@ void Save_option() // 현재 유저정보를 세이브파일에 넣는 함수
   clrscr();                                                                                         // 세이브 눌렀으니 한번지우고 세이브 완료 문구 보여주기위해
   user.code = (user.lv + user.cs + user.nhp + user.nmp + user.gold + user.exp) / user.lv + user.lv; //
   fp3 = fopen("SAVEDATA.SAV", "w+");
+  if(fp3==NULL){printf("\nFile open error");exit(1);}
   fprintf(fp3, "%s", user.name);
   fprintf(fp3, "\n%d", user.lv);
   fprintf(fp3, "\n%d", user.cs);
@@ -841,7 +845,7 @@ void Condition() // 유저 상태창
 }
 void Insert_magic() // openinig에서 캐릭터 1,2,3 이외 입력일 경우 fp2는 초기화 되지않아 쓰레기값이 주소로 인식되어 segement fault에러가 발생
 {
-  FILE *fp2; // 파일을 가리키는 파일 포인터
+  FILE *fp2 = NULL; // 파일을 가리키는 파일 포인터
   int i;
   if (user.cs == 1)
     fp2 = fopen("AMAMAGIC.DAT", "rt");
@@ -849,6 +853,7 @@ void Insert_magic() // openinig에서 캐릭터 1,2,3 이외 입력일 경우 fp
     fp2 = fopen("SOCMAGIC.DAT", "rt");
   if (user.cs == 3)
     fp2 = fopen("NECMAGIC.DAT", "rt");
+  if(fp2==NULL){printf("\nFile open error");exit(1);}
   for (i = 0; i < 8; i++)                                                                    // magic[i].name은 배열이라서 &로 주소 안들고와도 차피 주소임
     fscanf(fp2, "%s %d %d %d", magic[i].name, &magic[i].power, &magic[i].ump, &magic[i].lv); // 마법(캐릭터 스킬) 정보 전부 들고옴
   fclose(fp2);                                                                               // 자원반환
@@ -862,6 +867,7 @@ void Load() // 세이브 파일에서 저장된 캐릭터 정보를 들고와서
   FILE *fp1;
   clrscr();                          // 혹시 파일 조작이있었을경우 경고문구를 잘보이게 하기 위해 깨끗이
   fp1 = fopen("SAVEDATA.SAV", "rt"); // 파일 읽기모드로 열기
+  if(fp1==NULL){printf("\nFile open error");exit(1);}
   fscanf(fp1, "%s", name);
   fscanf(fp1, "%d", &lv);
   fscanf(fp1, "%d", &cs);
@@ -909,6 +915,7 @@ void Load() // 세이브 파일에서 저장된 캐릭터 정보를 들고와서
 void Opening() // 오프닝 스토리 + 유저 캐릭터 선택
 {
   FILE *fp0 = fopen("OPENING.QWE", "rt"); // 오프닝 스토리파일 열기
+  if(fp0==NULL){printf("\nFile open error");exit(1);}
   int ch, i;
   char data;
   randomize();                            // 랜덤 시드 재설정
@@ -946,7 +953,7 @@ void Opening() // 오프닝 스토리 + 유저 캐릭터 선택
     scanf("%d", &ch);
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ; // 입력버퍼 비우기
-  } while (ch < 0 || ch > 3); // 무조건 1,2,3, 3개중에 하나 아니면 다시 입력받게하기 -> insert_magic함수의 file포인터랑 연관 초기화 x segement falut에러 일으킴
+  } while (ch < 1 || ch > 3); // 무조건 1,2,3, 3개중에 하나 아니면 다시 입력받게하기 -> insert_magic함수의 file포인터랑 연관 초기화 x segement falut에러 일으킴
   user.gold = 0;
   if (ch == 1)
   {
