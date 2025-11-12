@@ -289,6 +289,7 @@ int main()
     printf("\n            ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"); // 메뉴 화면
     gotoxy(35, 16);
     scanf("%d", &a); // 사용자의 입력 받기, 메뉴 선택받기
+    
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ; // 입력버퍼 비우기
     if (a > 0 && a <= 3)
@@ -1060,7 +1061,7 @@ void set() // 몬스터가 죽을경우 얻는 골드 경험치를 보여주고 
     }
     textcolor(15);
     gotoxy(1, 1); printf("                               ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
-    gotoxy(1, 2); printf("   1.Melee Attack              ┃   Name: %12s       %10s      ┃", user.name, monster.name);
+    gotoxy(1, 2); printf("   1.Melee Attack              ┃   Name: %12s       %10s    ┃", user.name, monster.name);
     gotoxy(1, 3); printf("   2.Magic                     ┃   Lev :   %3d              %3d           ┃", user.lv, monster.lv);
     gotoxy(1, 4); printf("   3.Eat potion                ┃   H  P: %4d/%4d        %4d/%4d       ┃", user.nhp, user.hp, monster.nhp, monster.hp);
     gotoxy(1, 5); printf("   4.Run Away                  ┃   M  P: %4d/%4d        %4d/%4d       ┃", user.nmp, user.mp, monster.nmp, monster.mp);
