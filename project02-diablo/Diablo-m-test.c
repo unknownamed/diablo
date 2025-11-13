@@ -53,7 +53,7 @@ void M_A();            // 평타로 몬스터에게 넣은데미지
 void Mg();             // 마법스킬으로 몬스터에게 넣은데미지
 int my_random(int n);  // 0 - (n-1) 범위 랜덤함수, 캐릭터 스탯, 몬스터 스탯에 영향
 char cancel = 0;       // 마법 취소시 알려주는 변수 메모리 최소화를 위해 char로 선언
-char run = 0;          // 도망갔나 안갔나 알려주는 변수
+char run = 0; //도망갔나 안갔나 알려주는 변수
 
 // Windows 전용 함수 대체
 void clrscr()
@@ -266,9 +266,9 @@ struct my_sturct
 int l_m, count1, count2; // count1은 무기 종류 개수, count2는 방어구 종류 개수, leave moster? 살아남은 남은? 몬스터수?
 int main()
 {
-#ifdef _WIN32
-  SetConsoleOutputCP(CP_UTF8); // 콘솔 출력 인코딩을 UTF-8로 설정
-#endif
+  #ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8); // 콘솔 출력 인코딩을 UTF-8로 설정
+  #endif
   int a;       // 메뉴 번호 1, 2, 3
   randomize(); // 랜덤함수의 시드값설정
   // cheat = 0;//왜필요하지? cheat는 나중에 게임당 cheat사용횟수 제한하려고하는건가 현재는 안씀
@@ -290,24 +290,19 @@ int main()
     printf("\n            ┃                          Copy Left 2025    ┃");
     printf("\n            ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"); // 메뉴 화면
     gotoxy(35, 16);
-    if (scanf("%d", &a) != 1)
-    {
+    if(scanf("%d", &a) != 1){
       int c;
-      while ((c = getchar()) != '\n' && c != EOF)
-        ;
+      while((c = getchar()) != '\n' && c != EOF);
       printf("\n\n\n숫자만 입력하세요. \n<Enter>");
       getch();
       continue;
     }
-
+    
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ; // 입력버퍼 비우기
-    if (a > 0 && a <= 3)
-    {
+    if (a > 0 && a <= 3){
       break; // 메뉴번호 1,2,3이면 실행, 반복문을 빠져나가 사용자의 입력을 그만 받고 실행
-    }
-    else
-    {
+    } else{
       printf("\n\n\n1~3 숫자만 입력하세요. \n<Enter>");
       getch();
       continue;
@@ -389,11 +384,9 @@ void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 �
     printf("                    7. Exit                       \n");
     printf("   Please Insert Number:                          \n");
     gotoxy(26, 10); // 개행문자까지 세면 10번째 줄에 출력하는게 맞음
-    if (scanf("%d", &q) != 1)
-    {
+    if(scanf("%d", &q) != 1){
       int c;
-      while ((c = getchar()) != '\n' && c != EOF)
-        ;
+      while((c = getchar()) != '\n' && c != EOF);
       printf("\n\n\n숫자만 입력하세요. \n<Enter>");
       getch();
       continue;
@@ -422,7 +415,7 @@ void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 �
 
 void cheatcenter() //?? 합법치트?
 {
-  int ca; // 사용자 입력
+  int ca;   // 사용자 입력
   while (1)
   {
     clrscr(); // 치트 선택지 나오기전에 깨끗이
@@ -433,19 +426,16 @@ void cheatcenter() //?? 합법치트?
     printf("\n5.Waypoint +1");
     printf("\nInput Number:");
     gotoxy(14, 7);
-    if (scanf("%d", &ca) != 1)
-    {
+    if(scanf("%d", &ca) != 1){
       int c;
-      while ((c = getchar()) != '\n' && c != EOF)
-        ;
+      while((c = getchar()) != '\n' && c != EOF);
       printf("\n\n\n숫자만 입력하세요. \n<Enter>");
       getch();
       continue;
     }
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ; // 입력버퍼 비우기
-    if (ca < 1 || ca > 5)
-    {
+    if (ca < 1 || ca > 5){
       printf("\n\n\n1~5 숫자만 입력하세요. \n<Enter>");
       getch();
       continue;
@@ -497,11 +487,9 @@ void Battle() // 퀘스트 진행 선택하는 함수
     printf("  ┗━━━━━━━━━━┻━━━━━━━━━━┻━━━━━━━━━━┻━━━━━━━━━━┛\n");
     printf("Select Quest Number(1~%2d):", user.wh); // 유저가 클리어한 곳까지만 갈수있음
     gotoxy(28, 11);                                 //: 위치가 27이라서 입력이랑 겹쳐서 : 사라짐
-    if (scanf("%d", &l) != 1)
-    {
+    if(scanf("%d", &l) != 1){
       int c;
-      while ((c = getchar()) != '\n' && c != EOF)
-        ;
+      while((c = getchar()) != '\n' && c != EOF);
       printf("\n\n\n숫자만 입력하세요. \n<Enter>");
       getch();
       continue;
@@ -640,96 +628,88 @@ void Potion() // 포션 먹기
   printf("\n  8.Full Mana Potion         [ %3d ]", user.item[7]);
   printf("\n  9.OUT  		         ");
   printf("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-  while (1)
-  {
+  while(1){
     printf("\nWhat you eat? :  ");
-    if (scanf("%d", &l) != 1)
-    {
+    if(scanf("%d", &l) != 1){
       int c;
-      while ((c = getchar()) != '\n' && c != EOF)
-        ;
+      while((c = getchar()) != '\n' && c != EOF);
       printf("\n\n\n숫자만 입력하세요. \n<Enter>");
       getch();
       continue;
     }
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
-      ; // 입력버퍼 비우기
-    if (l < 1 || l > 9)
-    {
+    ; // 입력버퍼 비우기
+    if(l<1 || l>9){
       printf("\n\n\n1~9 숫자만 입력하세요. \n<Enter>");
       getch();
       continue;
     }
 
-    if (l == 9)
-      return; // 포션먹는함수를 종료시켜서 다시 set으로 돌아감
-
-    // if (l == 9)
-    // set();                   // 다시 배틀로 돌아가기 set,퀘스트 현장으로 돌아가기, 스택오버플로우 위험
-    if (user.item[l - 1] != 0) // 포션이 0개아니라면 포션먹기
+    
+    if (l == 9) return;//포션먹는함수를 종료시켜서 다시 set으로 돌아감
+    
+    //if (l == 9)
+    //set();                   // 다시 배틀로 돌아가기 set,퀘스트 현장으로 돌아가기, 스택오버플로우 위험
+  if (user.item[l - 1] != 0) // 포션이 0개아니라면 포션먹기
+  {
+    switch (l)
     {
-      switch (l)
-      {
-      case 1:
-        user.nhp += 25;
-        if (user.nhp > user.hp)
-          user.nhp = user.hp;
-        user.item[0]--;
-        break;
-      case 2:
-        user.nmp += 25;
-        if (user.nmp > user.mp)
-          user.nmp = user.mp;
-        user.item[1]--;
-        break;
-      case 3:
-        user.nhp += 50;
-        if (user.nhp > user.hp)
-          user.nhp = user.hp;
-        user.item[2]--;
-        break;
-      case 4:
-        user.nmp += 50;
-        if (user.nmp > user.mp)
-          user.nmp = user.mp;
-        user.item[3]--;
-        break;
-      case 5:
-        user.nhp += 100;
-        if (user.nhp > user.hp)
-          user.nhp = user.hp;
-        user.item[4]--;
-        break;
-      case 6:
-        user.nmp += 100;
-        if (user.nmp > user.mp)
-          user.nmp = user.mp;
-        user.item[5]--;
-        break;
-      case 7:
-        user.nhp = user.hp; // 풀피만들기
-        user.item[6]--;
-        break;
-      case 8:
-        user.nmp = user.mp; // 풀마나만들기
-        user.item[7]--;
-        break;
-      }
-      h_m(); // 몬스터턴, 유저가 포션먹어서 한턴씀, 몬스터에게 공격은 안했으니 몬스터 살아있고 몬스터는 무조건 공격함
+    case 1:
+      user.nhp += 25;
+      if (user.nhp > user.hp)
+        user.nhp = user.hp;
+      user.item[0]--;
+      break;
+    case 2:
+      user.nmp += 25;
+      if (user.nmp > user.mp)
+        user.nmp = user.mp;
+      user.item[1]--;
+      break;
+    case 3:
+      user.nhp += 50;
+      if (user.nhp > user.hp)
+        user.nhp = user.hp;
+      user.item[2]--;
+      break;
+    case 4:
+      user.nmp += 50;
+      if (user.nmp > user.mp)
+        user.nmp = user.mp;
+      user.item[3]--;
+      break;
+    case 5:
+      user.nhp += 100;
+      if (user.nhp > user.hp)
+        user.nhp = user.hp;
+      user.item[4]--;
+      break;
+    case 6:
+      user.nmp += 100;
+      if (user.nmp > user.mp)
+        user.nmp = user.mp;
+      user.item[5]--;
+      break;
+    case 7:
+      user.nhp = user.hp; // 풀피만들기
+      user.item[6]--;
+      break;
+    case 8:
+      user.nmp = user.mp; // 풀마나만들기
+      user.item[7]--;
+      break;
     }
-    else // 선택 포션의 유저가 가진 포션이 없음
-    {
-      printf("You don't have that potion!!!");
-      getch();
-      gotoxy(1, 25);//입력문구쪽으로 커서를 이동시키고 깨끗하게 지워주기
-      printf("                                                                          \n");
-      printf("                                                                          ");//문구들 지워주기
-      gotoxy(1, 24);//입력문구가 다시 처음처럼 표시될수있게 문구 옮겨주기
-      continue; // 다시 입력 받기 다른 포션으로
-      // set();//스택오버플로우가능성
-    }
-    break;
+    h_m(); // 몬스터턴, 유저가 포션먹어서 한턴씀, 몬스터에게 공격은 안했으니 몬스터 살아있고 몬스터는 무조건 공격함
   }
+  else // 선택 포션의 유저가 가진 포션이 없음
+  {
+    printf("You don't have that potion!!!");
+    getch();
+    continue;//다시 입력 받기 다른 포션으로
+    //set();//스택오버플로우가능성
+  }
+  break;
+}
   return;
 }
 
@@ -748,11 +728,9 @@ void Weapon_Store() // 무기 상점 함수
     printf("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
     printf("\nWhat do you Need? :    GOLD: %5d", user.gold);
     gotoxy(20, 5 + count1);
-    if (scanf("%d", &l) != 1)
-    {
+    if(scanf("%d", &l) != 1){
       int c;
-      while ((c = getchar()) != '\n' && c != EOF)
-        ;
+      while((c = getchar()) != '\n' && c != EOF);
       printf("\n\n\n숫자만 입력하세요. \n<Enter>");
       getch();
       continue;
@@ -800,11 +778,9 @@ void Defence_Store() // 방어구 상점
     printf("\n*디펜스는 20 까지로 제한됩니다.");
     printf("\nWhat do you Need? :    GOLD: %5d", user.gold);
     gotoxy(20, 6 + count2);
-    if (scanf("%d", &l) != 1)
-    {
+    if(scanf("%d", &l) != 1){
       int c;
-      while ((c = getchar()) != '\n' && c != EOF)
-        ;
+      while((c = getchar()) != '\n' && c != EOF);
       printf("\n\n\n숫자만 입력하세요. \n<Enter>");
       getch();
       continue;
@@ -858,11 +834,9 @@ void Item_store() // 포션 상점
     printf("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
     printf("\nWhat do you Need? :    GOLD: %5d", user.gold);
     gotoxy(20, 14);
-    if (scanf("%d", &l) != 1)
-    {
+    if(scanf("%d", &l) != 1){
       int c;
-      while ((c = getchar()) != '\n' && c != EOF)
-        ;
+      while((c = getchar()) != '\n' && c != EOF);
       printf("\n\n\n숫자만 입력하세요. \n<Enter>");
       getch();
       continue;
@@ -1080,33 +1054,30 @@ void Opening() // 오프닝 스토리 + 유저 캐릭터 선택
   printf("\n           ┃   Press Input number:                    ┃");
   printf("\n           ┃                                          ┃");
   printf("\n           ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
-  while (1)
+  while(1)
   {
     gotoxy(37, 15);
     printf("                "); // 이전 입력 지우기
     gotoxy(37, 15);
-
-    if (scanf("%d", &ch) != 1)
-    {
+    
+    if(scanf("%d", &ch) != 1) {
       int c;
-      while ((c = getchar()) != '\n' && c != EOF)
-        ;
+      while((c = getchar()) != '\n' && c != EOF);
       printf("\n\n\n숫자만 입력하세요. \n<Enter>");
       getch();
       continue; // 다시 입력 받기
     }
-
+    
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ; // 입력버퍼 비우기
-
+    
     // 범위 체크
-    if (ch < 1 || ch > 3)
-    {
+    if (ch < 1 || ch > 3) {
       printf("\n\n\n1~3 숫자를 입력하세요 \n<Enter>");
       getch();
       continue; // 다시 입력 받기
     }
-
+    
     // 유효한 입력이면 탈출
     break;
   }
@@ -1215,35 +1186,21 @@ void set() // 몬스터가 죽을경우 얻는 골드 경험치를 보여주고 
       exit(0); // 비정상적 종료코드
     }
     textcolor(15);
-    gotoxy(1, 1);
-    printf("                               ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
-    gotoxy(1, 2);
-    printf("   1.Melee Attack              ┃   Name: %12s       %10s    ┃", user.name, monster.name);
-    gotoxy(1, 3);
-    printf("   2.Magic                     ┃   Lev :   %3d              %3d           ┃", user.lv, monster.lv);
-    gotoxy(1, 4);
-    printf("   3.Eat potion                ┃   H  P: %4d/%4d        %4d/%4d       ┃", user.nhp, user.hp, monster.nhp, monster.hp);
-    gotoxy(1, 5);
-    printf("   4.Run Away                  ┃   M  P: %4d/%4d        %4d/%4d       ┃", user.nmp, user.mp, monster.nmp, monster.mp);
-    gotoxy(1, 6);
-    printf("                               ┃   Att : %4d~%4d        %4d~%4d       ┃", user.attack - 2, user.attack + 2, monster.attack - 2, monster.attack + 2); // 몬스터 -2 +2??
-    gotoxy(1, 7);
-    printf("                               ┃   Def :  %4d             %4d           ┃", user.defence, monster.defence);
-    gotoxy(1, 8);
-    printf("                               ┃   EXP :  %5d           %5d           ┃", user.exp, monster.exp);
-    gotoxy(1, 9);
-    printf("                               ┃   Gold:                  %5d           ┃", monster.gold);
-    gotoxy(1, 10);
-    printf("                               ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  ");
-    gotoxy(30, 11);
-    printf("Leave Monster: %d", l_m);
-    gotoxy(1, 11);
-    printf("Battle Order(1~4): ");
-    if (scanf("%d", &input) != 1)
-    {
+    gotoxy(1, 1); printf("                               ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
+    gotoxy(1, 2); printf("   1.Melee Attack              ┃   Name: %12s       %10s    ┃", user.name, monster.name);
+    gotoxy(1, 3); printf("   2.Magic                     ┃   Lev :   %3d              %3d           ┃", user.lv, monster.lv);
+    gotoxy(1, 4); printf("   3.Eat potion                ┃   H  P: %4d/%4d        %4d/%4d       ┃", user.nhp, user.hp, monster.nhp, monster.hp);
+    gotoxy(1, 5); printf("   4.Run Away                  ┃   M  P: %4d/%4d        %4d/%4d       ┃", user.nmp, user.mp, monster.nmp, monster.mp);
+    gotoxy(1, 6); printf("                               ┃   Att : %4d~%4d        %4d~%4d       ┃", user.attack - 2, user.attack + 2, monster.attack - 2, monster.attack + 2); // 몬스터 -2 +2??
+    gotoxy(1, 7); printf("                               ┃   Def :  %4d             %4d           ┃", user.defence, monster.defence);
+    gotoxy(1, 8); printf("                               ┃   EXP :  %5d           %5d           ┃", user.exp, monster.exp);
+    gotoxy(1, 9); printf("                               ┃   Gold:                  %5d           ┃", monster.gold);
+    gotoxy(1, 10); printf("                               ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  ");
+    gotoxy(30, 11); printf("Leave Monster: %d", l_m);
+    gotoxy(1, 11); printf("Battle Order(1~4): ");
+    if(scanf("%d", &input) != 1) {
       int c;
-      while ((c = getchar()) != '\n' && c != EOF)
-        ;
+      while((c = getchar()) != '\n' && c != EOF);
       printf("\n\n\n숫자만 입력하세요. \n<Enter>");
       getch();
       continue; // 다시 입력 받기
@@ -1259,14 +1216,14 @@ void set() // 몬스터가 죽을경우 얻는 골드 경험치를 보여주고 
       break;
     case 2:
       Mg();
-      if (cancel == 1) // Mg에서 캔슬을 했다면, 전역변수 cancel을 선언하여 취소했는지 확인, char로 메모리 낭비 최소화
+      if (cancel == 1)//Mg에서 캔슬을 했다면, 전역변수 cancel을 선언하여 취소했는지 확인, char로 메모리 낭비 최소화
       {
-        cancel = 0; // 캔슬해서 다시 돌아왔으니 초기 상태처럼 캔슬안한것처럼 만들어줌 , 원복
-        continue;   // 다시 기회를 줌 원래 기존 코드처럼, 취소했을경우 다른 선택할수있또록함
+        cancel = 0;//캔슬해서 다시 돌아왔으니 초기 상태처럼 캔슬안한것처럼 만들어줌 , 원복
+        continue;//다시 기회를 줌 원래 기존 코드처럼, 취소했을경우 다른 선택할수있또록함
       }
       else
       {
-        break; // 캔슬 안했다면 정상종료 마법을 사용한것이므로
+        break;//캔슬 안했다면 정상종료 마법을 사용한것이므로 
       }
     case 3:
       Potion();
@@ -1306,8 +1263,7 @@ void Q1_1()
       run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
       return;
     }
-    else
-      set(); // 도망친게 아니라면 계속 진행
+    else set(); // 도망친게 아니라면 계속 진행
   }
   for (i = 0; i < 10; i++)
   {
@@ -1322,8 +1278,7 @@ void Q1_1()
       run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
       return;
     }
-    else
-      set(); // 도망친게 아니라면 계속 진행
+    else set(); // 도망친게 아니라면 계속 진행
   }
   for (i = 0; i < 9; i++)
   {
@@ -1338,8 +1293,7 @@ void Q1_1()
       run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
       return;
     }
-    else
-      set(); // 도망친게 아니라면 계속 진행
+    else set(); // 도망친게 아니라면 계속 진행
   }
   clrscr();
   printf("\n 뽀너스: Light Healing Potion +1");
@@ -1353,12 +1307,11 @@ void Q1_1()
   monster.defence = 1;
   monster.exp = my_random(35) + 7;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   if (user.wh == 1)
     user.wh++;
   return;
@@ -1374,12 +1327,11 @@ void Q1_2()
   monster.defence = 2;
   monster.exp = my_random(7) + 22;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   monster.lv = 8;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(40) + 210;
   strcpy(monster.name, "Gold_Fish");
@@ -1388,12 +1340,11 @@ void Q1_2()
   monster.defence = 6;
   monster.exp = my_random(8) + 30;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   if (user.wh == 2)
     user.wh++;
   return;
@@ -1411,12 +1362,11 @@ void Q1_3()
   monster.defence = 3;
   monster.exp = my_random(37) + 45;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   if (user.wh == 3)
     user.wh++;
   return;
@@ -1440,8 +1390,7 @@ void Q1_4()
       run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
       return;
     }
-    else
-      set(); // 도망친게 아니라면 계속 진행
+    else set(); // 도망친게 아니라면 계속 진행
     // l_m = l_m;//??이거 왜있지?
   }
   strcpy(monster.name, "데까드케인");
@@ -1451,12 +1400,11 @@ void Q1_4()
   monster.defence = 5;
   monster.exp = my_random(70) + 37;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   if (user.wh == 4)
     user.wh++;
   return;
@@ -1481,8 +1429,7 @@ void Q1_5()
       run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
       return;
     }
-    else
-      set(); // 도망친게 아니라면 계속 진행
+    else set(); // 도망친게 아니라면 계속 진행
   }
   for (i = 0; i < 4; i++)
   {
@@ -1497,8 +1444,7 @@ void Q1_5()
       run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
       return;
     }
-    else
-      set(); // 도망친게 아니라면 계속 진행
+    else set(); // 도망친게 아니라면 계속 진행
   }
   for (i = 0; i < 3; i++)
   {
@@ -1513,8 +1459,7 @@ void Q1_5()
       run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
       return;
     }
-    else
-      set(); // 도망친게 아니라면 계속 진행
+    else set(); // 도망친게 아니라면 계속 진행
   }
   if (user.wh == 5)
     user.wh++;
@@ -1551,12 +1496,11 @@ void Q1_6()
   monster.defence = 3;
   monster.exp = my_random(400) + 200;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   if (user.wh == 6)
     user.wh++;
   return;
@@ -1573,12 +1517,11 @@ void Q2_1()
   monster.defence = 8;
   monster.exp = my_random(30) + 6;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "Turtle_2");
   monster.attack = my_random(20) + 6;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(100) + 150;
@@ -1586,12 +1529,11 @@ void Q2_1()
   monster.defence = 6;
   monster.exp = my_random(30) + 6;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "Turtle_3");
   monster.attack = my_random(20) + 6;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(100) + 150;
@@ -1599,12 +1541,11 @@ void Q2_1()
   monster.defence = 7;
   monster.exp = my_random(30) + 6;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "Turtle_4");
   monster.attack = my_random(20) + 6;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(100) + 150;
@@ -1612,12 +1553,11 @@ void Q2_1()
   monster.defence = 4;
   monster.exp = my_random(30) + 6;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "Turtle_5");
   monster.attack = my_random(30) + 6;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(100) + 150;
@@ -1625,12 +1565,11 @@ void Q2_1()
   monster.defence = 5;
   monster.exp = my_random(50) + 20;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "동상 단군");
   monster.attack = my_random(10) + 16;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(100) + 250;
@@ -1638,12 +1577,11 @@ void Q2_1()
   monster.defence = 9;
   monster.exp = my_random(40) + 40;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
 
   if (user.wh == 7)
     user.wh++;
@@ -1660,12 +1598,11 @@ void Q2_2()
   monster.defence = 7;
   monster.exp = my_random(40) + 8;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "Jangarian");
   monster.attack = my_random(20) + 10;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(100) + 250;
@@ -1673,12 +1610,11 @@ void Q2_2()
   monster.defence = 4;
   monster.exp = my_random(30) + 5;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "기니피그");
   monster.attack = my_random(20) + 6;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(100) + 150;
@@ -1686,12 +1622,11 @@ void Q2_2()
   monster.defence = 6;
   monster.exp = my_random(30) + 10;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "~시궁쥐~");
   monster.attack = my_random(46) + 16;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(100) + 350;
@@ -1699,12 +1634,11 @@ void Q2_2()
   monster.defence = 3;
   monster.exp = my_random(40) + 40;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   if (user.wh == 8)
     user.wh++;
   return;
@@ -1720,12 +1654,11 @@ void Q2_3()
   monster.defence = 8;
   monster.exp = my_random(40) + 30;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "Ddubi");
   monster.attack = my_random(36) + 16;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(100) + 350;
@@ -1733,12 +1666,11 @@ void Q2_3()
   monster.defence = 4;
   monster.exp = my_random(40) + 30;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "NaNa");
   monster.attack = my_random(36) + 16;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(100) + 350;
@@ -1746,12 +1678,11 @@ void Q2_3()
   monster.defence = 4;
   monster.exp = my_random(40) + 30;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "Bo");
   monster.attack = my_random(36) + 16;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(100) + 350;
@@ -1759,12 +1690,11 @@ void Q2_3()
   monster.defence = 3;
   monster.exp = my_random(40) + 30;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "BabyOfSun");
   monster.attack = my_random(10) + 8;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(100) + 1550;
@@ -1772,12 +1702,11 @@ void Q2_3()
   monster.defence = 6;
   monster.exp = my_random(40) + 130;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set();          // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   if (user.wh == 9) // 이거는 퀘스트 올라가는게 없어서 추가 깼으면 다음거 도전 기회 줘야함
     user.wh++;
   return;
@@ -1793,12 +1722,11 @@ void Q2_4()
   monster.defence = 6;
   monster.exp = my_random(50) + 80; // 처치 시 경험치 80~129
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행                          // 몬스터 정보 내부데이터에 적용
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행                          // 몬스터 정보 내부데이터에 적용
 
   strcpy(monster.name, "야스오");
   monster.attack = my_random(28) + 18;
@@ -1807,12 +1735,11 @@ void Q2_4()
   monster.defence = 5;
   monster.exp = my_random(60) + 90;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
 
   strcpy(monster.name, "징크스");
   monster.attack = my_random(30) + 25;
@@ -1821,12 +1748,11 @@ void Q2_4()
   monster.defence = 4;
   monster.exp = my_random(70) + 100;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set();           // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   if (user.wh == 10) // 이거는 퀘스트 올라가는게 없어서 추가 깼으면 다음거 도전 기회 줘야함
     user.wh++;
   return;
@@ -1842,12 +1768,11 @@ void Q2_5()
   monster.defence = 7;
   monster.exp = my_random(80) + 110;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
 
   strcpy(monster.name, "미화원2");
   monster.attack = my_random(35) + 24;
@@ -1856,12 +1781,11 @@ void Q2_5()
   monster.defence = 8;
   monster.exp = my_random(90) + 120;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
 
   strcpy(monster.name, "미화원3");
   monster.attack = my_random(38) + 26;
@@ -1870,12 +1794,11 @@ void Q2_5()
   monster.defence = 9;
   monster.exp = my_random(100) + 130;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set();           // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   if (user.wh == 11) // 이거는 퀘스트 올라가는게 없어서 추가 깼으면 다음거 도전 기회 줘야함
     user.wh++;
   return;
@@ -1902,12 +1825,11 @@ void Q2_6()
   getch();
 
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
 
   printf("\n듀리엘이 쓰러졌다!\n");
   printf("분수광장의 봉인이 해제되고, 상남에는 다시 평화가 찾아왔다.\n");
@@ -1935,8 +1857,7 @@ void Q3_1() // 몬스터 이름 10칸 맞춰야함 표시하는 칸이 10칸만 
       run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
       return;
     }
-    else
-      set(); // 도망친게 아니라면 계속 진행
+    else set(); // 도망친게 아니라면 계속 진행
   }
 
   strcpy(monster.name, "최윤덕  상"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
@@ -1946,12 +1867,11 @@ void Q3_1() // 몬스터 이름 10칸 맞춰야함 표시하는 칸이 10칸만 
   monster.defence = 9;
   monster.exp = my_random(120) + 180;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
 
   if (user.wh == 13)
     user.wh++;
@@ -1969,12 +1889,11 @@ void Q3_2()
   monster.defence = 9;
   monster.exp = my_random(100) + 140;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set();                            // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "시라  둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(40) + 24;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(340) + 700;
@@ -1982,12 +1901,11 @@ void Q3_2()
   monster.defence = 8;
   monster.exp = my_random(110) + 140;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set();                            // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "제트  둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(42) + 26;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(360) + 700;
@@ -1995,12 +1913,11 @@ void Q3_2()
   monster.defence = 8;
   monster.exp = my_random(120) + 150;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set();                        // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "프록시"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
   monster.attack = my_random(48) + 30;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(400) + 850;
@@ -2008,12 +1925,11 @@ void Q3_2()
   monster.defence = 9;
   monster.exp = my_random(150) + 200;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
 
   if (user.wh == 14)
     user.wh++;
@@ -2031,12 +1947,11 @@ void Q3_3()
   monster.defence = 10;
   monster.exp = my_random(170) + 260;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
 
   if (user.wh == 15)
     user.wh++;
@@ -2053,12 +1968,11 @@ void Q3_4()
   monster.defence = 10;
   monster.exp = my_random(140) + 200;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "개냥이");
   monster.attack = my_random(45) + 26;
   monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(420) + 950;
@@ -2066,12 +1980,11 @@ void Q3_4()
   monster.defence = 9;
   monster.exp = my_random(140) + 190;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "츄르냥이");
   monster.attack = my_random(46) + 27;
   monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(400) + 1000;
@@ -2079,12 +1992,11 @@ void Q3_4()
   monster.defence = 10;
   monster.exp = my_random(140) + 200;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   strcpy(monster.name, "대장냥이");
   monster.attack = my_random(55) + 30;
   monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(600) + 1200;
@@ -2092,12 +2004,11 @@ void Q3_4()
   monster.defence = 11;
   monster.exp = my_random(160) + 250;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   if (user.wh == 16)
     user.wh++;
   return;
@@ -2119,8 +2030,7 @@ void Q3_5()
       run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
       return;
     }
-    else
-      set(); // 도망친게 아니라면 계속 진행
+    else set(); // 도망친게 아니라면 계속 진행
   }
   strcpy(monster.name, "백조왕자");
   monster.attack = my_random(60) + 35;
@@ -2129,12 +2039,11 @@ void Q3_5()
   monster.defence = 12;
   monster.exp = my_random(250) + 300;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   if (user.wh == 17)
     user.wh++;
   return;
@@ -2168,12 +2077,11 @@ void Q3_6()
   monster.defence = 14;
   monster.exp = my_random(400) + 700;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   if (user.wh == 18)
     user.wh++;
   return;
@@ -2198,12 +2106,11 @@ void Q4_1()
   monster.defence = 15;
   monster.exp = my_random(500) + 900;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   if (user.wh == 19)
     user.wh++;
   return;
@@ -2228,12 +2135,11 @@ void Q4_2()
   monster.defence = 16;
   monster.exp = my_random(600) + 1100;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   if (user.wh == 20)
     user.wh++;
   return;
@@ -2258,12 +2164,11 @@ void Q4_3()
   monster.defence = 18;
   monster.exp = my_random(800) + 1500;
   if (run == 1)
-  {
-    run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
-    return;
-  }
-  else
-    set(); // 도망친게 아니라면 계속 진행
+    {
+      run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
+      return;
+    }
+    else set(); // 도망친게 아니라면 계속 진행
   clrscr();
   printf("\n디아블로가 쓰러졌다!");
   delay(1200);
@@ -2366,15 +2271,13 @@ void Mg() // 몬스터에게 입히는 마법 공격을 선택하고 데미지 �
   printf("\n━━━━━━━━━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━━┻━━━━━━━━━━┻━━━━━━━━━━━━━━");
 xx: // goto문으로 다시 입력 받음
   printf("\n0.Cancel ,Magic Order(1~%d):", s);
-  if (scanf("%d", &in) != 1)
-  {
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF)
-      ;
-    printf("\n\n\n숫자만 입력하세요. \n<Enter>");
-    getch();
-    goto xx; // 다시 입력 받기
-  }
+  if(scanf("%d", &in) != 1) {
+      int c;
+      while((c = getchar()) != '\n' && c != EOF);
+      printf("\n\n\n숫자만 입력하세요. \n<Enter>");
+      getch();
+      goto xx; // 다시 입력 받기
+    }
   for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
     ; // 입력버퍼 비우기
 
@@ -2386,7 +2289,7 @@ xx: // goto문으로 다시 입력 받음
     printf("\n 그런것은 불가능 합니다.<Enter>"); //??왜 불가능하지? 유저가 마법 취소하는건데 멘트이상하네 불가능한데 다시 선택할수있는건 진짜 뭐지
     getch();
     // set();//이러면 set에서 set을 또부르는 꼴, 재귀 오버플로우 위험
-    return; // 리턴을 통해 mg를 종료하고 set재귀 패턴을 없앰
+    return;//리턴을 통해 mg를 종료하고 set재귀 패턴을 없앰
   }
   else
   {
