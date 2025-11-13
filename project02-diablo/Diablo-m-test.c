@@ -235,7 +235,7 @@ struct defence_struct
   int hp; // 아이템 추가체력
   int mp; // 아이템 추가마나
   int cost;
-} defence[100]; // 왜 방어구가 12종류 밖에없는데 100개인지는 모르겠으나 확장성인듯
+} defence[100];
 struct weapon_struct
 { // 무기 상태창
   char name[100];
@@ -243,12 +243,12 @@ struct weapon_struct
   int hp_bonus; // 아이템 추가체력
   int mp_bonus; // 아이템 추가마나
   int cost;
-} weapon[100]; // 왜 무기가 12종류 밖에없는데 100개인지는 모르겠으나 확장성인듯
+} weapon[100];
 struct my_sturct
 { // 사용자 캐릭터 상태창
   char name[100];
   int item[8];
-  int cs; // character selected? 선택된 캐릭터 종류?
+  int cs; // character selected? 선택된 캐릭터
   int lv;
   int hp;  // 최대 체력
   int nhp; // 현재 체력
@@ -258,12 +258,12 @@ struct my_sturct
   int exp; // 다음 레벨업에 필요한 경험치량을 나타냄, 점차 감소되다가 0이되면 레벨업
   int gold;
   int defence; // 방어구 상태
-  int wh;      // where? 유저가 퀘스트 어디까지 도전할수있는지
+  int wh;      // 유저가 퀘스트 어디까지 도전할수있는지
   int code;
 } user;
 
 // int cheat = 0;//안쓰는 변수
-int l_m, count1, count2; // count1은 무기 종류 개수, count2는 방어구 종류 개수, leave moster? 살아남은 남은? 몬스터수?
+int l_m, count1, count2; // count1은 무기 종류 개수, count2는 방어구 종류 개수, leave moster 살아남은 남은 몬스터수
 int main()
 {
   #ifdef _WIN32
@@ -271,7 +271,7 @@ int main()
   #endif
   int a;       // 메뉴 번호 1, 2, 3
   randomize(); // 랜덤함수의 시드값설정
-  // cheat = 0;//왜필요하지? cheat는 나중에 게임당 cheat사용횟수 제한하려고하는건가 현재는 안씀
+  // cheat = 0;// 필요 x
   while (1)
   {
     clrscr();      // 화면 지우고 깨끗한 화면에서 시작
@@ -413,7 +413,7 @@ void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 �
   return;
 }
 
-void cheatcenter() //?? 합법치트?
+void cheatcenter() // 치트센터
 {
   int ca;   // 사용자 입력
   while (1)
@@ -561,7 +561,7 @@ void Battle() // 퀘스트 진행 선택하는 함수
         if (kbhit())
           time = 0;
         printf("%c", data);
-        fflush(stdout); // 한글자씩 보이는 효과 보여줄려고, wsl(완전한 리눅스환경은 아니라 동작 차이나는것같은데)에서 이거는 없어도 되긴했지만 일단 있는게 좋을것같긴한데 수정하지말라니깐...어카지
+        fflush(stdout); // 한글자씩 보이는 효과 보여주기 위함
         delay(time);    // 0.001*30 0.03초 멈췄다가
       }
       if (time == 0) // 만약 중간에 입력해서 스토리 뛰어 넘기기 했다면 kbhit에 키가 남아서 그 키넘기고 마지막 getch로 스토리 읽을시간줌
@@ -814,7 +814,7 @@ void Defence_Store() // 방어구 상점
 }
 void Item_store() // 포션 상점
 {
-  int cost[8] = {50, 50, 100, 100, 500, 500, 1000, 1000}; // 포션 값, 이거는 파일에서 들고오는게 아니라서 이렇게함
+  int cost[8] = {50, 50, 100, 100, 500, 500, 1000, 1000}; // 포션 값
   // int i, j, k;//안쓰는 변수
   int l;
   while (1)
@@ -854,10 +854,10 @@ void Item_store() // 포션 상점
       getch();
       continue;
     }
-    else if (user.item[l - 1] >= 20) // 20개 넘게는 사면안됨, 몬스터 보너스 포션이 삭제가 무조건되나? 버튼 개빨리누르면 안될지도모르니 일단 >= 이걸로
+    else if (user.item[l - 1] >= 20) // 20개 넘게는 사면안됨
     {
       clrscr();
-      printf("각 포션의 수량이 20개 이상부터는 더 이상 구매할 수 없습니다. <Enter>"); // 몬스터한테 보너스 받았을때 포션 그거 날리게하는거는 남겨두는게 좋은듯
+      printf("각 포션의 수량이 20개 이상부터는 더 이상 구매할 수 없습니다. <Enter>");
       getch();                                                                        // 문구 읽을때까지 시간줌 사용자가 입력해야 넘어감
       continue;
     }
@@ -874,7 +874,7 @@ void Save_option() // 현재 유저정보를 세이브파일에 넣는 함수
 
   FILE *fp3;
   clrscr();                                                                                         // 세이브 눌렀으니 한번지우고 세이브 완료 문구 보여주기위해
-  user.code = (user.lv + user.cs + user.nhp + user.nmp + user.gold + user.exp) / user.lv + user.lv; //
+  user.code = (user.lv + user.cs + user.nhp + user.nmp + user.gold + user.exp) / user.lv + user.lv;
   fp3 = fopen("SAVEDATA.SAV", "w+");
   if (fp3 == NULL)
   {
@@ -917,7 +917,7 @@ void Condition() // 유저 상태창
   printf("          L e  v  e  l: %d\n", user.lv);
   printf("          H          P: %d/%d\n", user.nhp, user.hp);
   printf("          M          P: %d/%d\n", user.nmp, user.mp);
-  printf("          Attack Point: %d ~ %d\n", user.attack - 2, user.attack + 2); //??왜 -2 +2 범위지?
+  printf("          Attack Point: %d ~ %d\n", user.attack - 2, user.attack + 2);
   printf("          DefencePoint: %d\n", user.defence);
   printf("          Need     Exp: %d \n", user.exp);
   printf("          G   O  L   D: %d \n", user.gold);
@@ -953,7 +953,7 @@ void Insert_magic() // openinig에서 캐릭터 1,2,3 이외 입력일 경우 fp
     printf("\nFile open error");
     exit(1);
   }
-  for (i = 0; i < 8; i++)                                                                    // magic[i].name은 배열이라서 &로 주소 안들고와도 차피 주소임
+  for (i = 0; i < 8; i++)                                                                    // magic[i].name은 배열이라서 &로 주소 안들고와도 어차피 주소임
     fscanf(fp2, "%s %d %d %d", magic[i].name, &magic[i].power, &magic[i].ump, &magic[i].lv); // 마법(캐릭터 스킬) 정보 전부 들고옴
   fclose(fp2);                                                                               // 자원반환
   return;
@@ -1090,9 +1090,9 @@ void Opening() // 오프닝 스토리 + 유저 캐릭터 선택
     user.nhp = user.hp = my_random(28) + 25;           // 랜덤 체력 25 - 53사이로 캐릭터 생성
     user.nmp = user.mp = my_random(15) + 5;            // 랜덤 마나
     user.attack = my_random(8) + 10;                   // 랜덤 공격력
-    user.exp = my_random(8 * user.lv * user.lv) + 100; // 랜덤 경험치 경험치는 왜 랜덤으로 처음에 주지 0부터 시작해야 맞지않나?
+    user.exp = my_random(8 * user.lv * user.lv) + 100; // 랜덤 경험치
     user.defence = 0;                                  // 방어력 0
-    user.wh = 100;                                     // 겜진행위해 한번만 바꿀게요                                       // 퀘스트 어디까지 도전가능한지 1을깨야 2가 가능함
+    user.wh = 1;                                     // 퀘스트 어디까지 도전가능한지 1을깨야 2가 가능함
   }
   if (ch == 2)
   {
@@ -1119,7 +1119,7 @@ void Opening() // 오프닝 스토리 + 유저 캐릭터 선택
     user.defence = 0;
     user.wh = 1;
   }
-  user.gold = 50000; // 골드 기본 500 시작 ,겜진행 위해 잠깐바꿈
+  user.gold = 500; // 골드 기본 500 시작
   for (i = 0; i < 8; i++)
     user.item[i] = 0; // 아이템 없이 시작
   fclose(fp0);        // 파일을 열었으면 닫아야함 자원반환(메모리(파일 버퍼), 파일 디스크립터(os가 파일을 추적하는데 사용하는 테이블,표))
@@ -1232,7 +1232,7 @@ void set() // 몬스터가 죽을경우 얻는 골드 경험치를 보여주고 
       printf("당신은 사악한 힘을 이기지 못하고 도망쳤다... <Enter>");
       getch();
       run = 1; // 전역변수를 통해 도망쳤다는거 표시
-      return;  // 여기서 끝났다는걸 명확히하기위해 딱히 필요는없을듯      return;   // 여기서 끝났다는걸 명확히하기위해 딱히 필요는없을듯
+      return;  // 여기서 끝났다는걸 명확히하기위해
     }
   }
   return;
@@ -1589,7 +1589,7 @@ void Q2_1()
 }
 void Q2_2()
 {
-  monster.lv = 13; // 몬스터 레벨이없음
+  monster.lv = 13;
   l_m = 4;
   strcpy(monster.name, "GoldHamster");
   monster.attack = my_random(20) + 8;
@@ -1645,7 +1645,7 @@ void Q2_2()
 }
 void Q2_3()
 {
-  monster.lv = 14; // 몬스터 레벨이없음
+  monster.lv = 14;
   l_m = 4;
   strcpy(monster.name, "Boradolei");
   monster.attack = my_random(36) + 16;
@@ -1713,7 +1713,7 @@ void Q2_3()
 }
 void Q2_4()
 {
-  monster.lv = 15; // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
+  monster.lv = 15;
   l_m = 2;
   strcpy(monster.name, "리신");
   monster.attack = my_random(25) + 15;                                        // 공격력 : 15~39 랜덤
@@ -1726,7 +1726,7 @@ void Q2_4()
       run = 0; // 도망쳐서 종료했으면 다시 run = 0으로 바꿔줌
       return;
     }
-    else set(); // 도망친게 아니라면 계속 진행                          // 몬스터 정보 내부데이터에 적용
+    else set(); // 도망친게 아니라면 계속 진행
 
   strcpy(monster.name, "야스오");
   monster.attack = my_random(28) + 18;
@@ -1759,7 +1759,7 @@ void Q2_4()
 }
 void Q2_5()
 {
-  monster.lv = 16; // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
+  monster.lv = 16;
   l_m = 2;
   strcpy(monster.name, "미화원1");
   monster.attack = my_random(32) + 22;
@@ -1811,7 +1811,7 @@ void Q2_6()
     getch();
     return;
   }
-  monster.lv = 17; // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
+  monster.lv = 17;
   l_m = 0;
   strcpy(monster.name, "듀리엘");
   monster.attack = my_random(40) + 30;
@@ -1838,15 +1838,15 @@ void Q2_6()
     user.wh++;
   return;
 }
-void Q3_1() // 몬스터 이름 10칸 맞춰야함 표시하는 칸이 10칸만 고려해서....아니면 밀린다
+void Q3_1()
 {
-  monster.lv = 18; // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
+  monster.lv = 18;
   l_m = 3;
   int i;
   for (i = 0; i < 3; i++)
   {
 
-    strcpy(monster.name, "danso skel"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데... 10칸맞추려고 어거지로...
+    strcpy(monster.name, "danso skel");
     monster.attack = my_random(35) + 20;
     monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(300) + 600;
     monster.gold = my_random(120) + 100;
@@ -1860,7 +1860,7 @@ void Q3_1() // 몬스터 이름 10칸 맞춰야함 표시하는 칸이 10칸만 
     else set(); // 도망친게 아니라면 계속 진행
   }
 
-  strcpy(monster.name, "최윤덕  상"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  strcpy(monster.name, "최윤덕  상");
   monster.attack = my_random(40) + 25;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(400) + 900;
   monster.gold = my_random(200) + 180;
@@ -1881,8 +1881,8 @@ void Q3_1() // 몬스터 이름 10칸 맞춰야함 표시하는 칸이 10칸만 
 void Q3_2()
 {
   l_m = 3;
-  monster.lv = 19;                    // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
-  strcpy(monster.name, "비만  둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  monster.lv = 19;                  
+  strcpy(monster.name, "비만  둘기");
   monster.attack = my_random(35) + 20;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(360) + 750;
   monster.gold = my_random(130) + 120;
@@ -1894,7 +1894,7 @@ void Q3_2()
       return;
     }
     else set(); // 도망친게 아니라면 계속 진행
-  strcpy(monster.name, "시라  둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  strcpy(monster.name, "시라  둘기");
   monster.attack = my_random(40) + 24;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(340) + 700;
   monster.gold = my_random(140) + 120;
@@ -1906,7 +1906,7 @@ void Q3_2()
       return;
     }
     else set(); // 도망친게 아니라면 계속 진행
-  strcpy(monster.name, "제트  둘기"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  strcpy(monster.name, "제트  둘기");
   monster.attack = my_random(42) + 26;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(360) + 700;
   monster.gold = my_random(140) + 120;
@@ -1918,7 +1918,7 @@ void Q3_2()
       return;
     }
     else set(); // 도망친게 아니라면 계속 진행
-  strcpy(monster.name, "프록시"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...
+  strcpy(monster.name, "프록시");
   monster.attack = my_random(48) + 30;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(400) + 850;
   monster.gold = my_random(250) + 220;
@@ -1939,8 +1939,8 @@ void Q3_2()
 void Q3_3()
 {
   l_m = 0;
-  monster.lv = 20;                    // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
-  strcpy(monster.name, "까마  깡패"); // 아놔 난이도 조정 어캐하지 좀씩 올려야하는데...//한글이라 맞추려고
+  monster.lv = 20;                    
+  strcpy(monster.name, "까마  깡패");
   monster.attack = my_random(50) + 32;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(550) + 1000;
   monster.gold = my_random(300) + 300;
@@ -1960,7 +1960,7 @@ void Q3_3()
 }
 void Q3_4()
 {
-  l_m = 3; // 남은 몬스터 떡대냥이 제외 3마리
+  l_m = 3;
   strcpy(monster.name, "떡대냥이");
   monster.attack = my_random(48) + 28;
   monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(450) + 1000;
@@ -2015,7 +2015,7 @@ void Q3_4()
 }
 void Q3_5()
 {
-  l_m = 5; // 오리군단 한마리는 이미 싸우고 있으니 남은 마리수 5마리
+  l_m = 5;
   int i;
   for (i = 0; i < 5; i++)
   {
@@ -2087,7 +2087,7 @@ void Q3_6()
   return;
 }
 void Q4_1()
-{ // act1, 2의 보스를 합침 이름 바꿀시 반영 필요
+{ 
   clrscr();
   printf("\n안듀리엘 : 죽음조차 우리를 무찌를 수는 없으니");
   delay(1200);
@@ -2100,7 +2100,7 @@ void Q4_1()
   getch();
   l_m = 0;
   strcpy(monster.name, "안듀리엘");
-  monster.attack = my_random(65) + 50; // 밸런스 한번에 조절할 필요가 있음
+  monster.attack = my_random(65) + 50; 
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(1000) + 2500;
   monster.gold = my_random(1000) + 1500;
   monster.defence = 15;
@@ -2116,7 +2116,7 @@ void Q4_1()
   return;
 }
 void Q4_2()
-{ // act3의 보스 이름을 사용 바꿀시 반영 필요
+{ 
   clrscr();
   printf("\n각성 메피스토 : 죽음조차 나를 무찌를 수는 없으니");
   delay(1200);
@@ -2129,7 +2129,7 @@ void Q4_2()
   getch();
   l_m = 0;
   strcpy(monster.name, "각성 메피스토");
-  monster.attack = my_random(70) + 50; // 밸런스 한번에 조절할 필요가 있음
+  monster.attack = my_random(70) + 50; 
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(1200) + 2800;
   monster.gold = my_random(1200) + 2000;
   monster.defence = 16;
@@ -2158,7 +2158,7 @@ void Q4_3()
   getch();
   l_m = 0;
   strcpy(monster.name, "디아블로");
-  monster.attack = my_random(80) + 55; // 밸런스 한번에 조절할 필요가 있음
+  monster.attack = my_random(80) + 55;
   monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(1200) + 3500;
   monster.gold = my_random(2000) + 3000;
   monster.defence = 18;
@@ -2182,11 +2182,11 @@ void Q4_3()
     user.wh++;
   return;
 }
-void M_A() // monster to 평타 attack? 몬스터에게 공격? 몬스터의 방어력을 생각해서
+void M_A()
 {
   int cr, ud;
   randomize();
-  ud = my_random(5) - 2 + user.attack - monster.defence; // 유저가 몬스터에게 입히는 데미지 ?? 아니 -2 +2 랜덤일려면 myrandom(5)해야되는데?
+  ud = my_random(5) - 2 + user.attack - monster.defence; // 유저가 몬스터에게 입히는 데미지
   if (ud < 0)
     ud = 0;
 
@@ -2217,7 +2217,7 @@ void M_A() // monster to 평타 attack? 몬스터에게 공격? 몬스터의 방
     h_m(); // 몬스터 턴 유저가 한턴써서 공격함, 몬스터가 살아있으니 몬스터한테 맞아야함
   return;
 }
-void h_m() // heart monster? 유저의 방어력 고려하여 몬스터에게 데미지 입는거?
+void h_m()
 {
   int md, s;
   randomize();
@@ -2286,14 +2286,14 @@ xx: // goto문으로 다시 입력 받음
   if (in == 0)
   {
     cancel = 1;                                  // 캔슬 했음
-    printf("\n 그런것은 불가능 합니다.<Enter>"); //??왜 불가능하지? 유저가 마법 취소하는건데 멘트이상하네 불가능한데 다시 선택할수있는건 진짜 뭐지
+    printf("\n 그런것은 불가능 합니다.<Enter>");
     getch();
     // set();//이러면 set에서 set을 또부르는 꼴, 재귀 오버플로우 위험
     return;//리턴을 통해 mg를 종료하고 set재귀 패턴을 없앰
   }
   else
   {
-    w = my_random(3); // 캐릭터 따라서 마법의 보너스 스탯이 달라짐 마법 특화캐는 더 데미지 줄수있게하는듯
+    w = my_random(3);
     if (user.cs == 1)
       bonus = my_random(magic[in - 1].power + user.lv * 4);
     if (user.cs == 2)
