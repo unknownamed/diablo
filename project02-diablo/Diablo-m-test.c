@@ -137,11 +137,11 @@ void gotoxy(int x, int y)
 
 void delay(int ms)
 {
-  #ifdef _WIN32
-    Sleep(ms);
-  #else
-    usleep(ms * 1000); // 기존 <unistd.h>에 선언된 usleep의 인자 단위는 (1,000,000분의 1초)마이크로초 이것에 1000을 곱해주니 입력한것이 1이면 0.001초를 delay를 호출한 함수를 멈추게해줌
-  #endif
+#ifdef _WIN32
+  Sleep(ms);
+#else
+  usleep(ms * 1000); // 기존 <unistd.h>에 선언된 usleep의 인자 단위는 (1,000,000분의 1초)마이크로초 이것에 1000을 곱해주니 입력한것이 1이면 0.001초를 delay를 호출한 함수를 멈추게해줌
+#endif
 }
 
 // kbhit 대체 (non-blocking 키 입력 확인)
@@ -179,19 +179,19 @@ int kbhit(void)
 
 int getch(void)
 { // 사용자가 입력하면 엔터안쳐도 입력되고 터미널에도 사용자 입력이 출력안되게함
-  #ifdef _WIN32
-    return _getch();
-  #else
-    struct termios oldattr, newattr;
-    int ch;
-    tcgetattr(STDIN_FILENO, &oldattr);
-    newattr = oldattr;
-    newattr.c_lflag &= ~(ICANON | ECHO);
-    tcsetattr(STDIN_FILENO, TCSANOW, &newattr);
-    ch = getchar();
-    tcsetattr(STDIN_FILENO, TCSANOW, &oldattr);
-    return ch;
-  #endif
+#ifdef _WIN32
+  return _getch();
+#else
+  struct termios oldattr, newattr;
+  int ch;
+  tcgetattr(STDIN_FILENO, &oldattr);
+  newattr = oldattr;
+  newattr.c_lflag &= ~(ICANON | ECHO);
+  tcsetattr(STDIN_FILENO, TCSANOW, &newattr);
+  ch = getchar();
+  tcsetattr(STDIN_FILENO, TCSANOW, &oldattr);
+  return ch;
+#endif
 }
 
 int my_random(int n)
@@ -264,9 +264,9 @@ struct my_sturct
 int l_m, count1, count2; // count1은 무기 종류 개수, count2는 방어구 종류 개수, leave moster? 살아남은 남은? 몬스터수?
 int main()
 {
-  #ifdef _WIN32
-    SetConsoleOutputCP(CP_UTF8);
-  #endif
+#ifdef _WIN32
+  SetConsoleOutputCP(CP_UTF8);
+#endif
   int a;       // 메뉴 번호 1, 2, 3
   randomize(); // 랜덤함수의 시드값설정
   // cheat = 0;//왜필요하지? cheat는 나중에 게임당 cheat사용횟수 제한하려고하는건가 현재는 안씀
@@ -310,9 +310,13 @@ void Insert_weapon() // 파일에있는 무기 정보 들고오기
 {
   int i;
   FILE *fp13 = fopen("WEAPON.QWE", "r"); // 읽기모드(기본은 텍스트읽기모드)로 파일 열기
-  if(fp13==NULL){printf("\nFile open error");exit(1);}
-  fscanf(fp13, "%d", &count1);           // 무기 개수를 읽어와서 저장
-  for (i = 0; i < count1; i++)              // 이름은 배열이니 &안써도됨
+  if (fp13 == NULL)
+  {
+    printf("\nFile open error");
+    exit(1);
+  }
+  fscanf(fp13, "%d", &count1); // 무기 개수를 읽어와서 저장
+  for (i = 0; i < count1; i++) // 이름은 배열이니 &안써도됨
     fscanf(fp13, "%s %d %d %d %d", weapon[i].name, &weapon[i].power, &weapon[i].hp_bonus, &weapon[i].mp_bonus, &weapon[i].cost);
   fclose(fp13);
   return;
@@ -321,7 +325,11 @@ void Insert_defence() // 파일에있는 방어구 정보 들고오기
 {
   int i;
   FILE *fp56 = fopen("DEFENCE.QWE", "rt");
-  if(fp56==NULL){printf("\nFile open error");exit(1);}
+  if (fp56 == NULL)
+  {
+    printf("\nFile open error");
+    exit(1);
+  }
   fscanf(fp56, "%d", &count2);
   for (i = 0; i < count2; i++)
     fscanf(fp56, "%s %d %d %d %d", defence[i].name, &defence[i].defence, &defence[i].hp, &defence[i].mp, &defence[i].cost);
@@ -332,7 +340,7 @@ void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 �
 {
   int i, q; // 사용자 입력 받는 변수
 
-  while (1)//리커젼 무한 재귀 -> 무한 반복문 -> 메모리 과사용 줄이기, 스택오버플로우 예방
+  while (1) // 리커젼 무한 재귀 -> 무한 반복문 -> 메모리 과사용 줄이기, 스택오버플로우 예방
   {
     clrscr();
     user.nhp = user.hp; // 현재 피 hp만땅채우기, 퀘스트 깨면서 깍인 hp
@@ -502,8 +510,12 @@ void Battle() // 퀘스트 진행 선택하는 함수
     if (l == 21)
       fp24 = fopen("QUEST4_3.DAT", "rt");
     if (l == 0)
-      break;                   // battle함수 종료후 play_1으로 돌아가기
-    if(fp24==NULL){printf("\nFile open error");exit(1);}
+      break; // battle함수 종료후 play_1으로 돌아가기
+    if (fp24 == NULL)
+    {
+      printf("\nFile open error");
+      exit(1);
+    }
     if (l > 0 && l <= user.wh) // 퀘스트 접근 가능하다면
     {
       clrscr();
@@ -785,7 +797,11 @@ void Save_option() // 현재 유저정보를 세이브파일에 넣는 함수
   clrscr();                                                                                         // 세이브 눌렀으니 한번지우고 세이브 완료 문구 보여주기위해
   user.code = (user.lv + user.cs + user.nhp + user.nmp + user.gold + user.exp) / user.lv + user.lv; //
   fp3 = fopen("SAVEDATA.SAV", "w+");
-  if(fp3==NULL){printf("\nFile open error");exit(1);}
+  if (fp3 == NULL)
+  {
+    printf("\nFile open error");
+    exit(1);
+  }
   fprintf(fp3, "%s", user.name);
   fprintf(fp3, "\n%d", user.lv);
   fprintf(fp3, "\n%d", user.cs);
@@ -853,7 +869,11 @@ void Insert_magic() // openinig에서 캐릭터 1,2,3 이외 입력일 경우 fp
     fp2 = fopen("SOCMAGIC.DAT", "rt");
   if (user.cs == 3)
     fp2 = fopen("NECMAGIC.DAT", "rt");
-  if(fp2==NULL){printf("\nFile open error");exit(1);}
+  if (fp2 == NULL)
+  {
+    printf("\nFile open error");
+    exit(1);
+  }
   for (i = 0; i < 8; i++)                                                                    // magic[i].name은 배열이라서 &로 주소 안들고와도 차피 주소임
     fscanf(fp2, "%s %d %d %d", magic[i].name, &magic[i].power, &magic[i].ump, &magic[i].lv); // 마법(캐릭터 스킬) 정보 전부 들고옴
   fclose(fp2);                                                                               // 자원반환
@@ -867,7 +887,11 @@ void Load() // 세이브 파일에서 저장된 캐릭터 정보를 들고와서
   FILE *fp1;
   clrscr();                          // 혹시 파일 조작이있었을경우 경고문구를 잘보이게 하기 위해 깨끗이
   fp1 = fopen("SAVEDATA.SAV", "rt"); // 파일 읽기모드로 열기
-  if(fp1==NULL){printf("\nFile open error");exit(1);}
+  if (fp1 == NULL)
+  {
+    printf("\nFile open error");
+    exit(1);
+  }
   fscanf(fp1, "%s", name);
   fscanf(fp1, "%d", &lv);
   fscanf(fp1, "%d", &cs);
@@ -915,7 +939,11 @@ void Load() // 세이브 파일에서 저장된 캐릭터 정보를 들고와서
 void Opening() // 오프닝 스토리 + 유저 캐릭터 선택
 {
   FILE *fp0 = fopen("OPENING.QWE", "rt"); // 오프닝 스토리파일 열기
-  if(fp0==NULL){printf("\nFile open error");exit(1);}
+  if (fp0 == NULL)
+  {
+    printf("\nFile open error");
+    exit(1);
+  }
   int ch, i;
   char data;
   randomize();                            // 랜덤 시드 재설정
@@ -929,7 +957,7 @@ void Opening() // 오프닝 스토리 + 유저 캐릭터 선택
 
   while (kbhit()) // 입력이 있는지 없는지 확인하는 함수 즉 입력버퍼가 차있으면 계속 실행되다가 없으면 실행안되서 뭘쳤든 버퍼를 깨끗하게 비워줌
   {
-    getchar(); // 입력버퍼 비우기, 스토리 중간에 들어간 입력들을 비워줘서 사용자가 다읽고 넘길수있도록
+    getchar(); // 입력버퍼 비우기, 스토리 중간에 들어간 입력들을 비워줘서 사용자가 다읽고 넘길수있도록, 윈도우는 kbhit이 버퍼를 안거쳐서
   }
 
   getch(); // 사용자가 다읽을때까지 기다리고 입력받으면 넘기기
@@ -1059,18 +1087,30 @@ void set() // 몬스터가 죽을경우 얻는 골드 경험치를 보여주고 
       exit(0); // 비정상적 종료코드
     }
     textcolor(15);
-    gotoxy(1, 1); printf("                               ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
-    gotoxy(1, 2); printf("   1.Melee Attack              ┃   Name: %12s       %10s      ┃", user.name, monster.name);
-    gotoxy(1, 3); printf("   2.Magic                     ┃   Lev :   %3d              %3d           ┃", user.lv, monster.lv);
-    gotoxy(1, 4); printf("   3.Eat potion                ┃   H  P: %4d/%4d        %4d/%4d       ┃", user.nhp, user.hp, monster.nhp, monster.hp);
-    gotoxy(1, 5); printf("   4.Run Away                  ┃   M  P: %4d/%4d        %4d/%4d       ┃", user.nmp, user.mp, monster.nmp, monster.mp);
-    gotoxy(1, 6); printf("                               ┃   Att : %4d~%4d        %4d~%4d       ┃", user.attack - 2, user.attack + 2, monster.attack - 2, monster.attack + 2); // 몬스터 -2 +2??
-    gotoxy(1, 7); printf("                               ┃   Def :  %4d             %4d           ┃", user.defence, monster.defence);
-    gotoxy(1, 8); printf("                               ┃   EXP :  %5d           %5d           ┃", user.exp, monster.exp);
-    gotoxy(1, 9); printf("                               ┃   Gold:                  %5d           ┃", monster.gold);
-    gotoxy(1, 10); printf("                               ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  ");
-    gotoxy(30, 11); printf("Leave Monster: %d", l_m);
-    gotoxy(1, 11); printf("Battle Order(1~4): ");
+    gotoxy(1, 1);
+    printf("                               ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
+    gotoxy(1, 2);
+    printf("   1.Melee Attack              ┃   Name: %12s       %10s     ┃", user.name, monster.name);
+    gotoxy(1, 3);
+    printf("   2.Magic                     ┃   Lev :   %3d              %3d           ┃", user.lv, monster.lv);
+    gotoxy(1, 4);
+    printf("   3.Eat potion                ┃   H  P: %4d/%4d        %4d/%4d       ┃", user.nhp, user.hp, monster.nhp, monster.hp);
+    gotoxy(1, 5);
+    printf("   4.Run Away                  ┃   M  P: %4d/%4d        %4d/%4d       ┃", user.nmp, user.mp, monster.nmp, monster.mp);
+    gotoxy(1, 6);
+    printf("                               ┃   Att : %4d~%4d        %4d~%4d       ┃", user.attack - 2, user.attack + 2, monster.attack - 2, monster.attack + 2); // 몬스터 -2 +2??
+    gotoxy(1, 7);
+    printf("                               ┃   Def :  %4d             %4d           ┃", user.defence, monster.defence);
+    gotoxy(1, 8);
+    printf("                               ┃   EXP :  %5d           %5d           ┃", user.exp, monster.exp);
+    gotoxy(1, 9);
+    printf("                               ┃   Gold:                  %5d           ┃", monster.gold);
+    gotoxy(1, 10);
+    printf("                               ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  ");
+    gotoxy(30, 11);
+    printf("Leave Monster: %d", l_m);
+    gotoxy(1, 11);
+    printf("Battle Order(1~4): ");
     scanf("%d", &input);
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ; // 입력버퍼 비우기
@@ -1083,7 +1123,15 @@ void set() // 몬스터가 죽을경우 얻는 골드 경험치를 보여주고 
       break;
     case 2:
       Mg();
-      break;
+      if (cancel == 1)//Mg에서 캔슬을 했다면, 전역변수 cancel을 선언하여 취소했는지 확인, char로 메모리 낭비 최소화
+      {
+        cancel = 0;//캔슬해서 다시 돌아왔으니 초기 상태처럼 캔슬안한것처럼 만들어줌 , 원복
+        continue;//다시 기회를 줌 원래 기존 코드처럼, 취소했을경우 다른 선택할수있또록함
+      }
+      else
+      {
+        break;//캔슬 안했다면 정상종료 마법을 사용한것이므로 
+      }
     case 3:
       Potion();
       break;
@@ -1145,7 +1193,7 @@ void Q1_1()
   getch();
   monster.lv = 3;
   strcpy(monster.name, "Skel_Boss");
-  monster.mp = monster.nmp =  monster.nhp = monster.hp = my_random(5) + 60;
+  monster.mp = monster.nmp = monster.nhp = monster.hp = my_random(5) + 60;
   monster.attack = my_random(4) + 5;
   monster.gold = my_random(7) + 1;
   monster.defence = 1;
@@ -1430,16 +1478,17 @@ void Q2_3()
     user.wh++;
   return;
 }
-void Q2_4() { 
+void Q2_4()
+{
   monster.lv = 15; // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
-  l_m = 2; 
+  l_m = 2;
   strcpy(monster.name, "리신");
-  monster.attack = my_random(25) + 15; // 공격력 : 15~39 랜덤
-  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(200) + 300; //HP/MP:300~499
-  monster.gold = my_random(80) + 60; // 처치 시 60~139골드
+  monster.attack = my_random(25) + 15;                                        // 공격력 : 15~39 랜덤
+  monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(200) + 300; // HP/MP:300~499
+  monster.gold = my_random(80) + 60;                                          // 처치 시 60~139골드
   monster.defence = 6;
   monster.exp = my_random(50) + 80; // 처치 시 경험치 80~129
-  set(); //몬스터 정보 내부데이터에 적용
+  set();                            // 몬스터 정보 내부데이터에 적용
 
   strcpy(monster.name, "야스오");
   monster.attack = my_random(28) + 18;
@@ -1458,9 +1507,10 @@ void Q2_4() {
   set();
   if (user.wh == 10) // 이거는 퀘스트 올라가는게 없어서 추가 깼으면 다음거 도전 기회 줘야함
     user.wh++;
-  return; 
+  return;
 }
-void Q2_5() { 
+void Q2_5()
+{
   monster.lv = 16; // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
   l_m = 2;
   strcpy(monster.name, "미화원1");
@@ -1488,24 +1538,24 @@ void Q2_5() {
   set();
   if (user.wh == 11) // 이거는 퀘스트 올라가는게 없어서 추가 깼으면 다음거 도전 기회 줘야함
     user.wh++;
-  return; 
+  return;
 }
-void Q2_6() {
+void Q2_6()
+{
   if (user.wh > 12)
   {
     printf("\n 보스급 스테이지는 한번 이상 클리어가 불가능 합니다");
     getch();
     return;
-  } 
+  }
   monster.lv = 17; // 몬스터 레벨이없음 이것도 나중에 난이도 조정...
-  l_m = 0; 
+  l_m = 0;
   strcpy(monster.name, "듀리엘");
   monster.attack = my_random(40) + 30;
   monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(400) + 1200;
   monster.gold = my_random(500) + 500;
   monster.defence = 10;
   monster.exp = my_random(250) + 500;
-    
 
   printf("\n차가운 기운이 감도는 분수광장에 거대한 존재가 나타났다!\n");
   printf("듀리엘: ‘이곳은 나의 요새이다... 네가 감히 나를 깨웠구나!’\n\n");
@@ -1518,7 +1568,7 @@ void Q2_6() {
   getch();
   if (user.wh == 12) // 이거는 퀘스트 올라가는게 없어서 추가 깼으면 다음거 도전 기회 줘야함
     user.wh++;
-  return; 
+  return;
 }
 void Q3_1() // 몬스터 이름 10칸 맞춰야함 표시하는 칸이 10칸만 고려해서....아니면 밀린다
 {
@@ -1607,7 +1657,7 @@ void Q3_3()
 }
 void Q3_4()
 {
-  l_m = 3;//남은 몬스터 떡대냥이 제외 3마리
+  l_m = 3; // 남은 몬스터 떡대냥이 제외 3마리
   strcpy(monster.name, "떡대냥이");
   monster.attack = my_random(48) + 28;
   monster.mp = monster.nmp = monster.hp = monster.nhp = my_random(450) + 1000;
@@ -1642,7 +1692,7 @@ void Q3_4()
 }
 void Q3_5()
 {
-  l_m = 5;//오리군단 한마리는 이미 싸우고 있으니 남은 마리수 5마리
+  l_m = 5; // 오리군단 한마리는 이미 싸우고 있으니 남은 마리수 5마리
   int i;
   for (i = 0; i < 5; i++)
   {
@@ -1683,7 +1733,7 @@ void Q3_6()
   printf("\n메피스토: 덤벼보아라 애송아!");
   delay(1200);
   printf("\n%s: 헉!.. 저건 너무 끔찍하잖아.. 그래도 승부다! \n <Enter> ", user.name);
-  //getch();//어 왜 getchar()2개지?
+  // getch();//어 왜 getchar()2개지?
   getch();
 
   l_m = 0;
@@ -1708,7 +1758,7 @@ void Q4_1()
   printf("\n안듀리엘 : 둘이 합쳐져 완전해진 우리를 이겨봐라!!");
   delay(1200);
   printf("\n%s: 승부다!!\n <Enter> ", user.name);
-  //getch();//아니 getch가 왜 2개지?
+  // getch();//아니 getch가 왜 2개지?
   getch();
   l_m = 0;
   strcpy(monster.name, "안듀리엘");
@@ -1732,7 +1782,7 @@ void Q4_2()
   printf("\n각성 메피스토 : 홀로 완전해진 나를 이겨봐라!!");
   delay(1200);
   printf("\n%s: 엥.. 이거 어디서 본거 같은데 어쨋든 승부다!!\n <Enter> ", user.name);
-  //getch();//getch가 왜 2개지?
+  // getch();//getch가 왜 2개지?
   getch();
   l_m = 0;
   strcpy(monster.name, "각성 메피스토");
@@ -1756,7 +1806,7 @@ void Q4_3()
   printf("\n디아블로 : 더이상을 참아 줄 수가 없다. 너를 해치워주마");
   delay(1200);
   printf("\n%s: 여기까지 와서 질 순 없지 각오해라!!\n <Enter> ", user.name);
-  //getch();//왜 getch가 2개지?
+  // getch();//왜 getch가 2개지?
   getch();
   l_m = 0;
   strcpy(monster.name, "디아블로");
@@ -1850,6 +1900,7 @@ void h_m() // heart monster? 유저의 방어력 고려하여 몬스터에게 �
   getch();
   return;
 }
+char cancel = 0;
 void Mg() // 몬스터에게 입히는 마법 공격을 선택하고 데미지 입히기
 {
   // int xx;//안쓰는 변수
@@ -1876,9 +1927,11 @@ xx: // goto문으로 다시 입력 받음
     goto xx; // 유저가 선택범위 벗어나거나 마나 딸려서 안될때 다시 입력 받으려고
   if (in == 0)
   {
+    cancel = 1;                                  // 캔슬 했음
     printf("\n 그런것은 불가능 합니다.<Enter>"); //??왜 불가능하지? 유저가 마법 취소하는건데 멘트이상하네 불가능한데 다시 선택할수있는건 진짜 뭐지
     getch();
-    set();
+    // set();//이러면 set에서 set을 또부르는 꼴, 재귀 오버플로우 위험
+    return;//리턴을 통해 mg를 종료하고 set재귀 패턴을 없앰
   }
   else
   {
