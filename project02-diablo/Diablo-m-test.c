@@ -366,7 +366,12 @@ struct monster_struct {
   printf("\n━━━━━━━━━━━━━━━━━━━━━");
   printf("\nWhat you eat? :  ");
   scanf("%d",&l);
-  if(l==9) set();
+  if(l==9) return;
+  if (l <1 || l > 9) { // 포션이 아닌 숫자를 입력시 예외 처리
+    printf("That's not the right potion!!!");
+    getch();
+    set();
+  }
   if(user.item[l-1] != 0)
 	{
 	 switch(l)
