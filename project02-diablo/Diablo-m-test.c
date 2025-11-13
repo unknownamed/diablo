@@ -52,6 +52,7 @@ void cheatcenter();    // 치트키 1008로 캠프에서 어떤 치트를 쓸껀
 void M_A();            // 평타로 몬스터에게 넣은데미지
 void Mg();             // 마법스킬으로 몬스터에게 넣은데미지
 int my_random(int n);  // 0 - (n-1) 범위 랜덤함수, 캐릭터 스탯, 몬스터 스탯에 영향
+char cancel = 0;
 
 // Windows 전용 함수 대체
 void clrscr()
@@ -1125,11 +1126,15 @@ void set() // 몬스터가 죽을경우 얻는 골드 경험치를 보여주고 
       Mg();
       if (cancel == 1)//Mg에서 캔슬을 했다면, 전역변수 cancel을 선언하여 취소했는지 확인, char로 메모리 낭비 최소화
       {
+        printf("이거는 mg함수가 cancel을 눌러서 종료되면 나오는 문구 일껄?");
+        getch();
         cancel = 0;//캔슬해서 다시 돌아왔으니 초기 상태처럼 캔슬안한것처럼 만들어줌 , 원복
         continue;//다시 기회를 줌 원래 기존 코드처럼, 취소했을경우 다른 선택할수있또록함
       }
       else
       {
+        printf("cancel안했구나 이렇다면 mg함수는 set종료 될거야");
+        getch();
         break;//캔슬 안했다면 정상종료 마법을 사용한것이므로 
       }
     case 3:
@@ -1900,7 +1905,6 @@ void h_m() // heart monster? 유저의 방어력 고려하여 몬스터에게 �
   getch();
   return;
 }
-char cancel = 0;
 void Mg() // 몬스터에게 입히는 마법 공격을 선택하고 데미지 입히기
 {
   // int xx;//안쓰는 변수
