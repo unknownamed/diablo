@@ -264,9 +264,9 @@ struct my_sturct
 int l_m, count1, count2; // count1은 무기 종류 개수, count2는 방어구 종류 개수, leave moster? 살아남은 남은? 몬스터수?
 int main()
 {
-#ifdef _WIN32
-  SetConsoleOutputCP(CP_UTF8);
-#endif
+  #ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8); // 콘솔 출력 인코딩을 UTF-8로 설정
+  #endif
   int a;       // 메뉴 번호 1, 2, 3
   randomize(); // 랜덤함수의 시드값설정
   // cheat = 0;//왜필요하지? cheat는 나중에 게임당 cheat사용횟수 제한하려고하는건가 현재는 안씀
@@ -288,11 +288,23 @@ int main()
     printf("\n            ┃                          Copy Left 2025    ┃");
     printf("\n            ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"); // 메뉴 화면
     gotoxy(35, 16);
-    scanf("%d", &a); // 사용자의 입력 받기, 메뉴 선택받기
+    if(scanf("%d", &a) != 1){
+      int c;
+      while((c = getchar()) != '\n' && c != EOF);
+      printf("\n\n\n숫자만 입력하세요. \n<Enter>");
+      getch();
+      continue;
+    }
+    
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ; // 입력버퍼 비우기
-    if (a > 0 && a <= 3)
+    if (a > 0 && a <= 3){
       break; // 메뉴번호 1,2,3이면 실행, 반복문을 빠져나가 사용자의 입력을 그만 받고 실행
+    } else{
+      printf("\n\n\n1~3 숫자만 입력하세요. \n<Enter>");
+      getch();
+      continue;
+    }
   }
   if (a == 1)
     Opening(); // 오프닝 스토리로 넘어감
@@ -370,7 +382,13 @@ void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 �
     printf("                    7. Exit                       \n");
     printf("   Please Insert Number:                          \n");
     gotoxy(26, 10); // 개행문자까지 세면 10번째 줄에 출력하는게 맞음
-    scanf("%d", &q);
+    if(scanf("%d", &q) != 1){
+      int c;
+      while((c = getchar()) != '\n' && c != EOF);
+      printf("\n\n\n숫자만 입력하세요. \n<Enter>");
+      getch();
+      continue;
+    }
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ; // 입력버퍼 비우기
     if (q == 2)
@@ -396,9 +414,9 @@ void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 �
 void cheatcenter() //?? 합법치트?
 {
   int ca;   // 사용자 입력
-  clrscr(); // 치트 선택지 나오기전에 깨끗이
   while (1)
   {
+    clrscr(); // 치트 선택지 나오기전에 깨끗이
     printf("\n1.Money + 10000");
     printf("\n2.Att + 1");
     printf("\n3.Hp + 10");
@@ -406,11 +424,20 @@ void cheatcenter() //?? 합법치트?
     printf("\n5.Waypoint +1");
     printf("\nInput Number:");
     gotoxy(14, 7);
-    scanf("%d", &ca);
+    if(scanf("%d", &ca) != 1){
+      int c;
+      while((c = getchar()) != '\n' && c != EOF);
+      printf("\n\n\n숫자만 입력하세요. \n<Enter>");
+      getch();
+      continue;
+    }
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ; // 입력버퍼 비우기
-    if (ca < 1 || ca > 5)
+    if (ca < 1 || ca > 5){
+      printf("\n\n\n1~5 숫자만 입력하세요. \n<Enter>");
+      getch();
       continue;
+    }
     switch (ca)
     {
     case 1:
@@ -458,7 +485,13 @@ void Battle() // 퀘스트 진행 선택하는 함수
     printf("  ┗━━━━━━━━━━┻━━━━━━━━━━┻━━━━━━━━━━┻━━━━━━━━━━┛\n");
     printf("Select Quest Number(1~%2d):", user.wh); // 유저가 클리어한 곳까지만 갈수있음
     gotoxy(28, 11);                                 //: 위치가 27이라서 입력이랑 겹쳐서 : 사라짐
-    scanf("%d", &l);
+    if(scanf("%d", &l) != 1){
+      int c;
+      while((c = getchar()) != '\n' && c != EOF);
+      printf("\n\n\n숫자만 입력하세요. \n<Enter>");
+      getch();
+      continue;
+    }
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ;                       // 입력버퍼 비우기
     if (l < 0 || l > user.wh) // 사용자가 클리한한거 고려해서 갈수있는데가 제한됨
@@ -593,10 +626,24 @@ void Potion() // 포션 먹기
   printf("\n  8.Full Mana Potion         [ %3d ]", user.item[7]);
   printf("\n  9.OUT  		         ");
   printf("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-  printf("\nWhat you eat? :  ");
-  scanf("%d", &l);
-  for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
+  while(1){
+    printf("\nWhat you eat? :  ");
+    if(scanf("%d", &l) != 1){
+      int c;
+      while((c = getchar()) != '\n' && c != EOF);
+      printf("\n\n\n숫자만 입력하세요. \n<Enter>");
+      getch();
+      continue;
+    }
+    for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
     ; // 입력버퍼 비우기
+    if(l<1 || l>9){
+      printf("\n\n\n1~9 숫자만 입력하세요. \n<Enter>");
+      getch();
+      continue;
+    }
+    break;
+  }
   if (l == 9)
     set();                   // 다시 배틀로 돌아가기 set,퀘스트 현장으로 돌아가기
   if (user.item[l - 1] != 0) // 포션이 0개아니라면 포션먹기
@@ -674,7 +721,13 @@ void Weapon_Store() // 무기 상점 함수
     printf("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
     printf("\nWhat do you Need? :    GOLD: %5d", user.gold);
     gotoxy(20, 5 + count1);
-    scanf("%d", &l); //+5인이유 print menu 1줄, 작대기 1줄, 나가기버튼 1줄, 작대기 1줄, 이제 입력받아야하는 곳 1줄
+    if(scanf("%d", &l) != 1){
+      int c;
+      while((c = getchar()) != '\n' && c != EOF);
+      printf("\n\n\n숫자만 입력하세요. \n<Enter>");
+      getch();
+      continue;
+    } //+5인이유 print menu 1줄, 작대기 1줄, 나가기버튼 1줄, 작대기 1줄, 이제 입력받아야하는 곳 1줄
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ; // 입력버퍼 비우기
     if (l < 1 || l > count1 + 1)
@@ -718,7 +771,13 @@ void Defence_Store() // 방어구 상점
     printf("\n*디펜스는 20 까지로 제한됩니다.");
     printf("\nWhat do you Need? :    GOLD: %5d", user.gold);
     gotoxy(20, 6 + count2);
-    scanf("%d", &l);
+    if(scanf("%d", &l) != 1){
+      int c;
+      while((c = getchar()) != '\n' && c != EOF);
+      printf("\n\n\n숫자만 입력하세요. \n<Enter>");
+      getch();
+      continue;
+    }
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ; // 입력버퍼 비우기
     if (l < 1 || l > count2 + 1)
@@ -768,7 +827,13 @@ void Item_store() // 포션 상점
     printf("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
     printf("\nWhat do you Need? :    GOLD: %5d", user.gold);
     gotoxy(20, 14);
-    scanf("%d", &l);
+    if(scanf("%d", &l) != 1){
+      int c;
+      while((c = getchar()) != '\n' && c != EOF);
+      printf("\n\n\n숫자만 입력하세요. \n<Enter>");
+      getch();
+      continue;
+    }
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ; // 입력버퍼 비우기
     if (l <= 0 || l >= 10)
@@ -975,13 +1040,33 @@ void Opening() // 오프닝 스토리 + 유저 캐릭터 선택
   printf("\n           ┃   Press Input number:                    ┃");
   printf("\n           ┃                                          ┃");
   printf("\n           ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
-  do
+  while(1)
   {
     gotoxy(37, 15);
-    scanf("%d", &ch);
+    printf("                "); // 이전 입력 지우기
+    gotoxy(37, 15);
+    
+    if(scanf("%d", &ch) != 1) {
+      int c;
+      while((c = getchar()) != '\n' && c != EOF);
+      printf("\n\n\n숫자만 입력하세요. \n<Enter>");
+      getch();
+      continue; // 다시 입력 받기
+    }
+    
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ; // 입력버퍼 비우기
-  } while (ch < 1 || ch > 3); // 무조건 1,2,3, 3개중에 하나 아니면 다시 입력받게하기 -> insert_magic함수의 file포인터랑 연관 초기화 x segement falut에러 일으킴
+    
+    // 범위 체크
+    if (ch < 1 || ch > 3) {
+      printf("\n\n\n1~3 숫자를 입력하세요 \n<Enter>");
+      getch();
+      continue; // 다시 입력 받기
+    }
+    
+    // 유효한 입력이면 탈출
+    break;
+  }
   user.gold = 0;
   if (ch == 1)
   {
@@ -1087,31 +1172,25 @@ void set() // 몬스터가 죽을경우 얻는 골드 경험치를 보여주고 
       exit(0); // 비정상적 종료코드
     }
     textcolor(15);
-    gotoxy(1, 1);
-    printf("                               ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
-    gotoxy(1, 2);
-    printf("   1.Melee Attack              ┃   Name: %12s       %10s     ┃", user.name, monster.name);
-    gotoxy(1, 3);
-    printf("   2.Magic                     ┃   Lev :   %3d              %3d           ┃", user.lv, monster.lv);
-    gotoxy(1, 4);
-    printf("   3.Eat potion                ┃   H  P: %4d/%4d        %4d/%4d       ┃", user.nhp, user.hp, monster.nhp, monster.hp);
-    gotoxy(1, 5);
-    printf("   4.Run Away                  ┃   M  P: %4d/%4d        %4d/%4d       ┃", user.nmp, user.mp, monster.nmp, monster.mp);
-    gotoxy(1, 6);
-    printf("                               ┃   Att : %4d~%4d        %4d~%4d       ┃", user.attack - 2, user.attack + 2, monster.attack - 2, monster.attack + 2); // 몬스터 -2 +2??
-    gotoxy(1, 7);
-    printf("                               ┃   Def :  %4d             %4d           ┃", user.defence, monster.defence);
-    gotoxy(1, 8);
-    printf("                               ┃   EXP :  %5d           %5d           ┃", user.exp, monster.exp);
-    gotoxy(1, 9);
-    printf("                               ┃   Gold:                  %5d           ┃", monster.gold);
-    gotoxy(1, 10);
-    printf("                               ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  ");
-    gotoxy(30, 11);
-    printf("Leave Monster: %d", l_m);
-    gotoxy(1, 11);
-    printf("Battle Order(1~4): ");
-    scanf("%d", &input);
+    gotoxy(1, 1); printf("                               ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
+    gotoxy(1, 2); printf("   1.Melee Attack              ┃   Name: %12s       %10s    ┃", user.name, monster.name);
+    gotoxy(1, 3); printf("   2.Magic                     ┃   Lev :   %3d              %3d           ┃", user.lv, monster.lv);
+    gotoxy(1, 4); printf("   3.Eat potion                ┃   H  P: %4d/%4d        %4d/%4d       ┃", user.nhp, user.hp, monster.nhp, monster.hp);
+    gotoxy(1, 5); printf("   4.Run Away                  ┃   M  P: %4d/%4d        %4d/%4d       ┃", user.nmp, user.mp, monster.nmp, monster.mp);
+    gotoxy(1, 6); printf("                               ┃   Att : %4d~%4d        %4d~%4d       ┃", user.attack - 2, user.attack + 2, monster.attack - 2, monster.attack + 2); // 몬스터 -2 +2??
+    gotoxy(1, 7); printf("                               ┃   Def :  %4d             %4d           ┃", user.defence, monster.defence);
+    gotoxy(1, 8); printf("                               ┃   EXP :  %5d           %5d           ┃", user.exp, monster.exp);
+    gotoxy(1, 9); printf("                               ┃   Gold:                  %5d           ┃", monster.gold);
+    gotoxy(1, 10); printf("                               ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  ");
+    gotoxy(30, 11); printf("Leave Monster: %d", l_m);
+    gotoxy(1, 11); printf("Battle Order(1~4): ");
+    if(scanf("%d", &input) != 1) {
+      int c;
+      while((c = getchar()) != '\n' && c != EOF);
+      printf("\n\n\n숫자만 입력하세요. \n<Enter>");
+      getch();
+      continue; // 다시 입력 받기
+    }
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
       ; // 입력버퍼 비우기
     if (input < 1 || input > 4)
@@ -1907,7 +1986,7 @@ void Mg() // 몬스터에게 입히는 마법 공격을 선택하고 데미지 �
   int bonus, w, in, i, s = 0;
   gotoxy(1, 13);
   printf("     Can Private Magic: \n ");
-  printf("\n━━━━━━━━━━━━┳━━━━━━━┳━━━━━┳━━━━━━━");
+  printf("\n━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━");
   for (i = 0; i < 8; i++)
   {
     if (magic[i].lv <= user.lv)
@@ -1916,10 +1995,16 @@ void Mg() // 몬스터에게 입히는 마법 공격을 선택하고 데미지 �
       s++;
     }
   }
-  printf("\n━━━━━━━━━━━━┻━━━━━━━┻━━━━━┻━━━━━━━");
+  printf("\n━━━━━━━━━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━━┻━━━━━━━━━━┻━━━━━━━━━━━━━━");
 xx: // goto문으로 다시 입력 받음
   printf("\n0.Cancel ,Magic Order(1~%d):", s);
-  scanf(" %d", &in);
+  if(scanf("%d", &in) != 1) {
+      int c;
+      while((c = getchar()) != '\n' && c != EOF);
+      printf("\n\n\n숫자만 입력하세요. \n<Enter>");
+      getch();
+      goto xx; // 다시 입력 받기
+    }
   for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
     ; // 입력버퍼 비우기
 
