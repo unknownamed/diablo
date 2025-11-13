@@ -2248,7 +2248,6 @@ void h_m() // heart monster? 유저의 방어력 고려하여 몬스터에게 �
   getch();
   return;
 }
-char cancel = 0;
 void Mg() // 몬스터에게 입히는 마법 공격을 선택하고 데미지 입히기
 {
   // int xx;//안쓰는 변수
