@@ -142,13 +142,13 @@ void delay(int ms)
 #ifdef _WIN32
   Sleep(ms);
 #else
-  usleep(ms * 1000); // 기존 <unistd.h>에 선언된 usleep의 인자 단위는 (1,000,000분의 1초)마이크로초 이것에 1000을 곱해주니 입력한것이 1이면 0.001초를 delay를 호출한 함수를 멈추게해줌
+  usleep(ms * 1000); // <unistd.h>에 선언된 usleep의 단위인 마이크로초에 * 1000 = 밀리초
 #endif
 }
 
 // kbhit 대체 (non-blocking 키 입력 확인)
 int kbhit(void)
-{ //<conio.h>에만 kbhit 존재 리눅스 유닉스는 지원x, 터미널 설정을 바꿔서 getchar는 사용자의 입력을 기다리지만 kbhit으로 사용자의 입력이없다면 프로그램의 실행을 막지않고 넘어갈수있음
+{ //<conio.h>에만 kbhit 존재 리눅스 유닉스는 지원x
 #ifdef _WIN32
   return _kbhit();
 #else
@@ -157,25 +157,29 @@ int kbhit(void)
   int oldf;
   int hit = 0;
   // tcgetattr = terminal control get attribute 준말
-  tcgetattr(STDIN_FILENO, &oldt); // 터미널의 현재 (STDIN_FILENO)표준입력(대부분의 경우, 키보드의 모든 설정) 읽고 저장하기, 모든것은 파일이다라는 유닉스/리눅스 원칙상 표준입력도 하나의 파일로 관리됨, 이것을 나중에 키보드가 사용자 입력받을때 프로그램 안멈출려고 잠깐 바꿨다가, 다시 키보드 입력상태 원복시키야해서 저장해놓음
+  // 현재 터미널 설정 백업
+  tcgetattr(STDIN_FILENO, &oldt);
   newt = oldt;
-  newt.c_lflag &= ~(ICANON | ECHO);                // 현재 키보드 설정을 변경시킴, termios구조체 내부 변수중 1개인 c_lflg(사용자 상호작용 관련 설정(버퍼링/비버퍼링, 에코 여부,etc) 담당하는 termios구조체 내부변수)에 접근하여 설정 변경, ICANON(enter쳐야 입력), ECHO(사용자 입력문자 터미널에도 보여주기)를 ~(not)을 하고 &비트연산해서 꺼버림(문자 바로입력enter안쳐도, 사용자 입력문자 터미널에는 안보여줌)
-  tcsetattr(STDIN_FILENO, TCSANOW, &newt);         // TCSANOW = terminal control set attribute now의 준말 지금 적용, newt에 저장된 변경된 키보드 설정으로 지금당장 적용
-  oldf = fcntl(STDIN_FILENO, F_GETFL, 0);          // 현재 키보드의 설정 가져오기, STDIN_FILENO(키보드)의 F_GETFL(get file status flags 현재 설정)을 가져와라 새로 설정하는것도 아니고 정보만 가져오는거라서 0(자리만 채우기용도, F_GETFL에서는 세번째 parameter무시)를 넣어놓음
-  fcntl(STDIN_FILENO, F_SETFL, oldf | O_NONBLOCK); // F_SETFL(set file status flag)로 뒤의 세번째 parameter값으로 설정해라. or연산으로 현재키보드 설정을 nonblocking(0 false)(비트 자리)이 기본설정이라서 or연산으로 nonblicking(1 true)(비트 자리) 설정 넣음(하나라도 1이면 1), 이제 입력기다린다고 프로그램 안멈춤
+  // 엔터 입력 끄기(ICANON), 입력 문자 숨기기(ECHO)로 설정 변경
+  newt.c_lflag &= ~(ICANON | ECHO);                
+  tcsetattr(STDIN_FILENO, TCSANOW, &newt);     
+  // Non-blocking 모드로 파일 설정 변경
+  oldf = fcntl(STDIN_FILENO, F_GETFL, 0);          
+  fcntl(STDIN_FILENO, F_SETFL, oldf | O_NONBLOCK); 
 
-  ch = getchar(); // 설정 바꿨으니 바로 입력 받기, 입력문자도 터미널에는 안보이고, 프로그램도 사용자 입력기다린다고 안멈춤, 사용자 입력한다고 엔터도 추가로 안쳐도됨
+  ch = getchar(); // 입력 확인
 
-  if (ch != EOF)
-  {                    // getchar는 성공시 문자의 아스키 숫자를 반환하지만 문자값 받아오는거 실패시 -1(<stdio>에서 전처리 define상수로 EOF로 선언)을 반환하는데 EOF이면 입력이 없으니 다시 설정 원복시키고 아니면, 입력
-    ungetc(ch, stdin); // 키보드 입력 버퍼에 다시 넣음, 사용자에게 입력받은 문자를,그래야 읽을수있음
-    hit = 1;           // 입력 있었음 확인 return 값 1 true
+  if (ch != EOF)  // 입력이 있으면
+  {                    
+    ungetc(ch, stdin);  // 확인 했으니 다시 버퍼로 돌려보냄
+    hit = 1;       // 입력 있음 (True)      
   }
 
-  tcsetattr(STDIN_FILENO, TCSANOW, &oldt); // 터미널의 키보드 설정 원상복구
-  fcntl(STDIN_FILENO, F_SETFL, oldf);      // 키보드 설정 원상복구, fcntl = File Control(<fcntl.h>에 선언됨), 키보드의 차단,비차단 설정을 여기서 할수있음
+  // 설정 원상 복구
+  tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
+  fcntl(STDIN_FILENO, F_SETFL, oldf);   
 
-  return hit; // 입력 없었음 확인 return 값 0 false
+  return hit; // 입력 있으면 1, 없으면 0 리턴
 #endif
 }
 
@@ -197,14 +201,14 @@ int getch(void)
 }
 
 int my_random(int n)
-{ // 숫자범위를 입력하면 그 범위 내에서 랜덤한 숫자를 반환 7이면, 0부터 6까지의 숫자 반환
+{ // rand 함수가 무작위 수를 리턴하면 % n을 통해 0~n-1의 수를 리턴
   if (n <= 0)
     return 0;
   return rand() % n;
 }
 
 void randomize()
-{ // rand함수의 seed값으로 초기시간부터 흐른 초의 값으로 설정
+{ // rand함수의 seed값으로 초기시간부터 흐른 초의 값으로 설정, 매번 다른 난수 생성
   srand(time(NULL));
 }
 
@@ -270,7 +274,7 @@ int main()
     SetConsoleOutputCP(CP_UTF8); // 콘솔 출력 인코딩을 UTF-8로 설정
   #endif
   int a;       // 메뉴 번호 1, 2, 3
-  randomize(); // 랜덤함수의 시드값설정
+  randomize(); // 랜드함수의 시드값설정
   // cheat = 0;// 필요 x
   while (1)
   {
@@ -290,16 +294,16 @@ int main()
     printf("\n            ┃                          Copy Left 2025    ┃");
     printf("\n            ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"); // 메뉴 화면
     gotoxy(35, 16);
-    if(scanf("%d", &a) != 1){
+    if(scanf("%d", &a) != 1){ // scanf가 읽기 실패 하면 0을 반환, 1이 아니면 에러 처리
       int c;
-      while((c = getchar()) != '\n' && c != EOF);
+      while((c = getchar()) != '\n' && c != EOF); // 입력 버퍼에 남아있는 문자열 비움
       printf("\n\n\n숫자만 입력하세요. \n<Enter>");
       getch();
       continue;
     }
     
     for (int c = 0; (c = getchar()) != '\n' && c != EOF;)
-      ; // 입력버퍼 비우기
+      ; // 입력버퍼 비우기 (엔터 버리기)
     if (a > 0 && a <= 3){
       break; // 메뉴번호 1,2,3이면 실행, 반복문을 빠져나가 사용자의 입력을 그만 받고 실행
     } else{
@@ -323,7 +327,7 @@ int main()
 void Insert_weapon() // 파일에있는 무기 정보 들고오기
 {
   int i;
-  FILE *fp13 = fopen("WEAPON.QWE", "r"); // 읽기모드(기본은 텍스트읽기모드)로 파일 열기
+  FILE *fp13 = fopen("WEAPON.QWE", "rt"); // 텍스트 읽기모드로 파일 열기
   if (fp13 == NULL)
   {
     printf("\nFile open error");
@@ -350,17 +354,17 @@ void Insert_defence() // 파일에있는 방어구 정보 들고오기
   fclose(fp56);
   return;
 }
-void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 스탯 아이템사고 저장하고 메인 메뉴같은느낌
+void Play_1() // 메인 메뉴
 {
   int i, q; // 사용자 입력 받는 변수
 
   while (1) // 리커젼 무한 재귀 -> 무한 반복문 -> 메모리 과사용 줄이기, 스택오버플로우 예방
   {
     clrscr();
-    user.nhp = user.hp; // 현재 피 hp만땅채우기, 퀘스트 깨면서 깍인 hp
+    user.nhp = user.hp; // 현재 피 hp만땅채우기, 퀘스트 깨면서 깎인 hp
     user.nmp = user.mp;
     for (i = 0; i < 8; i++)  // 각 아이템 + 방어력을
-      if (user.item[i] > 20) // 포션 종류 싹돌면서 최대수량 20개로 맞춰버림, 그래도 무한반복문 아니니 더 살수있는거 아니냐 할수도있지만, 매입력후에 다시 자기자신을 부름 종료조건은 exit를 부를때밖에없음
+      if (user.item[i] > 20) // 포션 종류 싹돌면서 최대수량 20개로 맞춰버림
       {
         user.item[i] = 20;
         printf("%d번 포션의 수량이 20개 이상이 되어서 자동으로 소모됩니다", i + 1);
@@ -383,7 +387,7 @@ void Play_1() // 게임의 광장느낌 집? 캠프, 여기서 플레이어는 �
     printf("                    6. Save                       \n");
     printf("                    7. Exit                       \n");
     printf("   Please Insert Number:                          \n");
-    gotoxy(26, 10); // 개행문자까지 세면 10번째 줄에 출력하는게 맞음
+    gotoxy(26, 10);
     if(scanf("%d", &q) != 1){
       int c;
       while((c = getchar()) != '\n' && c != EOF);
@@ -873,9 +877,9 @@ void Save_option() // 현재 유저정보를 세이브파일에 넣는 함수
 {
 
   FILE *fp3;
-  clrscr();                                                                                         // 세이브 눌렀으니 한번지우고 세이브 완료 문구 보여주기위해
-  user.code = (user.lv + user.cs + user.nhp + user.nmp + user.gold + user.exp) / user.lv + user.lv;
-  fp3 = fopen("SAVEDATA.SAV", "w+");
+  clrscr();                                                                                         
+  user.code = (user.lv + user.cs + user.nhp + user.nmp + user.gold + user.exp) / user.lv + user.lv; // 조작 방지 확인 코드
+  fp3 = fopen("SAVEDATA.SAV", "w+"); // 
   if (fp3 == NULL)
   {
     printf("\nFile open error");
