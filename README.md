@@ -4,9 +4,9 @@
 
 새 게임을 시작하면 도입부의 이야기가 출력되고 캐릭터를 선택합니다. 첫 퀘스트를 마치면 다음 구간이 열립니다. 이야기·장비·퀘스트를 외부 파일에서 읽으므로 실행할 때 소스와 데이터의 위치가 중요합니다.
 
-<a href="docs/demo/walkthrough.mp4"><img src="docs/demo/walkthrough.gif" width="700" alt="Ubuntu에서 직접 빌드하고 조작한 터미널 · 새 게임, 도입부, 직업 선택과 능력치"></a>
+<a href="https://cdn.jsdelivr.net/gh/unknownamed/diablo@ab56d9c3a0793ce1f6b42afe37fbdf50d8f3a967/docs/demo/walkthrough.mp4"><img src="docs/demo/walkthrough.gif" width="700" alt="Ubuntu에서 직접 빌드하고 조작한 터미널 · 새 게임, 도입부, 직업 선택과 능력치"></a>
 
-[시연 영상 재생 · MP4](docs/demo/walkthrough.mp4) · Ubuntu에서 직접 빌드하고 조작한 터미널 · 새 게임, 도입부, 직업 선택과 능력치
+[시연 영상 재생 · MP4](https://cdn.jsdelivr.net/gh/unknownamed/diablo@ab56d9c3a0793ce1f6b42afe37fbdf50d8f3a967/docs/demo/walkthrough.mp4) · Ubuntu에서 직접 빌드하고 조작한 터미널 · 새 게임, 도입부, 직업 선택과 능력치
 
 ## 게임에서 확인할 수 있는 것
 
