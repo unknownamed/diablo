@@ -4,7 +4,7 @@ CFLAGS = -Wall -g
 LDFLAGS = -lm
 
 # 파일 설정
-TARGET = diablo
+TARGET = build/diablo
 SRC = Diablo-m-test.c
 
 # 기본 타겟: 컴파일
@@ -12,6 +12,7 @@ all: $(TARGET)
 
 # 컴파일 규칙
 $(TARGET): $(SRC)
+	mkdir -p $(@D)
 	$(CC) $(CFLAGS) -o $(TARGET) $(SRC) $(LDFLAGS)
 
 # 실행
