@@ -4,7 +4,7 @@
 
 <img src="docs/demo/walkthrough.gif" width="700" alt="터미널에서 새 게임을 시작해 직업 선택, 포션 구매, 첫 전투와 캠프 복귀까지 진행하는 시연">
 
-[시연 영상 재생 · MP4](https://cdn.jsdelivr.net/gh/unknownamed/diablo@ab56d9c3a0793ce1f6b42afe37fbdf50d8f3a967/docs/demo/walkthrough.mp4)
+[시연 영상 재생 · MP4](https://cdn.jsdelivr.net/gh/unknownamed/diablo@e2ca962693dde64ee91e03fb3b23546ee7e38c73/docs/demo/walkthrough.mp4)
 
 WSL Ubuntu 24.04에서 `make`로 빌드해 새 게임을 시작하고, 직업 선택, 포션 구매, 첫 퀘스트 전투(공격·포션·마법)와 캠프 복귀까지 진행한 화면입니다. 도입부 글자 출력은 영상에서 빠르게 줄였습니다.
 
