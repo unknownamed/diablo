@@ -2,11 +2,11 @@
 
 직업을 고르고, 캠프에서 장비를 갖추고, 퀘스트를 골라 전투하는 C 콘솔 RPG입니다. 이야기는 창원의 하수구에서 시작하며, 시청 로터리의 장군 동상, 누비자 같은 지역 소재와 주변 동물을 몬스터로 썼습니다. 스토리는 `.DAT` 텍스트 파일로 따로 두어 소스를 고치지 않고 바꿀 수 있습니다.
 
-<img src="docs/demo/walkthrough.gif" width="700" alt="터미널에서 실행한 새 게임 시작, 도입부와 직업 선택">
+<img src="docs/demo/walkthrough.gif" width="700" alt="터미널에서 새 게임을 시작해 직업 선택, 포션 구매, 첫 전투와 캠프 복귀까지 진행하는 시연">
 
 [시연 영상 재생 · MP4](https://cdn.jsdelivr.net/gh/unknownamed/diablo@ab56d9c3a0793ce1f6b42afe37fbdf50d8f3a967/docs/demo/walkthrough.mp4)
 
-WSL Ubuntu 24.04에서 `make run`으로 새 게임을 시작해 직업 선택, 캠프, 첫 퀘스트, 첫 공격까지 진행한 화면입니다.
+WSL Ubuntu 24.04에서 `make`로 빌드해 새 게임을 시작하고, 직업 선택, 포션 구매, 첫 퀘스트 전투(공격·포션·마법)와 캠프 복귀까지 진행한 화면입니다. 도입부 글자 출력은 영상에서 빠르게 줄였습니다.
 
 ```text
           ━━━━━━━━━ Camp ━━━━━━━━
